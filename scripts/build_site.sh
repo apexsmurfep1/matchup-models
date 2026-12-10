@@ -5,7 +5,8 @@ cd "$(dirname "$0")/.."
 SPORTS="cfb nhl soccer tennis"
 # seed backtest results the first time (validation is slow; rerun weekly via the workflow input)
 for s in $SPORTS; do mkdir -p data/$s; [ -f data/$s/validation.json ] || cp seed/validation/$s.json data/$s/validation.json; done
-python fetch.py all
+# first run (empty cache): pull every season back to 2021; afterwards only the current season refreshes
+if [ ! -f data/.history_done ]; then python fetch.py all --full && touch data/.history_done; else python fetch.py all; fi
 python -m holic.fetch all
 if [ "${VALIDATE:-0}" = "1" ]; then python build.py validate all; fi
 python build.py build all
