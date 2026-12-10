@@ -1,0 +1,36 @@
+/* holic extras on top of NBAholic's styles.css */
+.hx-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 34% 28%, #ffa466, #ee6a2c 55%, #b83a0c); color: #fff; font: 800 11px/1 var(--font); letter-spacing: .02em; }
+.wordmark .holic { color: #ee6a2c; font-style: italic; }
+.wordmark .tagline { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; margin-left: 12px; font-style: normal; }
+.top-actions { display: flex; gap: 8px; }
+.hx-mono { border-radius: 50%; color: #fff; font: 700 8px/var(--lg) var(--font); text-align: center; overflow: hidden; }
+.hx-nm { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wp-bar .d { background: var(--muted); opacity: .45; display: block; height: 100%; }
+.hx-tip { position: absolute; z-index: 50; max-width: 320px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; font-size: 12px; white-space: pre-line; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .12s; }
+.hx-tip.show { opacity: 1; }
+.hx-te { display: grid; gap: 4px; font-size: 13px; }
+.hx-te-e { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+.hx-edge { font-weight: 700; color: var(--edge) !important; }
+.hx-det { display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 8px 4px; align-items: start; }
+.hx-bars { display: block; margin-top: 6px; }
+.hx-heat { display: inline-block; min-width: 46px; padding: 2px 6px; border-radius: 6px; }
+.hx-wrap { white-space: normal; display: inline-block; max-width: 360px; font-size: 12px; color: var(--text-2); }
+.hx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 8px 0 14px; }
+.hx-tiles .tile { padding: 12px 14px; }
+.hx-tiles .tile .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.hx-tiles .tile .value { font-size: 22px; font-weight: 750; margin-top: 4px; }
+.hx-mult { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.sub-h { font-size: 13px; margin: 14px 0 8px; color: var(--text-2); }
+.chip { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); }
+.team-cell { display: inline-flex; align-items: center; gap: 6px; }
+.empty, .loading { color: var(--muted); padding: 30px 0; text-align: center; }
+.pp-row { cursor: pointer; }
+@media (max-width: 600px) { .top { flex-wrap: wrap; padding: 14px; } main { padding: 14px; } .wordmark .tagline { display: none; } .hx-det { grid-template-columns: 1fr; } }
+.hx-mm { margin-bottom: 14px; }
+.hx-mm-h { font-size: 15px; margin: 2px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+
+.hx-book{display:grid;gap:4px;margin:8px 0 10px;font-size:13px}
+.hx-book .lbl{margin-right:6px}

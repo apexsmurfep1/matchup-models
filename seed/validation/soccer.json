@@ -1,0 +1,9 @@
+{
+ "brier": 0.5933,
+ "brier_base": 0.6477,
+ "log_loss": 0.9942,
+ "accuracy": 0.5219,
+ "games": 6187,
+ "skill": 0.084,
+ "seasons": "2022-23 to 2025-26, top 5 leagues, 3-way"
+}

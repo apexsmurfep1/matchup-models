@@ -1,0 +1,9 @@
+{
+ "games": 4500,
+ "brier": 0.2391,
+ "brier_base": 0.2486,
+ "skill": 0.0383,
+ "log_loss": 0.6708,
+ "accuracy": 0.5796,
+ "seasons": "2022-23 to 2025-26, refit every 2 weeks"
+}

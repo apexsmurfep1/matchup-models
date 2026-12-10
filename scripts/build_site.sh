@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Daily build: refresh ESPN data, rebuild every model, assemble the site into ./site
+set -euo pipefail
+cd "$(dirname "$0")/.."
+SPORTS="cfb nhl soccer tennis"
+# seed backtest results the first time (validation is slow; rerun weekly via the workflow input)
+for s in $SPORTS; do mkdir -p data/$s; [ -f data/$s/validation.json ] || cp seed/validation/$s.json data/$s/validation.json; done
+python fetch.py all
+python -m holic.fetch all
+if [ "${VALIDATE:-0}" = "1" ]; then python build.py validate all; fi
+python build.py build all
+for s in nhl cfb soccer cbb; do python -W ignore -m holic.pipeline $s; done
+python -W ignore -m holic.tennis
+rm -rf site && mkdir -p site
+cp -r static/. site/
+for s in $SPORTS; do mkdir -p site/$s && cp output/$s/index.html site/$s/index.html; done
+python -m holic.assemble site nhl cbb cfb soccer tennis
+python theme.py site
+python hub.py site
+touch site/.nojekyll
+echo "site built: $(du -sh site | cut -f1)"

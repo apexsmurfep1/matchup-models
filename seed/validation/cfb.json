@@ -1,0 +1,9 @@
+{
+ "games": 2586,
+ "brier": 0.193,
+ "brier_base": 0.2448,
+ "skill": 0.2118,
+ "log_loss": 0.5656,
+ "accuracy": 0.6995,
+ "seasons": "2022\u20132025 FBS vs FBS, refit weekly"
+}

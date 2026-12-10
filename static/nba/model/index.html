@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NBAholic</title>
+  <meta name="description" content="NBAholic: NBA game projections, player props, injuries, line movement and matchup analytics.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 48 48%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cdefs%3E%3CradialGradient id=%22fb%22 cx=%2234%25%22 cy=%2228%25%22 r=%2278%25%22%3E %3Cstop offset=%220%22 stop-color=%22%23FFA466%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23EE6A2C%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B83A0C%22/%3E%3C/radialGradient%3E%3C/defs%3E %3Ccircle cx=%2224%22 cy=%2224%22 r=%2219%22 fill=%22url(%23fb)%22/%3E %3Cg fill=%22none%22 stroke=%22%233B1405%22 stroke-opacity=%22.55%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E %3Cpath d=%22M24 5v38%22/%3E%3Cpath d=%22M11 10.6c4.9 3.9 7.4 8.4 7.4 13.4s-2.5 9.5-7.4 13.4%22/%3E%3Cpath d=%22M37 10.6c-4.9 3.9-7.4 8.4-7.4 13.4s2.5 9.5 7.4 13.4%22/%3E%3C/g%3E %3Cpath d=%22M1.5 26H13l3.2-5.5 4.3 12.5 5-21 4.2 15.5 2.8-4H46.5%22 fill=%22none%22 stroke=%22%230F1115%22 stroke-width=%225.6%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M1.5 26H13l3.2-5.5 4.3 12.5 5-21 4.2 15.5 2.8-4H46.5%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-width=%222.6%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E %3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css?v=39">
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="brandball" cx="34%" cy="28%" r="78%">
+    <stop offset="0" stop-color="#FFA466"/><stop offset=".55" stop-color="#EE6A2C"/><stop offset="1" stop-color="#B83A0C"/></radialGradient></defs>
+  <circle cx="24" cy="24" r="19" fill="url(#brandball)"/>
+  <g fill="none" stroke="#3B1405" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round">
+    <path d="M24 5v38"/><path d="M11 10.6c4.9 3.9 7.4 8.4 7.4 13.4s-2.5 9.5-7.4 13.4"/><path d="M37 10.6c-4.9 3.9-7.4 8.4-7.4 13.4s2.5 9.5 7.4 13.4"/></g>
+  <path d="M1.5 26H13l3.2-5.5 4.3 12.5 5-21 4.2 15.5 2.8-4H46.5" fill="none" stroke="var(--surface)" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="brand-pulse" d="M1.5 26H13l3.2-5.5 4.3 12.5 5-21 4.2 15.5 2.8-4H46.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+      <div>
+        <h1 class="wordmark" aria-label="NBAholic">NBA<span class="holic">holic</span><span class="tagline">projections · props · matchups</span></h1>
+        <p class="sub" id="meta-line">Loading…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch light / dark theme">☀ Light</button>
+      <button id="density-btn" class="icon-btn" type="button" aria-pressed="false" data-tip="Tighter spacing to fit more on screen">Compact</button>
+      <button id="refresh-btn" class="btn">Refresh data</button>
+    </div>
+    <div id="share-link" class="share-link muted small"></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="games">Games</button>
+    <button class="tab" data-tab="teams">Team ratings</button>
+    <button class="tab" data-tab="props">Player props</button>
+    <button class="tab" data-tab="injuries">Injuries</button>
+    <button class="tab" data-tab="model">Model</button>
+  </nav>
+
+  <main>
+    <section id="tab-games" class="panel active"><div class="skel-grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+
+    <section id="tab-teams" class="panel">
+      <p class="note">Season-to-date, per 100 possessions. <b>Adj Net</b> corrects net rating for opponent strength and venue. Click a column to sort.</p>
+      <div class="rank-strip" id="rank-strip"></div>
+      <div class="table-wrap"><table id="teams-table" class="data"><tbody><tr><td class="loading">Loading ratings…</td></tr></tbody></table></div>
+    </section>
+
+    <section id="tab-props" class="panel">
+      <div class="prop-controls">
+        <label>Date <select id="pp-date"></select></label>
+        <label>Game <select id="pp-game"></select></label>
+        <label>Player <input id="pp-search" type="search" placeholder="Search"></label>
+        <label data-tip="Hide players projected for fewer minutes">Min minutes <select id="pp-minf">
+          <option value="0">Any</option><option value="15">15+</option><option value="20">20+</option><option value="25">25+</option><option value="30">30+</option></select></label>
+        <label data-tip="Model probability minus the book's no-vig probability, on the better side">Edge <select id="pp-edgef">
+          <option value="0">Any</option><option value="3">3+ pts</option><option value="5">5+ pts</option><option value="8">8+ pts</option></select></label>
+        <label class="chk"><input id="pp-lined" type="checkbox"> Posted lines only</label>
+        <label class="chk" data-tip="Opponent's projection effect is positive for this stat (defense vs position + who's available)"><input id="pp-soft" type="checkbox"> Soft matchups only</label>
+        <label class="chk" data-tip="Only props where the edge is backed by at least two other lenses (matchup, play type, similar players, form)"><input id="pp-aligned" type="checkbox"> Aligned only</label>
+        <div class="stat-bar" id="pp-stats" role="tablist" aria-label="Prop market"></div>
+      </div>
+      <div class="sec-head"><h3>Top edges on this date</h3><span class="muted small" id="pp-top-note"></span></div>
+      <div class="top-edges" id="pp-top"></div>
+      <p class="note" id="pp-note"></p>
+      <div class="table-wrap"><table id="pp-table" class="data props-table"><tbody><tr><td class="loading">Loading props…</td></tr></tbody></table></div>
+      <details class="pp-acc"><summary>Defense vs position (DvP) tables</summary>
+        <p class="note">What each team allows per minute to a position, vs league average: season to date, shrunk toward the team's
+          last-season numbers until the sample builds. Deeper color = bigger effect; hover a cell for the plain-English version.
+          Teams playing on the selected date are marked with a dot. Click a column to sort.</p>
+        <label class="dvp-ctl">Position <select id="dvp-pos"><option value="G">Guards</option><option value="F">Forwards</option><option value="C" selected>Centers</option></select></label>
+        <div id="dvp-legend"></div>
+        <div class="table-wrap"><table id="dvp-table" class="data heatmap"></table></div></details>
+      <details class="pp-acc"><summary>Defense vs play type (Synergy)</summary>
+        <p class="note">Points per possession each defense allows in each play type, this season, shrunk toward league average on small samples
+          (small number = rank, 1 = stingiest). Color shows PPP allowed vs league average in that play type. "Overall" weights every team by the same league-wide
+          play-type mix. Click a column to sort. Display only: the endpoint has no date filter, so the model can't train on in-season values.</p>
+        <label class="dvp-ctl">Window <select id="ptd-mode"><option value="season">Season to date</option></select></label>
+        <span class="muted small" id="ptd-recent-note"></span>
+        <div id="ptd-legend"></div>
+        <div class="table-wrap"><table id="ptd-table" class="data heatmap"></table></div></details>
+      <details class="pp-acc"><summary>Play-type matchup screen (selected date)</summary>
+        <p class="note">Players projected for 20+ minutes whose most-used actions face the softest and toughest defenses tonight:
+          the opponent's PPP allowed vs league in each action, weighted by how often he runs it (this season).</p>
+        <div class="two-col"><div><h3 class="sub-h">Softest play-type matchups</h3><div class="table-wrap"><table id="pts-soft" class="data"></table></div></div>
+          <div><h3 class="sub-h">Toughest play-type matchups</h3><div class="table-wrap"><table id="pts-tough" class="data"></table></div></div></div></details>
+      <details class="pp-acc"><summary>Live prop record (paper trading vs DraftKings)</summary><div id="pp-record"></div></details>
+      <details class="pp-acc"><summary>How accurate are the projections?</summary><div id="pp-acc"></div></details>
+    </section>
+
+    <section id="tab-injuries" class="panel">
+      <h2 style="margin-top:4px">Official NBA injury report</h2>
+      <p class="note">Pulled automatically from the league's official report (updated every 15 minutes). Each player is valued from
+        his expected minutes and season-to-date production and on-court impact; the model then re-projects the game with him out.
+        Chance he sits: Out 100%, Doubtful 85%, Questionable 45%, Probable 5%. <b>*</b> = carried forward from the latest report to
+        later games at reduced weight. Players with 0 expected minutes have been out a while, so their absence is already in the team's numbers.</p>
+      <div class="row-actions" style="margin:0 0 12px"><button id="off-refresh" class="btn">Fetch latest injuries &amp; lines</button><span id="off-meta" class="muted"></span></div>
+      <div class="table-wrap"><table id="off-table" class="data"></table></div>
+
+      <div class="manual-adj">
+      <h2>Manual adjustments</h2>
+      <p class="note">Use for news the report doesn't have yet. <b>Impact</b> = points of margin the team loses if the player is fully out. Status scales it:
+        Out 100%, Doubtful 75%, Questionable 40%, Probable 10%. Leave the date blank to apply to every upcoming game.
+        Saving re-projects all games immediately.</p>
+      <div class="table-wrap"><table id="inj-table" class="data"></table></div>
+      <div class="row-actions">
+        <button id="inj-add" class="btn ghost">+ Add player</button>
+        <button id="inj-save" class="btn">Save &amp; re-project</button>
+        <span id="inj-msg" class="muted"></span>
+      </div>
+      </div>
+    </section>
+
+    <section id="tab-model" class="panel"><div class="loading">Loading model performance…</div></section>
+  </main>
+
+  <div id="pdrawer" class="pdrawer" hidden>
+    <div class="pd-backdrop"></div>
+    <aside class="pd-panel" role="dialog" aria-modal="true" aria-labelledby="pf-title">
+      <div class="pd-bar"><span class="muted small">Player profile</span><button type="button" class="pd-close btn ghost small" aria-label="Close profile">✕ Close</button></div>
+      <div class="pd-body"></div>
+    </aside>
+  </div>
+  <script src="static-api.js"></script>
+<script src="logos.js"></script>
+  <script src="app.js?v=39"></script>
+  <script src="props.js?v=39"></script>
+</body>
+</html>

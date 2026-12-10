@@ -1,0 +1,9 @@
+{
+ "games": 18806,
+ "brier": 0.2205,
+ "brier_base": 0.2499,
+ "skill": 0.1177,
+ "log_loss": 0.6308,
+ "accuracy": 0.6403,
+ "seasons": "Jan 2025 \u2013 now, ATP + WTA, both players rated beforehand, refit every 2 weeks"
+}

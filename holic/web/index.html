@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>holic</title>
+  <meta name="claude:search" content="A sports projection site in the NBAholic style: game projections with win probabilities, spreads and totals against the betting line, team ratings, player prop projections with posted lines, injuries and model backtests. Dark dashboard with game cards, sortable tables and a props screener.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../nba/model/styles.css">
+  <link rel="stylesheet" href="../../holic/holic.css">
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="hx-mark" id="mark" aria-hidden="true"></span>
+      <div>
+        <h1 class="wordmark" id="wordmark">…<span class="holic">holic</span></h1>
+        <p class="sub" id="meta-line">Loading…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="theme-btn" class="icon-btn" type="button">☀ Light</button>
+      <button id="density-btn" class="icon-btn" type="button" aria-pressed="false">Compact</button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="games">Games</button>
+    <button class="tab" data-tab="teams">Team ratings</button>
+    <button class="tab" data-tab="props" id="props-tab">Player props</button>
+    <button class="tab" data-tab="injuries">Injuries</button>
+    <button class="tab" data-tab="model">Model</button>
+  </nav>
+  <main>
+    <section id="tab-games" class="panel active"><div class="loading">Loading games…</div></section>
+    <section id="tab-teams" class="panel"></section>
+    <section id="tab-props" class="panel"></section>
+    <section id="tab-injuries" class="panel"></section>
+    <section id="tab-model" class="panel"></section>
+  </main>
+  <div id="tip" class="hx-tip" role="tooltip"></div>
+  <script src="../../holic/holic.js"></script>
+</body>
+</html>

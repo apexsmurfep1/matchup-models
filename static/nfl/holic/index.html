@@ -1,0 +1,1066 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NFLholic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sports-analytics desk. Sticky top nav with four views; dashboard hero (this week's card) first;
+   cards with soft elevation; dense tables with sticky headers; side rail on wide screens for long pages. */
+:root {
+  /* dark-first */
+  --bg: #0d1012; --surface: #151a1d; --surface-2: #1c2226; --raise: #222a2f; --line: #283036;
+  --ink: #eef2f0; --muted: #98a3a7; --faint: #6c777c;
+  --accent: #2fc9a8; --accent-ink: #03140f; --accent-soft: rgba(47, 201, 168, .14);
+  --take: #3ddc97; --take-soft: rgba(61, 220, 151, .15);
+  --fade: #f2b544; --fade-soft: rgba(242, 181, 68, .15);
+  --pass: #8c979c; --pass-soft: rgba(140, 151, 156, .16);
+  --neg: #f06b6b; --neg-soft: rgba(240, 107, 107, .15);
+  --shadow: 0 1px 1px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28);
+  --radius: 12px;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --field: rgba(255,255,255,.035);
+  --ui: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f5f4; --surface: #ffffff; --surface-2: #f2f5f4; --raise: #e9eeec; --line: #dce2e0;
+    --ink: #111719; --muted: #5a6569; --faint: #8a9498;
+    --accent: #0d8c73; --accent-ink: #ffffff; --accent-soft: rgba(13, 140, 115, .1);
+    --take: #0f8a5c; --take-soft: rgba(15, 138, 92, .1);
+    --fade: #a86a0c; --fade-soft: rgba(196, 128, 20, .12);
+    --pass: #6b767a; --pass-soft: rgba(107, 118, 122, .12);
+    --neg: #c43f3b; --neg-soft: rgba(196, 63, 59, .1);
+    --shadow: 0 1px 2px rgba(16,24,22,.06), 0 6px 18px rgba(16,24,22,.06); --field: rgba(10,60,40,.05);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f3f5f4; --surface: #ffffff; --surface-2: #f2f5f4; --raise: #e9eeec; --line: #dce2e0;
+  --ink: #111719; --muted: #5a6569; --faint: #8a9498;
+  --accent: #0d8c73; --accent-ink: #ffffff; --accent-soft: rgba(13, 140, 115, .1);
+  --take: #0f8a5c; --take-soft: rgba(15, 138, 92, .1);
+  --fade: #a86a0c; --fade-soft: rgba(196, 128, 20, .12);
+  --pass: #6b767a; --pass-soft: rgba(107, 118, 122, .12);
+  --neg: #c43f3b; --neg-soft: rgba(196, 63, 59, .1);
+  --shadow: 0 1px 2px rgba(16,24,22,.06), 0 6px 18px rgba(16,24,22,.06); --field: rgba(10,60,40,.05);
+  color-scheme: light;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- top nav ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+.topnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.topnav-in { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 800; font-style: italic; font-size: 25px; line-height: 1; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.brand em { font-style: italic; color: var(--accent); }
+.themebtn { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; cursor: pointer; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+.themebtn:hover { color: var(--ink); border-color: var(--accent); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 13.5px; padding: 7px 12px; border-radius: 8px; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); background: var(--surface-2); }
+.tabs a[aria-current="page"] { color: var(--ink); background: var(--raise); }
+.updated { margin-left: auto; color: var(--faint); font-size: 12px; white-space: nowrap; }
+@media (max-width: 720px) { .updated { display: none; } .brand { font-size: 21px; } .brand svg { width: 24px; height: 24px; } .themebtn .tlabel { display: none; } .topnav-in { gap: 10px; flex-wrap: wrap; } .tabs { order: 3; flex-basis: 100%; } }
+.topnav-in .themebtn { flex: none; }
+@media (max-width: 720px) { .topnav-in .themebtn { margin-left: auto; } }
+
+/* ---------- page ---------- */
+.page { max-width: 1240px; margin: 0 auto; padding-block: 24px 64px; display: grid; gap: 22px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.page > * { min-width: 0; }
+.head { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--display); font-size: clamp(36px, 6vw, 56px); line-height: .95; letter-spacing: .005em; font-weight: 800; font-style: italic; text-transform: uppercase; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 26px; line-height: 1; letter-spacing: .01em; font-weight: 800; text-transform: uppercase; margin: 0; text-wrap: balance; }
+/* page header band: faint yard lines, like a field seen from above */
+.head { position: relative; padding: 22px 20px 20px; border-radius: 16px; border: 1px solid var(--line); overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--field) calc(10% - 1px) 10%),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)) 0%, var(--surface) 60%); }
+.head::after { content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; border: 2px solid var(--field); pointer-events: none; }
+.head > * { position: relative; }
+/* logos & headshots */
+.tl { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; flex: none; }
+.tl.md { width: 30px; height: 30px; } .tl.lg { width: 48px; height: 48px; }
+.tl-fb { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-2); font-family: var(--mono); font-size: 8px; font-weight: 700; color: var(--muted); vertical-align: middle; flex: none; }
+.team { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 650; }
+.hs { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--surface-2); border: 2px solid var(--line); flex: none; }
+.hs.sm { width: 28px; height: 28px; border-width: 1.5px; }
+.hs-fb { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--line); font-weight: 800; color: var(--muted); flex: none; }
+.hs-fb.sm { width: 28px; height: 28px; font-size: 11px; }
+.matchup { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.matchup .at { color: var(--faint); font-size: 12px; }
+h3 { font-size: 15px; font-weight: 700; margin: 0; }
+.sub { color: var(--muted); margin: 0; max-width: 72ch; }
+.small { font-size: 12px; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.pad { padding: 16px; }
+.stack { display: grid; gap: 12px; }
+.stack > *, .hero > *, .plays > *, .fold-body > *, .grid-2 > *, .turn > * { min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.grid-2 > *, .grid-3 > *, .stat-grid > * { min-width: 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- badges & pills ---------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .02em; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.take { color: var(--take); background: var(--take-soft); }
+.pill.fade { color: var(--fade); background: var(--fade-soft); }
+.pill.pass { color: var(--pass); background: var(--pass-soft); }
+.tier { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-weight: 800; font-size: 12.5px; font-family: var(--mono); }
+.tier.A { background: var(--accent); color: var(--accent-ink); }
+.tier.B { border: 1.5px solid var(--accent); color: var(--accent); }
+.tier.C { border: 1.5px solid var(--faint); color: var(--muted); }
+.tier.none { color: var(--faint); }
+.status { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+.status.pending { color: var(--muted); background: var(--surface-2); }
+.status.live { color: var(--fade); background: var(--fade-soft); }
+.status.W { color: var(--take); background: var(--take-soft); } .status.L { color: var(--neg); background: var(--neg-soft); } .status.P { color: var(--pass); background: var(--pass-soft); }
+.conf { font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
+.conf.high { color: var(--take); } .conf.medium { color: var(--fade); } .conf.low { color: var(--faint); }
+.chip { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
+.chip b { font-family: var(--mono); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.pos { color: var(--take); } .neg { color: var(--neg); } .amber { color: var(--fade); }
+
+/* ---------- controls ---------- */
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { font: inherit; font-weight: 600; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.ctl { display: grid; gap: 5px; min-width: 0; }
+.ctl > span, .ctl > label { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+select, input[type="search"], input[type="number"] { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; max-width: 100%; }
+input[type="search"] { width: 220px; }
+.btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.toggles { display: flex; flex-wrap: wrap; gap: 4px; }
+.toggles button { font: inherit; font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface-2); color: var(--faint); cursor: pointer; }
+.toggles button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; padding: 14px 16px; }
+.wgrid { display: flex; flex-wrap: wrap; gap: 8px; }
+.wgrid label { display: grid; gap: 2px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.wgrid input { width: 64px; }
+
+/* ---------- tables ---------- */
+.tablewrap { overflow: auto; border-radius: var(--radius); }
+.tablewrap.tall { max-height: 72vh; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { position: sticky; top: 0; z-index: 2; background: var(--surface); text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; }
+.zebra tbody tr:nth-child(even):not(.detail):not(.grouprow) td { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--surface-2) !important; }
+.sorth { all: unset; cursor: pointer; } .sorth[aria-pressed="true"] { color: var(--accent); }
+.rk { font-family: var(--mono); font-weight: 700; font-size: 14px; width: 36px; color: var(--muted); }
+.tname { font-weight: 650; white-space: nowrap; }
+.tname small { display: block; font-family: var(--mono); font-weight: 500; font-size: 11px; color: var(--faint); }
+.pl { white-space: nowrap; }
+.pl .v { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-left: 5px; }
+.pl .v.elite { color: var(--take); font-weight: 600; }
+.total { font-family: var(--mono); font-weight: 700; font-size: 14px; }
+.meter { width: 90px; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.mv { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.mv.up { color: var(--take); } .mv.down { color: var(--neg); } .mv.flat { color: var(--faint); }
+.range { font-family: var(--mono); font-size: 12px; white-space: nowrap; } .range.wide { color: var(--neg); font-weight: 600; }
+.flag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; margin: 1px 3px 1px 0; border-radius: 5px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.flag.injury { color: var(--neg); background: var(--neg-soft); } .flag.committee, .flag.moved { color: var(--fade); background: var(--fade-soft); }
+.injdot { color: var(--neg); font-size: 9px; vertical-align: 2px; margin-left: 3px; }
+tr.grouprow td { background: var(--surface-2); font-weight: 800; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+tr.detail > td { background: var(--surface-2); padding: 14px 16px; }
+.tie { font-family: var(--mono); font-size: 10px; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 5px; }
+.mult { font-family: var(--mono); font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+.mult.up { color: var(--take); background: var(--take-soft); } .mult.down { color: var(--neg); background: var(--neg-soft); } .mult.flat { color: var(--faint); }
+
+/* ---------- this week's card ---------- */
+.hero { display: grid; gap: 14px; }
+.hero-top { display: flex; justify-content: space-between; align-items: end; gap: 14px; flex-wrap: wrap; }
+.plays { display: grid; gap: 8px; }
+details.play { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+details.play[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+details.play > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 78px minmax(110px, 1.1fr) minmax(170px, 1.6fr) 36px 92px 70px 76px; gap: 10px; align-items: center; padding: 11px 14px; }
+details.play > summary::-webkit-details-marker { display: none; }
+details.play > summary:hover { background: var(--surface-2); }
+.p-time { font-size: 12px; color: var(--muted); line-height: 1.25; }
+.p-game { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+.p-game small { display: block; font-weight: 500; font-size: 11.5px; color: var(--faint); font-family: var(--mono); }
+.p-res { font-family: var(--mono); font-size: 12.5px; text-align: right; }
+.p-unit { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; }
+.p-body { padding: 4px 16px 16px; display: grid; gap: 12px; border-top: 1px solid var(--line); background: var(--surface-2); }
+.p-body .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 16px; padding-top: 12px; }
+.kv div { display: grid; gap: 2px; }
+.kv span { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.kv b { font-weight: 600; font-size: 13.5px; }
+.why { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 0; }
+.qbout { color: var(--neg); font-weight: 600; }
+@media (max-width: 760px) {
+  details.play > summary { grid-template-columns: 1fr auto; grid-template-areas: "game tier" "play play" "meta meta"; row-gap: 6px; }
+  .p-time { grid-area: meta; } .p-game { grid-area: game; } .p-play { grid-area: play; } .p-tier { grid-area: tier; }
+  .p-res, .p-unit, .p-stat { display: none; }
+  .p-time::after { content: attr(data-extra); margin-left: 8px; color: var(--faint); }
+}
+.ticket { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.stat { padding: 14px; display: grid; gap: 4px; align-content: start; }
+.stat span { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+.stat b { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.stat small { color: var(--muted); font-size: 12px; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.link-card { text-decoration: none; color: var(--ink); padding: 16px; display: grid; gap: 4px; transition: border-color .15s; }
+.link-card:hover { border-color: var(--accent); }
+.link-card b { font-size: 15px; } .link-card span { color: var(--muted); font-size: 13px; }
+
+/* ---------- disclosure ---------- */
+details.how, details.fold { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+details.how > summary, details.fold > summary { cursor: pointer; padding: 13px 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; list-style: none; }
+details.how > summary::-webkit-details-marker, details.fold > summary::-webkit-details-marker { display: none; }
+details.how > summary::before, details.fold > summary::before { content: "+"; font-family: var(--mono); color: var(--accent); width: 14px; }
+details[open].how > summary::before, details[open].fold > summary::before { content: "−"; }
+details.how > summary small, details.fold > summary small { font-weight: 500; color: var(--faint); margin-left: auto; }
+.fold-body { padding: 0 16px 16px; display: grid; gap: 14px; min-width: 0; }
+.fold-body > * { min-width: 0; }
+.prose { max-width: 72ch; } .prose p { margin: 0 0 8px; } .prose ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* ---------- rules cards ---------- */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.rule { padding: 14px; display: grid; gap: 6px; align-content: start; }
+.rule .r-top { display: flex; align-items: center; gap: 8px; }
+.rule .r-n { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+.rule p { margin: 0; color: var(--muted); font-size: 13px; }
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.formula span { font-family: var(--mono); font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+.formula i { font-style: normal; color: var(--faint); font-family: var(--mono); }
+.formula b { font-family: var(--mono); font-size: 12.5px; padding: 3px 9px; border-radius: 7px; border: 1.5px solid var(--accent); }
+
+/* ---------- side rail ---------- */
+.withrail { display: grid; gap: 22px; }
+.rail { display: none; }
+@media (min-width: 1100px) {
+  .withrail { grid-template-columns: 200px minmax(0, 1fr); align-items: start; }
+  .rail { display: grid; gap: 2px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .rail a { text-decoration: none; color: var(--muted); font-size: 13px; padding: 6px 10px; border-radius: 7px; border-left: 2px solid transparent; }
+  .rail a:hover { color: var(--ink); background: var(--surface-2); }
+  .rail b { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); padding: 10px 10px 4px; }
+}
+.content { display: grid; gap: 26px; min-width: 0; }
+.content > section { display: grid; gap: 12px; scroll-margin-top: 72px; min-width: 0; }
+.content > section > * { min-width: 0; }
+
+/* ---------- matchup center ---------- */
+.weekbar { display: flex; flex-wrap: wrap; gap: 4px; }
+.weekbar button { font: inherit; font-family: var(--mono); font-size: 12.5px; font-weight: 600; min-width: 36px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.weekbar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.gamegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.gcard { text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; cursor: pointer; display: grid; gap: 2px; }
+.gcard:hover { border-color: var(--accent); }
+.gcard[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.gcard b { font-size: 14px; }
+.gcard span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.report { display: grid; gap: 14px; min-width: 0; }
+.report > * { min-width: 0; }
+.mhead { padding: 16px; display: grid; gap: 10px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { padding: 14px; display: grid; gap: 10px; align-content: start; }
+.sw ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.sw li { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; font-size: 13px; }
+.sw h4 { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.sw h4.s { color: var(--take); } .sw h4.w { color: var(--neg); }
+.lanes { display: flex; flex-wrap: wrap; gap: 6px; }
+.lane { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; padding: 4px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.lane .e { font-family: var(--mono); font-weight: 700; }
+.scen { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.scard { padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.scard.hit { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.scard .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.scard .prob { font-family: var(--mono); font-weight: 700; font-size: 20px; }
+.bar { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--accent); }
+.alt { display: block; font-family: var(--mono); font-size: 11.5px; white-space: nowrap; color: var(--muted); }
+.turn { display: grid; gap: 8px; }
+.you, .grok { border-radius: 10px; padding: 12px 14px; }
+.you { background: var(--accent-soft); max-width: 72ch; }
+.you p, .grok p { margin: 0 0 6px; }
+.grok { background: var(--surface-2); }
+.grok ul { margin: 0 0 6px; padding-left: 18px; display: grid; gap: 3px; }
+.who { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+
+/* team color stripe on play rows and game cards */
+details.play { border-left: 4px solid var(--c1, var(--line)); }
+.gcard { border-left: 4px solid var(--c1, var(--line)); }
+.gcard .lg-row { display: flex; align-items: center; gap: 6px; }
+.mlogos { display: flex; align-items: center; gap: 12px; }
+.mlogos .at { font-family: var(--display); font-weight: 800; font-size: 20px; color: var(--faint); }
+/* player projection cards */
+.pbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; justify-content: space-between; }
+.pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.pcard { display: grid; gap: 10px; padding: 14px; align-content: start; border-top: 3px solid var(--c1, var(--line)); min-width: 0; }
+.pcard-top { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.pcard-top .who2 { min-width: 0; flex: 1; display: grid; gap: 2px; }
+.pcard-top .nm { font-family: var(--display); font-size: 21px; font-weight: 800; line-height: 1; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard-top .meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.pcard table { font-size: 12.5px; }
+.pcard td, .pcard th { padding: 6px 6px; }
+.pcard th { position: static; background: none; }
+.pcard .statname { font-weight: 600; white-space: nowrap; }
+.pcard .alts { display: flex; flex-wrap: wrap; gap: 4px; }
+.pcard .alts span { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.pcard .alts span b { color: var(--ink); font-weight: 600; }
+.pcard .altrow td { padding-top: 0; border-bottom: 1px solid var(--line); }
+.pcard tbody tr.statrow td { border-bottom: 0; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .meter i, .bar i { transition: width .25s ease; } }
+</style>
+
+<nav class="topnav" aria-label="Main">
+  <div class="topnav-in">
+    <a class="brand" href="#home" aria-label="NFLholic home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-35 16 16)"><ellipse cx="16" cy="16" rx="13" ry="8.2" fill="var(--accent)"/><path d="M7.2 12.2c1 1.3 1 6.3 0 7.6M24.8 12.2c-1 1.3-1 6.3 0 7.6" stroke="var(--accent-ink)" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M11.5 16h9" stroke="var(--accent-ink)" stroke-width="1.6" stroke-linecap="round"/><path d="M13 14.4v3.2M15 14.4v3.2M17 14.4v3.2M19 14.4v3.2" stroke="var(--accent-ink)" stroke-width="1.3" stroke-linecap="round"/></g></svg>
+      <span>NFL<em>holic</em></span>
+    </a>
+    <div class="tabs">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#rankings" data-view="rankings">Rankings</a>
+      <a href="#matchups" data-view="matchups">Matchup Center</a>
+      <a href="#rules" data-view="rules">Rules &amp; Performance</a>
+    </div>
+    <div class="updated" id="nav-updated"></div>
+    <button type="button" class="themebtn" id="themebtn" aria-label="Color theme"><span aria-hidden="true" id="themeicon">◐</span><span class="tlabel" id="themelabel">Auto</span></button>
+  </div>
+</nav>
+
+<!-- ======================= HOME ======================= -->
+<main class="page" id="view-home">
+  <section class="hero">
+    <div class="hero-top">
+      <div class="head">
+        <div class="eyebrow" id="home-eyebrow">Core Match v4 · this week</div>
+        <h1 id="home-title">This week's card</h1>
+        <p class="sub" id="home-sub">Loading the card…</p>
+      </div>
+      <div class="legend" aria-label="Legend">
+        <span class="pill take">TAKE</span><span class="pill fade">FADE NUMBER</span><span class="pill pass">PASS</span>
+        <span class="chip"><span class="tier A">A</span> 0.5–1u</span><span class="chip"><span class="tier B">B</span><span class="tier C">C</span> 0.5u</span>
+      </div>
+    </div>
+    <div class="plays" id="home-plays" aria-live="polite"></div>
+    <div class="card ticket" id="home-ticket"></div>
+  </section>
+
+  <section class="stack">
+    <div class="section-title"><h2>Season at a glance</h2><a href="#rules-performance">Full record →</a></div>
+    <div class="stat-grid" id="home-stats"></div>
+  </section>
+
+  <section class="links">
+    <a class="card link-card" href="#rankings"><b>Full rankings →</b><span>Starter PPR power rankings and v4 team scores</span></a>
+    <a class="card link-card" href="#matchups"><b>Matchup reports →</b><span>Script, edges, scenarios and player projections for every game</span></a>
+    <a class="card link-card" href="#rules"><b>Model rules →</b><span>How v4 decides, week-by-week record, and the ledger</span></a>
+  </section>
+
+  <details class="how">
+    <summary>How this card is made <small>Core Match v4</small></summary>
+    <div class="fold-body">
+      <div class="formula" aria-label="Team score formula"><span>Offense</span><i>+</i><span>DST</span><i>+</i><span>PassOL</span><i>+</i><span>RushOL×0.4</span><i>+</i><span>OC</span><i>+</i><span>DC</span><i>+</i><span>PressureAdj</span><i>+</i><span>QBTag</span><i>=</i><b>Team score</b></div>
+      <div class="prose"><p>The closing line is the starting point; the model never makes its own spread. It only votes on the gap: <b>TAKE</b> the favorite, <b>FADE NUMBER</b> (take the points), or <b>PASS</b>. Click any play to see which rule decided it. The full rules are on <a href="#rules-v4">Rules &amp; Performance</a>.</p>
+      <p class="small">Lines are DraftKings via ESPN and move until kickoff. Finished games are graded at −110 with a flat 0.5u stake. This is a model's output, not betting advice.</p></div>
+    </div>
+  </details>
+</main>
+
+<!-- ======================= RANKINGS ======================= -->
+<main class="page" id="view-rankings" hidden>
+  <div class="head">
+    <div class="eyebrow" id="rk-eyebrow">Team power rankings</div>
+    <h1>Team power rankings</h1>
+    <p class="sub">Two independent ways to rank all 32 teams: the starter PPR model from your first Grok conversation, and the Core Match v4 team score.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Ranking view">
+    <button type="button" id="rk-tab-starter" aria-pressed="true">Starter PPR rankings</button>
+    <button type="button" id="rk-tab-v4" aria-pressed="false">Core Match v4 team scores</button>
+  </div>
+
+  <div id="rk-starter" class="stack">
+    <div class="card controls" aria-label="Ranking options">
+      <div class="ctl"><span>Rankings</span>
+        <div class="seg" role="group" id="sources">
+          <button type="button" data-src="ros" aria-pressed="true">Current</button>
+          <button type="button" data-src="original" aria-pressed="false">Original (Sep 10)</button>
+        </div></div>
+      <div class="ctl"><label for="method">Scoring method</label>
+        <select id="method">
+          <option value="ecr">Overall ECR sum (original)</option>
+          <option value="weighted">Volume-weighted ECR</option>
+          <option value="pos">Positional rank sum</option>
+          <option value="points">Actual PPR points per game</option>
+        </select></div>
+      <div class="ctl"><span>Slots counted</span><div class="toggles" id="slots"></div></div>
+      <div class="ctl"><span>Presets</span><div class="row">
+        <button class="btn" id="preset-full" type="button">Lineup + DST</button>
+        <button class="btn" id="preset-off" type="button">Offense</button>
+        <button class="btn" id="preset-depth" type="button">Depth</button></div></div>
+      <div class="ctl"><label for="groupby">Group by</label>
+        <select id="groupby"><option value="none">No grouping</option><option value="division">Division</option><option value="conference">Conference</option></select></div>
+      <div class="ctl"><label for="q">Search</label><input id="q" type="search" placeholder="Team or player"></div>
+      <div class="ctl" id="weights" hidden style="flex-basis:100%"><span>Weights (higher counts more)</span>
+        <div class="row"><div class="wgrid"></div><button class="btn" id="weights-reset" type="button">Reset</button></div></div>
+    </div>
+    <div class="row small" id="summary"></div>
+    <div class="card"><div class="tablewrap tall"><table class="zebra" id="board" style="min-width:1080px">
+      <thead id="board-head"></thead>
+      <tbody id="rows"><tr><td style="padding:18px" class="small">Loading rankings…</td></tr></tbody>
+    </table></div></div>
+    <p class="small">Click a team for its full lineup, rank under every assumption and uncertainty flags. Click a position header to sort by that position. Range = best and worst rank across all four methods, with and without depth (red = 10+ places).</p>
+    <details class="how">
+      <summary>How this model works <small>Starter PPR model</small></summary>
+      <div class="fold-body" id="rk-how-starter"></div>
+    </details>
+  </div>
+
+  <div id="rk-v4" class="stack" hidden>
+    <div class="row"><div class="ctl"><label for="v4q">Search</label><input id="v4q" type="search" placeholder="Team or player"></div><p class="small" id="v4-note" style="margin:0"></p></div>
+    <div class="card"><div class="tablewrap tall"><table class="zebra" id="v4s" style="min-width:1080px"><thead id="v4s-head"></thead><tbody id="v4s-rows"></tbody></table></div></div>
+    <p class="small">Lower is better. Click a column to sort and a team to see its lineup and carry breakdown.</p>
+    <details class="how">
+      <summary>How this score works <small>Core Match v4</small></summary>
+      <div class="fold-body"><div class="prose">
+        <p>Team score = Offense + DST + PassOL + RushOL×0.4 + OC + DC + PressureAdj + QBTag. Offense is the summed FantasyPros rest-of-season rank of the team's current ESPN depth-chart QB1, RB1, WR1–3 and TE1, and DST is its defense's rank. Both are rebuilt every refresh.</p>
+        <p>“Carry” is everything else: the blocking, coordinator, pressure and QB adjustments from your Week 5 workbook, carried forward as the workbook does. See <a href="#rules-workbook">the workbook</a>.</p></div></div>
+    </details>
+  </div>
+</main>
+
+<!-- ======================= MATCHUP CENTER ======================= -->
+<main class="page" id="view-matchups" hidden>
+  <div class="head">
+    <div class="eyebrow" id="pg-eyebrow">Matchup Center · separate model</div>
+    <h1>Matchup Center</h1>
+    <p class="sub">Script, strengths and weaknesses, collisions, scenarios and player projections for every game, from open play-by-play data. This model shares no data with the rankings or Core Match v4.</p>
+  </div>
+  <div class="stat-grid" id="pg-summary"></div>
+  <div class="card pad stack">
+    <div class="section-title"><h2>Pick a game</h2><div class="weekbar" id="pg-weeks" role="group" aria-label="Week"></div></div>
+    <div class="gamegrid" id="pg-list"></div>
+  </div>
+  <article class="report" id="pg-report" aria-live="polite"><p class="small">Loading matchups…</p></article>
+
+  <details class="how" id="matchups-how">
+    <summary>How this model works <small>Matchup &amp; prop analysis</small></summary>
+    <div class="fold-body">
+      <div class="rules">
+        <div class="card rule"><h3>Form</h3><p>This season's plays before the game, blended with last season at games ÷ (games + 8). After 10 games that's 56% current.</p></div>
+        <div class="card rule"><h3>Edges and lanes</h3><p>Success, explosives, EPA and situational rates with σ vs the league. Lanes = how often an offense goes to a gap or zone × how much extra success the defense allows there.</p></div>
+        <div class="card rule"><h3>Confidence</h3><p>High needs a strong signal (1.5σ+, or 8+ points of success) and enough data. Only High items count as structural edges. Low = a soft spot to watch.</p></div>
+        <div class="card rule"><h3>Scenarios</h3><p>Odds from the spread (margins vary about ±13.5 points around it); each team's real play-calling when leading, close or trailing.</p></div>
+        <div class="card rule"><h3>Projections</h3><p>½ season avg + ½ last 3 (QBs: starts only) × matchup factor (0.8–1.2) × team scale (0.85–1.15). 50% range and fair odds at alternative lines from the player's own game-to-game spread.</p></div>
+        <div class="card rule"><h3>Limits</h3><p>No posted prop lines (compare the fair odds yourself). Bell-curve ranges understate blowups. No coverage schemes or snap counts. Not betting advice.</p></div>
+      </div>
+      <p class="small" id="pg-generated"></p>
+      <p class="small">Data: nflverse play-by-play, player stats, injury reports and schedules (CC-BY 4.0), the same open data NFL Savant builds on. NFL Savant itself asks AI tools not to collect its content, so it isn't used directly.</p>
+    </div>
+  </details>
+
+  <details class="fold" id="matchups-grok">
+    <summary>Original Grok analysis: Tampa Bay at Dallas, Week 5 <small>graded</small></summary>
+    <div class="fold-body">
+      <p class="sub">Grok's read of the Thursday-night game from NFL Savant's matchup page. Final: <b>TB 24, DAL 16</b>. The 9.5-point underdog won outright.</p>
+      <div class="turn"><div class="you"><span class="who">You</span><p>Linked NFL Savant's TB at DAL matchup: “Analysis and give me break down of everything. What kind script does game look like? Where is the weakness and strength?”</p></div>
+        <div class="grok"><span class="who">Grok</span>
+          <p>A mismatch in efficiency rather than talent: Tampa Bay 0-4 with a rookie QB, Dallas 2-2 and scoring at a top-tier rate. Short week, indoors, Dallas −7.5 to −8.5, total near 48, implied about 28–20.</p>
+          <ul><li><b>Script:</b> about 68 snaps a side, both offenses ~65% shotgun. TB 56% pass with a 12% deep rate (success 40.2%, explosives −1.2σ). DAL 58.5% dropbacks, +4.2 pp pass over expected, success 47.1% (+1.2σ). If Dallas leads, it's a rookie dropback game; if close, Tampa Bay runs at Dallas's soft spot.</li>
+          <li><b>Strengths:</b> Dallas offense (30.5 ppg, Prescott 8 TD / 1 INT, Lamb 32% of targets); Tampa Bay run defense (3rd); Tampa Bay run game (Irving 58% of carries, plus at left tackle, Dallas allowed a league-high 188 QB rush yards).</li>
+          <li><b>Weaknesses:</b> TB QB (Mayfield out, Daniels 148 yds and 2 INT in his first start, −5 turnover margin); TB secondary (Winfield, Morrison out); DAL defense (31st vs run, worst dropback success allowed, 0 INT, 4 sacks; soft short middle and short left); DAL run game (25th).</li>
+          <li><b>Collisions:</b> TB's path is Irving behind the left tackle, Daniels on the edge, Egbuka intermediate middle. DAL's is Lamb and Flournoy short left, Pickens short right, Williams at the goal line.</li></ul></div></div>
+      <div class="turn"><div class="you"><span class="who">You</span><p>“Who has higher upsides and who downsides?”</p></div>
+        <div class="grok"><span class="who">Grok</span><ul><li><b>Dallas:</b> higher ceiling (mid-30s against a depleted secondary); downside is a run defense bad enough to win but not cover.</li><li><b>Tampa Bay:</b> narrow upset path (Irving, Daniels's legs, Egbuka; win chance 21–32%); the wider downside is a rookie dropback script if Dallas leads by 10.</li></ul></div></div>
+      <div class="turn"><div class="you"><span class="who">You</span><p>“If you had to list the best props and best players that will highlight this game and how who would it be?”</p></div>
+        <div class="grok"><span class="who">Grok</span><p>Stack: Lamb over, Prescott over, Irving attempts over, Williams anytime TD. Fades: Williams rushing yards, Daniels passing yards. Every prop, graded:</p>
+          <div class="tablewrap"><table class="zebra" id="pg-grok-props"></table></div>
+          <p class="small" id="pg-grok-sum"></p></div></div>
+      <div class="turn"><div class="you"><span class="who">You</span><p>“From all the data collected and savant, what is your consensus not other people's sources.”</p></div>
+        <div class="grok"><span class="who">Grok</span><p class="small">The shared conversation stops here without an answer. Each game report's Bottom line is this model's own answer to that question.</p></div></div>
+    </div>
+  </details>
+</main>
+
+<!-- ======================= RULES & PERFORMANCE ======================= -->
+<main class="page" id="view-rules" hidden>
+  <div class="head">
+    <div class="eyebrow">Rules &amp; performance</div>
+    <h1>Rules &amp; Performance</h1>
+    <p class="sub">How each model decides, how Core Match v4 has done week by week, and every graded play.</p>
+  </div>
+  <div class="withrail">
+    <nav class="rail" aria-label="On this page">
+      <b>Core Match v4</b>
+      <a href="#rules-v4">Rules</a><a href="#rules-performance">Record by week</a><a href="#rules-plays">All graded plays</a><a href="#rules-ledger">Your ledger</a><a href="#rules-workbook">Week 5 workbook</a>
+      <b>Team rankings</b>
+      <a href="#rules-team">Model rules</a><a href="#rules-team-grok">Original Grok analysis</a>
+      <b>More</b>
+      <a href="#rules-props">Matchup model</a><a href="#rules-data">Data and freshness</a>
+    </nav>
+    <div class="content">
+      <section id="rules-v4">
+        <div class="section-title"><h2>Core Match v4 rules</h2><span class="small">The market close is the prior; no homemade spreads.</span></div>
+        <div class="formula"><span>Offense</span><i>+</i><span>DST</span><i>+</i><span>PassOL</span><i>+</i><span>RushOL×0.4</span><i>+</i><span>OC</span><i>+</i><span>DC</span><i>+</i><span>PressureAdj</span><i>+</i><span>QBTag</span><i>=</i><b>Team score (lower = better)</b></div>
+        <div class="rules">
+          <div class="card rule"><div class="r-top"><span class="r-n">01</span><span class="pill take">TAKE</span></div><h3>Dog's starting QB is out</h3><p>Take the favorite (residual −2). If the favorite lays 7 or more, PASS instead.</p></div>
+          <div class="card rule"><div class="r-top"><span class="r-n">02</span><span class="pill fade">FADE NUMBER</span></div><h3>Favorite lays 7+</h3><p>Take the points (residual +3), unless there's a live trench edge: favorite's line top 8 and the dog's 25th or worse, which makes it a PASS.</p></div>
+          <div class="card rule"><div class="r-top"><span class="r-n">03</span><span class="pill fade">FADE NUMBER</span></div><h3>Favorite's starting QB is out</h3><p>Take the points (residual +3).</p></div>
+          <div class="card rule"><div class="r-top"><span class="r-n">04</span><span class="pill fade">FADE NUMBER</span></div><h3>Everything else</h3><p>Take the points: +2 at a spread of 3.5 or more, +1.5 below. A pick'em is a PASS.</p></div>
+          <div class="card rule"><div class="r-top"><span class="r-n">05</span><span class="pill pass">TOTALS</span></div><h3>Unders only, and only with a QB out</h3><p>Attach the Under only when a starting QB is out. Never glue an Over to a dog. A total of 54+ is “sit the Over”.</p></div>
+          <div class="card rule"><div class="r-top"><span class="r-n">06</span><span class="tier A">A</span><span class="tier B">B</span><span class="tier C">C</span></div><h3>Tiers and units</h3><p>A = TAKE, or +3 with a QB out (0.5–1u). B = other +3 and +2 (0.5u). C = +1.5 (0.5u). Ticket: two or three legs, never six. Cap 3u live Sunday.</p></div>
+        </div>
+        <p class="small">A starting QB counts as out when the QB who played (or ESPN's current depth-chart QB1) isn't the recent starter and has thrown fewer passes this season. On your Week 5 card the rules match your calls in <b id="rules-agree">—</b> games.</p>
+      </section>
+
+      <section id="rules-performance">
+        <div class="section-title"><h2>Record by week</h2><span class="small">Sides plus attached Unders, −110, flat 0.5u</span></div>
+        <div class="stat-grid" id="perf-stats"></div>
+        <div class="stack" id="perf-weeks"></div>
+      </section>
+
+      <section id="rules-plays">
+        <div class="section-title"><h2>All graded plays</h2><span class="small" id="plays-record"></span></div>
+        <div class="card controls">
+          <div class="ctl"><label for="f-week">Week</label><select id="f-week"></select></div>
+          <div class="ctl"><label for="f-result">Result</label><select id="f-result"><option value="">All</option><option value="W">Won</option><option value="L">Lost</option><option value="P">Push</option></select></div>
+          <div class="ctl"><label for="f-tier">Tier</label><select id="f-tier"><option value="">All</option><option>A</option><option>B</option><option>C</option></select></div>
+          <div class="ctl"><label for="f-type">Play</label><select id="f-type"><option value="">All</option><option>TAKE</option><option>FADE NUMBER</option><option value="UNDER">Unders</option></select></div>
+          <div class="ctl"><label for="f-source">Source</label><select id="f-source"><option value="">All</option><option value="live">Current week</option><option value="backfill">Backtest</option><option value="workbook">Your workbook</option><option value="ledger">Your ledger</option></select></div>
+        </div>
+        <div class="card"><div class="tablewrap tall"><table class="zebra" id="plays-table" style="min-width:820px"></table></div></div>
+      </section>
+
+      <section id="rules-ledger">
+        <div class="section-title"><h2>Your ledger</h2><span class="small">From the workbook, graded with final scores</span></div>
+        <div class="card"><div class="tablewrap"><table class="zebra" id="ledger-table" style="min-width:900px"></table></div></div>
+      </section>
+
+      <section id="rules-workbook">
+        <div class="section-title"><h2>Week 5 workbook</h2><span class="small">NFL_Week5_v4_Residual_Model.xlsx</span></div>
+        <p class="small" id="v4-check"></p>
+        <details class="fold" open>
+          <summary>Unit scores (Week 2 patched carry-forward)</summary>
+          <div class="fold-body"><div class="tablewrap"><table class="zebra" id="v4-units" style="min-width:1100px"></table></div>
+          <p class="small">PassOL and OL Rk: pass-blocking score and rank. Rush ×0.4: run blocking already multiplied. OC old/new: offensive-coordinator scores (the total uses OC new). DC: defensive coordinator. Prior and Week 2: the workbook's earlier and current totals.</p></div>
+        </details>
+        <div class="stack" id="v4-sheets"></div>
+      </section>
+
+      <section id="rules-team">
+        <div class="section-title"><h2>Starter PPR model</h2><span class="small">From the “NFL TEAM ANALYSIS” Grok conversation</span></div>
+        <div class="formula"><span>QB</span><i>+</i><span>RB</span><i>+</i><span>WR1</span><i>+</i><span>WR2</span><i>+</i><span>TE</span><i>+</i><span>DST</span><i>=</i><b>Team score (lower = better)</b></div>
+        <div class="rules">
+          <div class="card rule"><h3>Purpose</h3><p>One number per team for the PPR fantasy value of its starting lineup, so every team can be ranked strongest to weakest. It measures fantasy talent, not wins.</p></div>
+          <div class="card rule"><h3>Starters</h3><p>Each slot is the team's highest-ranked player at that position on FantasyPros' overall PPR list. DST is one team unit; kickers are left out.</p></div>
+          <div class="card rule"><h3>Why overall ECR</h3><p>One scale where experts already weigh a QB12 against a WR12. Positional ranks treat QB1 and TE1 as equal, which overstates deep positions.</p></div>
+          <div class="card rule"><h3>Ties and gaps</h3><p>Ties go to the team with the best single player. A missing slot scores one worse than the lowest ranked player there (NR).</p></div>
+          <div class="card rule"><h3>Four methods</h3><p>Original ECR sum; volume-weighted ECR (RB 1.2, WR 1.1, TE 0.9, QB 0.8, depth 0.7, DST 0.5, editable); positional-rank sum; actual PPR points per game.</p></div>
+          <div class="card rule"><h3>Flags</h3><p>Injury (this week's report), RB committee, changed teams this season, aging (RB 29+, WR/TE 31+, QB 37+), unranked slot.</p></div>
+        </div>
+        <details class="fold"><summary>Limits and what could change a ranking</summary><div class="fold-body"><div class="prose"><ul>
+          <li>Rankings are expert opinion, not projections. One injury, trade or benching can move a team several places before the next refresh.</li>
+          <li>Schedule strength isn't included.</li>
+          <li>Actual points per game reward past usage and can lag role changes.</li>
+          <li>The weights are reasoned defaults, not fitted to data. Check the Range column before trusting a close call.</li></ul></div></div></details>
+      </section>
+
+      <section id="rules-team-grok">
+        <div class="section-title"><h2>Original Grok analysis</h2><span class="small">“NFL TEAM ANALYSIS”, tables rebuilt from the Sep 10 data</span></div>
+        <details class="fold" id="tg1"><summary>1 · Ranking every team by combined starter rank (offense only)</summary><div class="fold-body">
+          <div class="you"><span class="who">You</span><p>“I want you to make a ranking, combine all the starting players on the rosters PPR for a total number than rank them accordingly. Make a list for every NFL team.”</p></div>
+          <p class="small">Grok used FantasyPros' 2026 PPR draft cheatsheet (179 experts, 10 Sep 2026): the top QB, RB, two WRs and TE per team, summed. Buffalo and Philadelphia tied at 325; Buffalo listed first for stronger QB and RB ranks. Cincinnati missed first because its TE ranked 299; Detroit led on Gibbs and St. Brown. Caveats: the top-ranked player stands in for the starter, the sheet predates Week 1, and it measures fantasy talent, not wins.</p>
+          <div class="tablewrap"><table class="zebra" id="t-offense" style="min-width:820px"></table></div></div></details>
+        <details class="fold"><summary>2 · Adding defense (“I think its very important”)</summary><div class="fold-body">
+          <p class="small">Defense was added at its overall rank on the same list, so all six slots share one scale. Houston's DST (154, best) climbed seven places; Arizona (473) fell thirteen; Cincinnati fell nine; Detroit stayed first.</p>
+          <div class="tablewrap"><table class="zebra" id="t-full" style="min-width:620px"></table></div>
+          <h3>Defense overall rank</h3><div class="tablewrap"><table class="zebra" id="t-dst"></table></div></div></details>
+        <details class="fold"><summary>3 · How many defense and special-teams players were counted?</summary><div class="fold-body">
+          <p class="small">One unit per team: FantasyPros' single DST slot, not individual defenders, kickers, punters or returners. So each lineup has six items: QB, RB1, WR1, WR2, TE and team DST. Grok offered to rebuild with individual defenders or a kicker if given a scoring format.</p></div></details>
+        <details class="fold"><summary>4 · The full Lions list, for accuracy</summary><div class="fold-body">
+          <p class="small">Fifteen Lions appear on the overall PPR cheatsheet. The six counted items add up to 479. Position counts: 1 QB, 4 RB, 5 WR, 3 TE, 1 K, 1 DST. Backup QB Joshua Dobbs isn't on the sheet.</p>
+          <div class="tablewrap"><table class="zebra" id="t-lions"></table></div></div></details>
+      </section>
+
+      <section id="rules-props">
+        <div class="section-title"><h2>Matchup model</h2><a href="#matchups">Open Matchup Center →</a></div>
+        <p class="small">A separate model built from the “NFL PROP ANALYSIS – NFL SAVANT” Grok conversation. Its rules and limits are in “How this model works” on the Matchup Center page.</p>
+        <div class="stat-grid" id="rules-props-stats"></div>
+      </section>
+
+      <section id="rules-data">
+        <div class="section-title"><h2>Data and freshness</h2></div>
+        <div class="card pad prose"><ul id="data-list"></ul></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="model.js"></script>
+<script>
+const { SLOTS, ALL_SLOTS, OFFENSE, SLOT_POS, DEFAULT_WEIGHTS, METHODS, buildTeams, score, rank, sensitivity, flags, spearman } = window.PPRModel;
+const $ = id => document.getElementById(id);
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function fmtDate(iso) { try { return new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return iso; } }
+const sgnU = u => `${u >= 0 ? "+" : "−"}${Math.abs(u).toFixed(2)}u`;
+async function getJSON(p) { const r = await fetch(p, { cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
+
+// ===================== theme: Auto (follows the viewer) / Dark / Light =====================
+const THEMES = ["auto", "dark", "light"], TLABEL = { auto: "Auto", dark: "Dark", light: "Light" }, TICON = { auto: "◐", dark: "☾", light: "☀" };
+let theme = "auto";
+try { const t = localStorage.getItem("nflholic-theme"); if (THEMES.includes(t)) theme = t; } catch (e) {}
+function applyTheme() {
+  if (theme === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", theme);
+  $("themelabel").textContent = TLABEL[theme]; $("themeicon").textContent = TICON[theme];
+  $("themebtn").setAttribute("aria-label", `Color theme: ${TLABEL[theme]}. Click to change.`);
+}
+$("themebtn").addEventListener("click", () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; try { localStorage.setItem("nflholic-theme", theme); } catch (e) {} applyTheme(); });
+applyTheme();
+
+// ===================== media: team logos and player headshots (shipped with the site) =====================
+const MEDIA = { logos: null, heads: null };
+const normName = s => String(s).toLowerCase().replace(/[.'’\-]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, "").replace(/\s+/g, " ").trim();
+const TCODE = { JAC: "JAX", LAR: "LA", WSH: "WAS" };
+function teamInfo(abbr) {
+  const L = MEDIA.logos; if (!L) return null;
+  let t = L[abbr] || L[TCODE[abbr]]; if (t && t.ref) t = L[t.ref]; return t || null;
+}
+function logo(abbr, size) {
+  const t = teamInfo(abbr), cls = size ? `tl ${size}` : "tl";
+  return t ? `<img class="${cls}" src="${t.logo}" alt="" loading="lazy">` : `<span class="tl-fb" aria-hidden="true">${esc(String(abbr).slice(0, 3))}</span>`;
+}
+const teamTag = (abbr, label, size) => `<span class="team">${logo(abbr, size)}${label != null ? label : esc(abbr)}</span>`;
+const teamColor = abbr => { const t = teamInfo(abbr); return t ? t.color : null; };
+function headshot(idOrName, team, size) {
+  const H = MEDIA.heads, cls = size ? `hs ${size}` : "hs";
+  let id = null;
+  if (H) id = H.byId[idOrName] ? idOrName : H.byName[normName(idOrName) + "|" + (TCODE[team] || team)] || null;
+  if (H && id && H.byId[id]) return `<img class="${cls}" src="${H.byId[id]}" alt="" loading="lazy">`;
+  const ini = String(idOrName || "?").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  return `<span class="hs-fb${size ? " " + size : ""}" aria-hidden="true">${esc(/^\d\d-/.test(idOrName) ? "" : ini)}</span>`;
+}
+window.NFLMedia = { MEDIA, logo, teamTag, teamColor, headshot, teamInfo };
+
+// ===================== routing =====================
+const VIEWS = ["home", "rankings", "matchups", "rules"];
+const OLD = { props: "matchups", board: "rankings", weekly: "home", v4: "rules-workbook", model: "rules-team", conversation: "rules-team-grok" };
+function route() {
+  let h = location.hash.slice(1) || "home";
+  if (OLD[h]) h = OLD[h];
+  if (h.startsWith("props-")) h = "matchups";
+  const view = VIEWS.find(v => h === v || h.startsWith(v + "-")) || "home";
+  for (const v of VIEWS) $("view-" + v).hidden = v !== view;
+  document.querySelectorAll(".tabs a").forEach(a => a.dataset.view === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (view === "matchups" && window.MatchupCenter) window.MatchupCenter.start();
+  const el = h !== view ? $(h) : null;
+  if (el) { if (el.tagName === "DETAILS") el.open = true; requestAnimationFrame(() => el.scrollIntoView()); } else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+// ===================== data =====================
+const DATA = {}; let EXTRAS = null, WK = null, V4 = null, PROPS = null;
+async function load(id) { const meta = await getJSON("data/" + id + ".json"); DATA[id] = { meta, raw: meta.players }; }
+function teamsFor(id) { const d = DATA[id]; if (!d) return null; if (!d.teams) d.teams = buildTeams(d.raw, id === "ros" ? EXTRAS : null); return d.teams; }
+
+// ===================== HOME =====================
+function lineTxt(g) {
+  if (g.closeHome == null) return "No line";
+  if (g.closeHome === 0) return "PK";
+  return g.closeHome < 0 ? `${g.home} −${Math.abs(g.closeHome)}` : `${g.away} −${g.closeHome}`;
+}
+function playClass(t) { return t === "TAKE" ? "take" : t === "FADE NUMBER" ? "fade" : "pass"; }
+function playLabel(p) {
+  const side = p.side ? ` ${esc(p.side)} ${p.line > 0 ? "+" : p.line < 0 ? "−" : ""}${Math.abs(p.line)}` : "";
+  return `<span class="pill ${playClass(p.type)}">${esc(p.type)}</span>${side ? `<span class="mono" style="font-weight:700">${side}</span>` : ""}`;
+}
+function why(g) {
+  const p = g.play;
+  if (g.source === "workbook") return `Your Week 5 workbook call: “${p.text || p.type}”.`;
+  if (g.source === "ledger") return `Your ledger play. ${p.note || ""}`;
+  const s = g.closeHome;
+  if (s == null) return "No line yet, so no call.";
+  if (s === 0) return "Pick'em: no number to fade, so PASS.";
+  const fav = s < 0 ? g.home : g.away, dog = s < 0 ? g.away : g.home, S = Math.abs(s);
+  const fo = g.qbOut[fav], dout = g.qbOut[dog];
+  if (dout && !fo) return S >= 7 ? `Rule 1: ${dog}'s starting QB is out (${g.qbNote[dog]}), but ${fav} lays ${S}, which is 7 or more, so PASS.` : `Rule 1: ${dog}'s starting QB is out (${g.qbNote[dog]}), so TAKE ${fav} −${S}. Residual −2 toward the favorite.`;
+  if (S >= 7) return p.type === "PASS" ? `Rule 2: ${fav} lays ${S}, but its offensive line ranks top 8 against a bottom-8 line: a live trench edge, so PASS.` : `Rule 2: ${fav} lays ${S}. Don't lay 7+: FADE NUMBER, ${dog} +${S}. Residual +3.`;
+  if (fo) return `Rule 3: ${fav}'s starting QB is out (${g.qbNote[fav]}), so FADE NUMBER, ${dog} +${S}. Residual +3.`;
+  return `Rule 4: no QB or trench reason, so take the points: ${dog} +${S}. Residual ${S >= 3.5 ? "+2 (spread 3.5+)" : "+1.5 (spread under 3.5)"}.`;
+}
+function statusHtml(g) {
+  if (g.result) return `<span class="status ${g.result.side}">${g.result.side === "W" ? "Won" : g.result.side === "L" ? "Lost" : "Push"}</span>`;
+  if (g.status === "final") return `<span class="status P">Final</span>`;
+  if (g.status === "live") return `<span class="status live">Live</span>`;
+  return `<span class="status pending">Pending</span>`;
+}
+function residTxt(g) {
+  const p = g.play;
+  if (g.source === "workbook") return esc(p.residualText ?? "—");
+  if (p.residual == null) return "—";
+  return p.residual === 0 ? "0" : (p.residual > 0 ? "+" : "") + p.residual;
+}
+function playRow(g, open) {
+  const p = g.play, d = new Date(g.date);
+  const tier = g.source === "workbook" || g.source === "ledger" ? `<span class="tier none" title="${g.source}">·</span>` : p.tier && p.tier !== "-" ? `<span class="tier ${p.tier}">${p.tier}</span>` : `<span class="tier none">—</span>`;
+  const qb = [g.away, g.home].map(t => `<span class="${g.qbOut[t] ? "qbout" : ""}">${esc(t)}: ${esc(g.qbNote[t] || "—")}${g.qbOut[t] ? " · starter out" : ""}</span>`).join("<br>");
+  const fin = g.status === "final" ? `${g.away} ${g.awayScore} – ${g.home} ${g.homeScore}` : g.status === "live" ? "In progress" : "Not started";
+  const under = p.under != null ? `Under ${p.under}${g.result && g.result.under ? ` · ${g.result.under === "W" ? "won" : g.result.under === "L" ? "lost" : "push"}` : ""}` : p.totalNote ? p.totalNote : "No total play";
+  const c1 = teamColor(p.side || g.home);
+  return `<details class="play"${open ? " open" : ""}${c1 ? ` style="--c1:${c1}"` : ""}>
+    <summary>
+      <span class="p-time" data-extra="${esc(lineTxt(g))} · O/U ${g.total ?? "—"}">${d.toLocaleDateString(undefined, { weekday: "short" })}<br>${d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span>
+      <span class="p-game"><span class="matchup">${logo(g.away)}${esc(g.away)} <span class="at">@</span> ${logo(g.home)}${esc(g.home)}</span><small>${esc(lineTxt(g))} · O/U ${g.total ?? "—"}</small></span>
+      <span class="p-play row" style="gap:6px">${playLabel(p)}${p.under != null ? `<span class="small mono">+ U${p.under}</span>` : ""}</span>
+      <span class="p-tier">${tier}</span>
+      <span class="p-res" title="Residual">${residTxt(g)}</span>
+      <span class="p-unit">${esc(p.unit || "—")}</span>
+      <span class="p-stat">${statusHtml(g)}</span>
+    </summary>
+    <div class="p-body">
+      <div class="kv">
+        <div><span>Line</span><b>${esc(lineTxt(g))}</b></div>
+        <div><span>Total</span><b>${g.total ?? "—"} · ${esc(under)}</b></div>
+        <div><span>Starting QBs</span><b>${qb}</b></div>
+        <div><span>v4 team scores</span><b class="mono">${g.awayTeamScore != null ? `${esc(g.away)} ${g.awayTeamScore} · ${esc(g.home)} ${g.homeTeamScore}` : "—"}</b></div>
+        <div><span>Result</span><b>${esc(fin)} ${statusHtml(g)}</b></div>
+      </div>
+      <p class="why">${esc(why(g))}</p>
+    </div>
+  </details>`;
+}
+function renderHome() {
+  if (!WK) { $("home-sub").textContent = "The weekly card could not be loaded. Reload the page to try again."; return; }
+  const W = WK.weeks.find(w => w.week === WK.currentWeek) || WK.weeks[WK.weeks.length - 1];
+  const order = { A: 0, B: 1, C: 2 };
+  const games = W.games.slice().sort((a, b) => {
+    const ta = a.play.type === "PASS" || a.play.type === "NO LINE" ? 9 : order[a.play.tier] ?? 5, tb = b.play.type === "PASS" || b.play.type === "NO LINE" ? 9 : order[b.play.tier] ?? 5;
+    return ta - tb || a.date.localeCompare(b.date);
+  });
+  const acts = games.filter(g => g.play.side).length, pend = games.filter(g => g.status === "scheduled").length;
+  $("home-eyebrow").textContent = `Core Match v4 · ${WK.season} · Week ${W.week} · current week`;
+  $("home-title").textContent = `Week ${W.week} card`;
+  $("home-sub").innerHTML = `${acts} plays and ${games.length - acts} passes across ${games.length} games · ${pend} still to play · this week ${W.record.W}-${W.record.L}-${W.record.P} (${sgnU(W.record.units)}). Click a play for its logic.`;
+  $("home-plays").innerHTML = games.map((g, i) => playRow(g, false)).join("");
+  $("home-ticket").innerHTML = W.ticket && W.ticket.length
+    ? `<b>Ticket</b><span class="small">two or three legs, 0.5u default</span>${W.ticket.map(t => `<span class="chip"><b>${esc(t)}</b></span>`).join("")}`
+    : `<b>Ticket</b><span class="small">No open legs left this week.</span>`;
+  const r = WK.record, last = WK.weeks.find(w => w.week === W.week - 1), w5 = WK.weeks.find(w => w.week === 5);
+  const stat = (k, v, s, cls) => `<div class="card stat"><span>${k}</span><b class="${cls || ""}">${v}</b>${s ? `<small>${s}</small>` : ""}</div>`;
+  $("home-stats").innerHTML =
+    stat("Season record", `${r.W}-${r.L}-${r.P}`, "sides + Unders, weeks 1–" + WK.currentWeek) +
+    stat("Season units", sgnU(r.units), "flat 0.5u at −110", r.units >= 0 ? "pos" : "neg") +
+    stat(`This week (${W.week})`, `${W.record.W}-${W.record.L}-${W.record.P}`, `${sgnU(W.record.units)} · ${pend} pending`) +
+    (last ? stat(`Last week (${last.week})`, `${last.record.W}-${last.record.L}-${last.record.P}`, `${sgnU(last.record.units)} · backtest`) : "") +
+    (w5 ? stat("Your Week 5 workbook", `${w5.record.W}-${w5.record.L}-${w5.record.P}`, sgnU(w5.record.units)) : "") +
+    (PROPS ? stat("Matchup model", `${PROPS.weeks.reduce((a, w) => a + w.games, 0)}`, "games analysed · see Matchup Center") : "");
+}
+
+// ===================== RANKINGS: starter =====================
+let src = "ros", method = "ecr", groupBy = "none", sortSlot = null;
+let on = new Set(SLOTS), weights = { ...DEFAULT_WEIGHTS };
+const open = new Set(), SENS = {};
+try {
+  const s = JSON.parse(localStorage.getItem("ppr-slots")); if (Array.isArray(s)) { const f = s.filter(x => ALL_SLOTS.includes(x)); if (f.length) on = new Set(f); }
+  const v = localStorage.getItem("ppr-src"); if (v === "ros" || v === "original") src = v;
+  const m = localStorage.getItem("ppr-method"); if (METHODS[m]) method = m;
+  const w = JSON.parse(localStorage.getItem("ppr-weights")); if (w && typeof w === "object") for (const k of ALL_SLOTS) if (Number.isFinite(w[k])) weights[k] = w[k];
+} catch (e) {}
+function save() { try { localStorage.setItem("ppr-slots", JSON.stringify([...on])); localStorage.setItem("ppr-src", src); localStorage.setItem("ppr-method", method); localStorage.setItem("ppr-weights", JSON.stringify(weights)); } catch (e) {} }
+
+function renderControls() {
+  $("slots").innerHTML = ALL_SLOTS.map(k => `<button type="button" data-k="${k}" aria-pressed="${on.has(k)}">${k}</button>`).join("");
+  document.querySelectorAll("#sources button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.src === src)));
+  $("method").value = method; $("groupby").value = groupBy;
+  $("weights").hidden = method !== "weighted";
+  $("weights").querySelector(".wgrid").innerHTML = ALL_SLOTS.map(k => `<label>${k}<input type="number" id="w-${k}" data-k="${k}" min="0" max="3" step="0.1" value="${weights[k]}"></label>`).join("");
+}
+const cellVal = (s, k) => method === "points" ? (k === "DST" ? "—" : s.ppg == null ? "—" : s.ppg.toFixed(1)) : method === "pos" ? `${SLOT_POS[k][0]}${s.posRank ?? "?"}` : s.ecr;
+const slotSortVal = (t, k) => method === "points" ? -(t.p[k].ppg ?? -1) : method === "pos" ? t.p[k].posRank : t.p[k].ecr;
+
+function renderBoard() {
+  const rows = $("rows"), teams = teamsFor(src);
+  if (!teams) { rows.innerHTML = `<tr><td class="small" style="padding:18px">These rankings could not be loaded. Reload the page to try again.</td></tr>`; return; }
+  const m = DATA[src].meta;
+  $("rk-eyebrow").textContent = `${m.year || "2026"} ${m.type || "PPR"} · FantasyPros updated ${m.updated} · ${m.experts} experts`;
+  const slots = ALL_SLOTS.filter(k => on.has(k));
+  const ranked = rank(teams, slots, method, weights), hb = METHODS[method].higherBetter;
+  const sk = src + JSON.stringify(weights), sens = SENS[sk] || (SENS[sk] = sensitivity(teams, weights));
+  let cmp = null, cmpLabel = "";
+  if (src === "ros" && DATA.original && method !== "points") { cmp = rank(teamsFor("original"), slots.filter(k => SLOTS.includes(k)), method, weights); cmpLabel = "vs Sep 10"; }
+  const cmpRank = cmp ? Object.fromEntries(cmp.map(x => [x.t.abbr, x.rank])) : {};
+  $("board-head").innerHTML = `<tr><th>#</th><th>Team</th><th class="num">${esc(METHODS[method].unit)}</th><th></th>` +
+    slots.map(k => `<th><button type="button" class="sorth" data-sort="${k}" aria-pressed="${sortSlot === k}">${k}${sortSlot === k ? " ▾" : ""}</button></th>`).join("") +
+    `<th class="num">Range</th><th>Flags</th><th class="num">${cmpLabel}</th></tr>`;
+  const vals = ranked.map(x => x.total), min = Math.min(...vals), max = Math.max(...vals);
+  const q = $("q").value.trim().toLowerCase();
+  const tieCount = {}; ranked.forEach(x => { tieCount[x.total] = (tieCount[x.total] || 0) + 1; });
+  let corr = "";
+  if (src === "ros" && EXTRAS && method !== "points") {
+    const a = Object.fromEntries(ranked.map(x => [x.t.abbr, x.rank])), b = Object.fromEntries(rank(teams, slots.filter(k => k !== "DST"), "points").map(x => [x.t.abbr, x.rank]));
+    const r = spearman(a, b); if (r != null) corr = `<span class="chip">Tracks actual PPR scoring <b>${r.toFixed(2)}</b></span>`;
+  }
+  $("summary").innerHTML = `<span class="chip">${esc(METHODS[method].label)}</span><span class="chip"><b>${slots.join(" + ")}</b></span>` +
+    `<span class="chip">Best <b>${esc(ranked[0].t.abbr)} ${ranked[0].total}</b></span><span class="chip">Worst <b>${esc(ranked[ranked.length - 1].t.abbr)} ${ranked[ranked.length - 1].total}</b></span>` + corr;
+  let order = ranked.slice();
+  if (sortSlot && slots.includes(sortSlot)) order.sort((a, b) => slotSortVal(a.t, sortSlot) - slotSortVal(b.t, sortSlot) || a.rank - b.rank);
+  const groupOf = t => groupBy === "division" ? t.division : groupBy === "conference" ? t.division.slice(0, 3) : "";
+  if (groupBy !== "none") order.sort((a, b) => groupOf(a.t).localeCompare(groupOf(b.t)));
+  const cols = slots.length + 7;
+  let html = "", lastGroup = null;
+  for (const x of order) {
+    const t = x.t;
+    if (q && !(t.name + " " + t.abbr + " " + t.roster.map(r => r.name).join(" ")).toLowerCase().includes(q)) continue;
+    if (groupBy !== "none" && groupOf(t) !== lastGroup) { lastGroup = groupOf(t); html += `<tr class="grouprow"><td colspan="${cols}">${esc(lastGroup)}</td></tr>`; }
+    let mv = "";
+    if (cmp && cmpRank[t.abbr]) { const d = cmpRank[t.abbr] - x.rank; mv = d > 0 ? `<span class="mv up">▲ ${d}</span>` : d < 0 ? `<span class="mv down">▼ ${-d}</span>` : `<span class="mv flat">–</span>`; }
+    const cells = slots.map(k => {
+      const s = t.p[k], v = cellVal(s, k);
+      const elite = !s.nr && (method === "points" ? (s.ppg || 0) >= 15 : method === "pos" ? (s.posRank || 99) <= 6 : s.ecr <= 24);
+      const inj = s.injury && /Out|Doubtful|Questionable|Did Not/i.test(s.injury) ? `<span class="injdot" title="${esc(s.injury)}">●</span>` : "";
+      return `<td><span class="pl">${esc(s.name)}${inj}<span class="v${elite ? " elite" : ""}">${s.nr ? "NR " : ""}${v}</span></span></td>`;
+    }).join("");
+    const tie = tieCount[x.total] > 1 ? `<span class="tie" title="Tied, broken by best single player">tie</span>` : "";
+    const pct = max === min ? 100 : hb ? 15 + ((x.total - min) / (max - min)) * 85 : 100 - ((x.total - min) / (max - min)) * 85;
+    const sr = sens.byTeam[t.abbr], fl = src === "ros" ? flags(t) : [];
+    const chips = [...new Map(fl.map(f => [f.key, f])).values()].map(f => `<span class="flag ${f.key}" title="${esc(fl.filter(g => g.key === f.key).map(g => g.detail).join("; "))}">${esc(f.label)}</span>`).join("");
+    html += `<tr class="click team" tabindex="0" data-a="${t.abbr}" aria-expanded="${open.has(t.abbr)}">
+      <td class="rk">${x.rank}</td><td class="tname"><span class="team">${logo(t.abbr, "md")}<span>${esc(t.name)}<small>${t.abbr} · ${esc(t.division)}</small></span></span></td>
+      <td class="num total">${x.total}${tie}</td><td><div class="meter"><i style="width:${pct.toFixed(1)}%"></i></div></td>${cells}
+      <td class="num"><span class="range${sr.spread >= 10 ? " wide" : ""}">${sr.min}–${sr.max}</span></td><td>${chips}</td><td class="num">${mv}</td></tr>`;
+    if (open.has(t.abbr)) html += boardDetail(t, sens, cols);
+  }
+  rows.innerHTML = html || `<tr><td colspan="${cols}" class="small" style="padding:18px">No team or player matches “${esc(q)}”.</td></tr>`;
+}
+function boardDetail(t, sens, cols) {
+  const lineup = ALL_SLOTS.map(k => { const s = t.p[k]; return `<tr><td class="mono">${k}</td><td><span class="team">${k === "DST" ? logo(t.abbr, "") : headshot(s.name, t.key, "sm")}${esc(s.name)}${s.moved ? ` <span class="small">(${esc(s.moved)})</span>` : ""}</span></td><td class="num">${s.nr ? "NR " : ""}${s.ecr}</td><td class="num">${SLOT_POS[k][0]}${s.posRank ?? "?"}</td><td class="num">${s.ppg == null ? "—" : s.ppg.toFixed(1)}</td><td class="num">${s.age ?? "—"}</td><td>${esc(s.injury || "")}</td><td class="small">${on.has(k) ? "Counted" : "Off"}</td></tr>`; }).join("");
+  const ml = { ecr: "ECR sum", weighted: "Weighted", pos: "Pos. rank", points: "PPR pts/g" };
+  const sensRows = sens.variants.map(v => `<tr><td>${ml[v.method]}</td><td class="small">${v.lineup === "depth" ? "+ RB2, WR3" : v.method === "points" ? "offense" : "original six"}</td><td class="num">${v.ranks[t.abbr]}</td></tr>`).join("");
+  const fl = src === "ros" ? flags(t) : [];
+  return `<tr class="detail"><td colspan="${cols}"><div class="grid-2">
+    <div style="grid-column:1/-1"><h3>${esc(t.name)} lineup</h3><div class="tablewrap"><table><thead><tr><th>Slot</th><th>Player</th><th class="num">ECR</th><th class="num">Pos rank</th><th class="num">PPR/g</th><th class="num">Age</th><th>Injury report</th><th></th></tr></thead><tbody>${lineup}</tbody></table></div></div>
+    <div><h3>Rank under each assumption</h3><table><tbody>${sensRows}</tbody></table></div>
+    <div><h3>Uncertainty flags</h3>${fl.length ? `<ul class="small" style="padding-left:18px;margin:6px 0 0">${fl.map(f => `<li><b>${esc(f.label)}:</b> ${esc(f.detail)}</li>`).join("")}</ul>` : `<p class="small">${src === "ros" ? "Nothing flagged." : "Flags use current data; switch to Current."}</p>`}</div>
+  </div></td></tr>`;
+}
+$("slots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k; if (on.has(k)) { if (on.size > 1) on.delete(k); } else on.add(k); save(); renderControls(); renderBoard(); });
+$("sources").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; src = b.dataset.src; save(); renderControls(); renderBoard(); });
+$("preset-full").onclick = () => { on = new Set(SLOTS); save(); renderControls(); renderBoard(); };
+$("preset-off").onclick = () => { on = new Set(OFFENSE); save(); renderControls(); renderBoard(); };
+$("preset-depth").onclick = () => { on = new Set(ALL_SLOTS); save(); renderControls(); renderBoard(); };
+$("method").addEventListener("change", e => { method = e.target.value; sortSlot = null; save(); renderControls(); renderBoard(); });
+$("groupby").addEventListener("change", e => { groupBy = e.target.value; renderBoard(); });
+$("weights").addEventListener("change", e => { const i = e.target.closest("input[data-k]"); if (!i) return; const v = parseFloat(i.value); if (Number.isFinite(v) && v >= 0 && v <= 3) weights[i.dataset.k] = v; else i.value = weights[i.dataset.k]; save(); renderBoard(); });
+$("weights-reset").onclick = () => { weights = { ...DEFAULT_WEIGHTS }; save(); renderControls(); renderBoard(); };
+$("board-head").addEventListener("click", e => { const b = e.target.closest(".sorth"); if (!b) return; sortSlot = sortSlot === b.dataset.sort ? null : b.dataset.sort; renderBoard(); });
+$("q").addEventListener("input", renderBoard);
+const toggleRow = r => { const a = r.dataset.a; open.has(a) ? open.delete(a) : open.add(a); renderBoard(); };
+$("rows").addEventListener("click", e => { const r = e.target.closest("tr.team"); if (r) toggleRow(r); });
+$("rows").addEventListener("keydown", e => { const r = e.target.closest("tr.team"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleRow(r); } });
+
+// ranking view tabs
+function rkTab(which) {
+  $("rk-tab-starter").setAttribute("aria-pressed", String(which === "starter")); $("rk-tab-v4").setAttribute("aria-pressed", String(which === "v4"));
+  $("rk-starter").hidden = which !== "starter"; $("rk-v4").hidden = which !== "v4";
+}
+$("rk-tab-starter").onclick = () => rkTab("starter"); $("rk-tab-v4").onclick = () => rkTab("v4");
+
+// ===================== RANKINGS: v4 team scores =====================
+let v4Sort = { key: "score", dir: 1 }; const v4Open = new Set();
+function carryOf(abbr) {
+  const us = V4 && V4.sheets.find(s => s.name === "Unit Scores Carry"); if (!us) return null;
+  const H = us.header, row = us.rows.find(r => r[H.indexOf("Team")] === abbr); if (!row) return null;
+  const g = n => row[H.indexOf(n)];
+  return { PassOL: g("PassOL"), "Rush ×0.4": g("Rush x0.4"), OC: g("OC new"), DC: g("DC"), PressAdj: g("PressAdj"), QBTag: g("QBTag") };
+}
+function renderV4Scores() {
+  if (!WK) return;
+  const cols = [["rank", "#"], ["abbr", "Team"], ["score", "Score"], ["offense", "Offense"], ["dst", "DST"], ["carry", "Carry"]];
+  const slots = ["QB", "RB", "WR1", "WR2", "WR3", "TE"];
+  $("v4s-head").innerHTML = `<tr>${cols.map(([k, l]) => `<th class="${k === "abbr" ? "" : "num"}"><button type="button" class="sorth" data-k="${k}" aria-pressed="${v4Sort.key === k}">${l}${v4Sort.key === k ? (v4Sort.dir > 0 ? " ▴" : " ▾") : ""}</button></th>`).join("")}${slots.map(s => `<th>${s}</th>`).join("")}</tr>`;
+  const base = WK.teams.map((t, i) => ({ ...t, rank: i + 1 }));
+  const q = $("v4q").value.trim().toLowerCase();
+  const list = base.filter(t => !q || (t.abbr + " " + Object.values(t.lineup).map(p => p.name).join(" ")).toLowerCase().includes(q))
+    .sort((a, b) => (v4Sort.key === "abbr" ? a.abbr.localeCompare(b.abbr) : (a[v4Sort.key] - b[v4Sort.key])) * v4Sort.dir);
+  const max = Math.max(...base.map(t => t.score)), min = Math.min(...base.map(t => t.score));
+  $("v4-note").textContent = `Week ${WK.currentWeek} · rebuilt ${fmtDate(WK.generatedAt)} · current depth charts`;
+  $("v4s-rows").innerHTML = list.map(t => {
+    const c = carryOf(t.abbr);
+    const row = `<tr class="click v4team" tabindex="0" data-a="${t.abbr}" aria-expanded="${v4Open.has(t.abbr)}"><td class="rk">${t.rank}</td><td class="tname">${teamTag(t.abbr, null, "md")}</td>
+      <td class="num total">${t.score}<div class="meter" style="margin-left:auto;margin-top:4px"><i style="width:${(100 - ((t.score - min) / (max - min)) * 85).toFixed(1)}%"></i></div></td>
+      <td class="num">${t.offense}</td><td class="num">${t.dstNR ? "NR " : ""}${t.dst}</td><td class="num">${t.carry}</td>
+      ${slots.map(k => `<td><span class="pl">${esc(t.lineup[k].name)}<span class="v${t.lineup[k].ecr <= 24 ? " elite" : ""}">${t.lineup[k].nr ? "NR " : ""}${t.lineup[k].ecr}</span></span></td>`).join("")}</tr>`;
+    const det = v4Open.has(t.abbr) ? `<tr class="detail"><td colspan="12"><div class="grid-2">
+      <div><h3>Score breakdown</h3><table><tbody><tr><td>Offense (QB1 + RB1 + WR1–3 + TE1)</td><td class="num">${t.offense}</td></tr><tr><td>DST</td><td class="num">${t.dst}</td></tr>
+      ${c ? Object.entries(c).map(([k, v]) => `<tr><td>${k} <span class="small">(workbook)</span></td><td class="num">${v}</td></tr>`).join("") : `<tr><td>Carry</td><td class="num">${t.carry}</td></tr>`}
+      <tr><td><b>Team score</b></td><td class="num"><b>${t.score}</b></td></tr></tbody></table></div>
+      <div><h3>Depth-chart lineup</h3><table><tbody>${slots.map(k => `<tr><td class="mono">${k}</td><td><span class="team">${headshot(t.lineup[k].name, t.abbr, "sm")}${esc(t.lineup[k].name)}</span></td><td class="num">${t.lineup[k].nr ? "NR " : ""}${t.lineup[k].ecr}</td></tr>`).join("")}</tbody></table></div>
+    </div></td></tr>` : "";
+    return row + det;
+  }).join("");
+}
+$("v4s-head").addEventListener("click", e => { const b = e.target.closest(".sorth"); if (!b) return; const k = b.dataset.k; v4Sort = { key: k, dir: v4Sort.key === k ? -v4Sort.dir : 1 }; renderV4Scores(); });
+$("v4q").addEventListener("input", renderV4Scores);
+$("v4s-rows").addEventListener("click", e => { const r = e.target.closest("tr.v4team"); if (!r) return; const a = r.dataset.a; v4Open.has(a) ? v4Open.delete(a) : v4Open.add(a); renderV4Scores(); });
+
+// ===================== RULES & PERFORMANCE =====================
+const SRC_LABEL = { live: "Current week", backfill: "Backtest", workbook: "Your workbook", ledger: "Your ledger" };
+function renderPerformance() {
+  if (!WK) return;
+  const w5 = WK.weeks.find(w => w.week === 5);
+  if (w5) $("rules-agree").textContent = `${w5.games.filter(g => g.play.rulesAgree).length} of ${w5.games.length}`;
+  const r = WK.record, back = WK.weeks.filter(w => w.source === "backfill");
+  const bk = back.reduce((a, w) => ({ W: a.W + w.record.W, L: a.L + w.record.L, P: a.P + w.record.P, u: a.u + w.record.units }), { W: 0, L: 0, P: 0, u: 0 });
+  const stat = (k, v, s, cls) => `<div class="card stat"><span>${k}</span><b class="${cls || ""}">${v}</b>${s ? `<small>${s}</small>` : ""}</div>`;
+  $("perf-stats").innerHTML = stat("Season", `${r.W}-${r.L}-${r.P}`, sgnU(r.units), r.units >= 0 ? "pos" : "neg") +
+    stat("Backtest weeks", `${bk.W}-${bk.L}-${bk.P}`, `${sgnU(bk.u)} · rules applied afterward`) +
+    (w5 ? stat("Your Week 5 calls", `${w5.record.W}-${w5.record.L}-${w5.record.P}`, sgnU(w5.record.units)) : "") +
+    stat("Current week", (() => { const c = WK.weeks.find(w => w.source === "live"); return c ? `${c.record.W}-${c.record.L}-${c.record.P}` : "—"; })(), "graded so far");
+  $("perf-weeks").innerHTML = WK.weeks.slice().reverse().map(w => {
+    const lab = { live: "Current week", backfill: "Backtest", workbook: "Your workbook" }[w.source] || w.source;
+    const ledgerN = w.games.filter(g => g.source === "ledger").length;
+    return `<details class="fold"${w.source === "live" ? " open" : ""}><summary>Week ${w.week} <span class="status ${w.source === "live" ? "live" : "pending"}">${lab}</span>${ledgerN ? `<span class="status pending">${ledgerN} ledger plays</span>` : ""}
+      <small class="mono">${w.record.W}-${w.record.L}-${w.record.P} · <span class="${w.record.units >= 0 ? "pos" : "neg"}">${sgnU(w.record.units)}</span></small></summary>
+      <div class="fold-body"><div class="plays">${w.games.slice().sort((a, b) => a.date.localeCompare(b.date)).map(g => playRow(g, false)).join("")}</div></div></details>`;
+  }).join("");
+  $("f-week").innerHTML = `<option value="">All</option>` + WK.weeks.map(w => `<option>${w.week}</option>`).join("");
+  renderPlays();
+  renderLedger();
+}
+function allPlays() {
+  const out = [];
+  for (const w of WK.weeks) for (const g of w.games) {
+    if (!g.play.side && g.play.under == null) continue;
+    const src = g.source === "rules" ? w.source : g.source;
+    out.push({ w: w.week, g, src, kind: "side", res: g.result ? g.result.side : null, label: `${g.play.type} ${g.play.side} ${g.play.line > 0 ? "+" : ""}${g.play.line}` });
+    if (g.play.under != null) out.push({ w: w.week, g, src, kind: "under", res: g.result ? g.result.under : null, label: `Under ${g.play.under}` });
+  }
+  return out;
+}
+function renderPlays() {
+  const fw = $("f-week").value, fr = $("f-result").value, ft = $("f-tier").value, fy = $("f-type").value, fs = $("f-source").value;
+  const rows = allPlays().filter(x => (!fw || x.w === Number(fw)) && (!fr || x.res === fr) && (!ft || x.g.play.tier === ft) &&
+    (!fy || (fy === "UNDER" ? x.kind === "under" : x.kind === "side" && x.g.play.type === fy)) && (!fs || x.src === fs));
+  const done = rows.filter(x => x.res), rec = { W: 0, L: 0, P: 0 };
+  done.forEach(x => rec[x.res]++);
+  const units = done.reduce((a, x) => a + (x.res === "W" ? 0.909 : x.res === "L" ? -1 : 0) * 0.5, 0);
+  $("plays-record").innerHTML = `${rows.length} plays shown · <b class="mono">${rec.W}-${rec.L}-${rec.P}</b> · <b class="mono ${units >= 0 ? "pos" : "neg"}">${sgnU(units)}</b>`;
+  $("plays-table").innerHTML = `<thead><tr><th class="num">Wk</th><th>Game</th><th>Play</th><th>Tier</th><th>Source</th><th>Close</th><th>Final</th><th>Result</th></tr></thead><tbody>` +
+    (rows.map(x => { const g = x.g; return `<tr><td class="num">${x.w}</td><td class="tname"><span class="matchup">${logo(g.away)}${esc(g.away)} <span class="at">@</span> ${logo(g.home)}${esc(g.home)}</span></td>
+      <td>${x.kind === "under" ? `<span class="pill pass">UNDER</span> <span class="mono">${g.play.under}</span>` : playLabel(g.play)}</td>
+      <td>${g.play.tier && g.play.tier.length === 1 && g.play.tier !== "-" ? `<span class="tier ${g.play.tier}">${g.play.tier}</span>` : `<span class="small">${esc(g.play.tier === "ledger" ? "ledger" : "—")}</span>`}</td>
+      <td class="small">${esc(SRC_LABEL[x.src] || x.src)}</td><td class="mono">${esc(lineTxt(g))}</td>
+      <td class="mono">${g.status === "final" ? `${g.awayScore}–${g.homeScore}` : "—"}</td>
+      <td>${x.res ? `<span class="status ${x.res}">${x.res === "W" ? "Won" : x.res === "L" ? "Lost" : "Push"}</span>` : `<span class="status pending">Pending</span>`}</td></tr>`; }).join("") ||
+      `<tr><td colspan="8" class="small" style="padding:16px">No plays match these filters.</td></tr>`) + `</tbody>`;
+}
+["f-week", "f-result", "f-tier", "f-type", "f-source"].forEach(id => $(id).addEventListener("change", renderPlays));
+function renderLedger() {
+  $("ledger-table").innerHTML = `<thead><tr><th class="num">Wk</th><th>Game</th><th>Close (home)</th><th>Our play</th><th>Unit</th><th>Final</th><th class="num">Home margin</th><th>Cover</th><th>Under</th><th>Error</th><th>Notes</th></tr></thead><tbody>` +
+    WK.ledger.map(l => `<tr><td class="num">${l.week}</td><td class="tname"><span class="matchup">${logo(l.away)}${esc(l.away)} <span class="at">@</span> ${logo(l.home)}${esc(l.home)}</span></td><td class="mono">${esc(l.close)}</td><td class="mono">${esc(l.play)}</td><td class="mono">${esc(l.unit)}</td>
+      <td class="mono">${esc(l.score || "Not final")}</td><td class="num">${l.homeMargin == null ? "" : (l.homeMargin > 0 ? "+" : "") + l.homeMargin}</td>
+      <td>${l.cover ? `<span class="status ${l.cover === "Yes" ? "W" : l.cover === "No" ? "L" : "P"}">${esc(l.cover)}</span>` : ""}</td><td class="small">${esc(l.under || "")}</td><td>${esc(l.error || "")}</td>
+      <td class="small">${esc(l.notes || "")}${l.venueNote ? `<br>${esc(l.venueNote)}` : ""}</td></tr>`).join("") + `</tbody>`;
+}
+
+function cellHtml(v) {
+  const s = String(v), m = s.match(/^(TAKE|PASS|FADE NUMBER)\b(.*)$/);
+  return m ? `<span class="pill ${playClass(m[1])}">${m[1]}</span>${esc(m[2])}` : esc(s);
+}
+function renderWorkbook() {
+  if (!V4) { $("v4-check").textContent = "The workbook data could not be loaded."; return; }
+  const units = V4.sheets.find(s => s.name === "Unit Scores Carry");
+  if (units) {
+    const H = units.header, idx = n => H.indexOf(n), num = (r, n) => Number(r[idx(n)]) || 0;
+    let bad = 0;
+    const body = units.rows.map(r => {
+      const calc = ["Offense", "DST", "PassOL", "Rush x0.4", "OC new", "DC", "PressAdj", "QBTag"].reduce((a, n) => a + num(r, n), 0);
+      if (calc !== num(r, "Week2")) bad++;
+      return `<tr>${r.map((v, i) => `<td class="${i === 0 ? "rk" : H[i] === "Week2" ? "num total" : typeof v === "number" ? "num" : "small"}">${esc(v)}</td>`).join("")}</tr>`;
+    }).join("");
+    $("v4-units").innerHTML = `<thead><tr>${H.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
+    $("v4-check").innerHTML = bad ? `<span class="neg">${bad} of ${units.rows.length} teams don't match the formula.</span>` : `<span class="pos">✓</span> The formula reproduces the workbook's Week 2 total for all ${units.rows.length} teams.`;
+  }
+  const order = ["Week5 Residual", "Plays Units", "Sunday Ticket", "Parlay Correlation", "v4 Method", "Weather Surface", "Roster Lock Facts", "Ledger"];
+  const labels = { "Week5 Residual": "Week 5 residual vs close", "Plays Units": "Plays and units", "v4 Method": "Method rules", "Weather Surface": "Weather and surface" };
+  const list = order.map(n => V4.sheets.find(s => s.name === n)).filter(Boolean);
+  $("v4-sheets").innerHTML = list.map(s => `<details class="fold"><summary>${esc(labels[s.name] || s.name)}<small>${s.rows.length} rows</small></summary><div class="fold-body">
+    ${s.title ? `<p class="small">${esc(s.title)}</p>` : ""}<div class="tablewrap"><table class="zebra" style="min-width:${Math.max(480, s.header.length * 110)}px"><thead><tr>${s.header.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${s.rows.map(r => `<tr>${s.header.map((_, i) => `<td>${cellHtml(r[i] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div></details>`).join("");
+}
+
+function renderGrokTeam() {
+  const T = teamsFor("original"); if (!T) return;
+  const off = rank(T, OFFENSE), full = rank(T, SLOTS);
+  const offRank = Object.fromEntries(off.map(x => [x.t.abbr, x.rank]));
+  const pl = s => `<span class="pl">${esc(s.name)}<span class="v">${s.ecr}</span></span>`;
+  const mv = d => d > 0 ? `<span class="mv up">▲ ${d}</span>` : d < 0 ? `<span class="mv down">▼ ${-d}</span>` : `<span class="mv flat">–</span>`;
+  $("t-offense").innerHTML = `<thead><tr><th>#</th><th>Team</th><th class="num">Combined</th><th>QB</th><th>RB</th><th>WR1</th><th>WR2</th><th>TE</th></tr></thead><tbody>` +
+    off.map(x => `<tr><td class="rk">${x.rank}</td><td class="tname">${teamTag(x.t.abbr, esc(x.t.name))}</td><td class="num total">${x.total}</td>${OFFENSE.map(k => `<td>${pl(x.t.p[k])}</td>`).join("")}</tr>`).join("") + `</tbody>`;
+  $("t-full").innerHTML = `<thead><tr><th>#</th><th>Team</th><th class="num">Offense</th><th class="num">DST</th><th class="num">Combined</th><th class="num">vs offense only</th></tr></thead><tbody>` +
+    full.map(x => `<tr><td class="rk">${x.rank}</td><td class="tname">${teamTag(x.t.abbr, esc(x.t.name))}</td><td class="num">${score(x.t, OFFENSE)}</td><td class="num">${x.t.p.DST.ecr}</td><td class="num total">${x.total}</td><td class="num">${mv(offRank[x.t.abbr] - x.rank)}</td></tr>`).join("") + `</tbody>`;
+  $("t-dst").innerHTML = `<thead><tr><th class="num">DST rank</th><th>Team</th><th class="num">Overall ECR</th></tr></thead><tbody>` +
+    T.slice().sort((a, b) => a.p.DST.ecr - b.p.DST.ecr).map((t, i) => `<tr><td class="num">${i + 1}</td><td>${teamTag(t.abbr, esc(t.name))}</td><td class="num">${t.p.DST.ecr}</td></tr>`).join("") + `</tbody>`;
+  const det = T.find(t => t.abbr === "DET"), slotOf = {}; for (const k of SLOTS) slotOf[det.p[k].ecr] = k;
+  const seen = {}, extra = { RB: "RB2", WR: "WR3" };
+  $("t-lions").innerHTML = `<thead><tr><th class="num">Overall ECR</th><th>Pos</th><th>Player</th><th>Used in team total?</th></tr></thead><tbody>` +
+    det.roster.map(r => { let u = slotOf[r.ecr] ? `Yes (${slotOf[r.ecr]})` : "No"; if (!slotOf[r.ecr] && extra[r.pos] && !seen[r.pos]) { seen[r.pos] = 1; u = `No (${extra[r.pos]})`; }
+      return `<tr><td class="num">${r.ecr}</td><td class="mono">${esc(r.pos)}</td><td>${esc(r.pos === "DST" ? "Detroit Lions" : r.name)}</td><td>${u}</td></tr>`; }).join("") + `</tbody>`;
+}
+
+function renderData() {
+  const r = DATA.ros && DATA.ros.meta, items = [];
+  if (r) items.push(`<b>Starter rankings:</b> FantasyPros rest-of-season PPR overall (${r.experts} experts, updated ${esc(r.updated)}), downloaded ${fmtDate(r.fetchedAt)}.`);
+  items.push(`<b>Original rankings:</b> the FantasyPros 2026 PPR draft cheatsheet (179 experts, 10 Sep 2026) as quoted in the Grok conversation.`);
+  if (EXTRAS) items.push(`<b>Points, ages, team changes, injuries:</b> nflverse (stats through Week ${EXTRAS.statsThroughWeek}, injury report Week ${EXTRAS.injuryWeek ?? "—"}), built ${fmtDate(EXTRAS.generatedAt)}.`);
+  if (WK) items.push(`<b>Core Match v4:</b> ESPN schedules, DraftKings lines, depth charts and box scores, rebuilt ${fmtDate(WK.generatedAt)}; carry values from your Week 5 workbook.`);
+  if (PROPS) items.push(`<b>Matchup Center:</b> nflverse play-by-play through Week ${PROPS.freshness ? PROPS.freshness.playByPlayThroughWeek : "—"}, rebuilt ${fmtDate(PROPS.generatedAt)}.`);
+  items.push(`Everything refreshes automatically on Sunday, Tuesday and Thursday mornings.`);
+  $("data-list").innerHTML = items.map(i => `<li>${i}</li>`).join("");
+  if (WK) $("nav-updated").textContent = `Updated ${fmtDate(WK.generatedAt)}`;
+  if (PROPS) {
+    const g = PROPS.weeks.filter(w => w.projections), n = g.reduce((a, w) => a + w.projections, 0);
+    const wa = k => n ? g.reduce((a, w) => a + (w[k] || 0) * w.projections, 0) / n : null;
+    const pl = g.reduce((a, w) => a + w.played, 0), sh = pl ? g.reduce((a, w) => a + (w.scenarioHits || 0) * w.played, 0) / pl : null;
+    const st = (k, v, s) => `<div class="card stat"><span>${k}</span><b>${v}</b>${s ? `<small>${s}</small>` : ""}</div>`;
+    $("rules-props-stats").innerHTML = st("Games analysed", PROPS.weeks.reduce((a, w) => a + w.games, 0)) + st("Projections graded", n) +
+      st("Inside 50% range", n ? Math.round(wa("inRange") * 100) + "%" : "—", "ideal is 50%") + st("Most likely scenario hit", sh == null ? "—" : Math.round(sh * 100) + "%");
+  }
+}
+
+// how-it-works for the starter model (shared text, shown on Rankings)
+$("rk-how-starter").innerHTML = `<div class="formula"><span>QB</span><i>+</i><span>RB</span><i>+</i><span>WR1</span><i>+</i><span>WR2</span><i>+</i><span>TE</span><i>+</i><span>DST</span><i>=</i><b>Team score</b></div>
+  <div class="prose"><p>Each slot is that player's rank on FantasyPros' overall PPR list, so lower totals are better. <b>Current</b> uses the rest-of-season list (updated through the season); <b>Original</b> is the exact Sep 10 data from your Grok conversation. Switch methods to see how sensitive a team's rank is; the Range column summarizes it.</p>
+  <p>Full rules, flags and limits are on <a href="#rules-team">Rules &amp; Performance</a>.</p></div>`;
+
+// ===================== boot =====================
+renderControls();
+route();
+Promise.allSettled([
+  load("ros"), load("original"),
+  getJSON("data/extras.json").then(d => EXTRAS = d),
+  getJSON("data/v4-weekly.json").then(d => WK = d),
+  getJSON("data/v4-week5.json").then(d => V4 = d),
+  getJSON("props/data/index.json").then(d => PROPS = d),
+  getJSON("media/logos.json").then(d => MEDIA.logos = d).catch(() => null)
+]).then(() => {
+  if (!DATA[src]) src = DATA.ros ? "ros" : "original";
+  renderAll();
+  route();
+  // headshots are bigger, so they load after the first paint and then re-render
+  getJSON("media/heads.json").then(d => { MEDIA.heads = d; renderBoard(); renderV4Scores(); if (window.MatchupCenter) window.MatchupCenter.refresh(); }).catch(() => null);
+});
+function renderAll() { renderControls(); renderHome(); renderBoard(); renderV4Scores(); renderPerformance(); renderWorkbook(); renderGrokTeam(); renderData(); }
+</script>
+<script src="props/props.js"></script>
+
+</body></html>

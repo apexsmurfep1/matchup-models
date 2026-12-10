@@ -1,0 +1,27 @@
+/* House theme for the game-model (holic) pages: same palette, type and elevation as the hub and matchup pages.
+   Light is the default; the page's own toggle still switches to dark. */
+html[data-theme="light"] {
+  --bg: #f5f7fc; --bg-2: #eef1f8; --surface: #ffffff; --surface-2: #f2f5fc; --border: #e1e6f0; --border-soft: #ebeef5;
+  --text: #0b1020; --text-2: #36405a; --muted: #5f6984;
+  --accent: #1240e0; --accent-soft: rgba(18, 64, 224, .08);
+  --bar-home: #1240e0; --bar-away: #7a5fe0;
+  --shadow: 0 1px 2px rgba(11, 16, 32, .05), 0 2px 8px rgba(11, 16, 32, .04);
+  --shadow-hover: 0 2px 4px rgba(11, 16, 32, .07), 0 8px 20px rgba(11, 16, 32, .08);
+}
+:root { --radius: 10px; --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; }
+html[data-theme="light"] .hx-mark { background: #1240e0 !important; }
+.wordmark .holic { color: var(--accent) !important; font-style: normal !important; }
+.top { padding: 14px clamp(16px, 3vw, 28px) !important; }
+.tabs { padding: 0 clamp(16px, 3vw, 28px) !important; }
+.tab { font-weight: 600; }
+.tab:focus-visible, .btn:focus-visible, .icon-btn:focus-visible, select:focus-visible, input:focus-visible, .stat-btn:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; }
+.card { transition: box-shadow .15s ease, border-color .15s ease; }
+table.data tbody tr { transition: background-color .12s ease; }
+table.data tbody tr:hover { background: var(--accent-soft); }
+td.num, .num { font-variant-numeric: tabular-nums; }
+.empty { border: 1px dashed var(--border); border-radius: var(--radius); padding: 28px 16px; text-align: center; color: var(--muted); background: var(--surface); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+.tab.active { border-bottom-color: var(--accent) !important; }
+.tabs { scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }

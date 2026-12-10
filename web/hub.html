@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchup Models · every sport</title>
+<meta name="claude:search" content="A sports betting analytics hub with matchup models for the NFL, NBA, men's college basketball, college football, NHL, European soccer and tennis. Pick a sport from the top bar to open its matchup page with power ratings, win probabilities, season-swing simulations, unit comparisons and market odds. Cobalt navigation strip over white datasheet-style model pages, like a sportsbook research tool.">
+<style>
+/* VOICE work: a research datasheet
+   IDEA engineering datasheet: cobalt title strip, white sheet, hairline rules
+   PICTURE the sport index: one row per sport with its two models and live figures
+   COLOUR white, near-black ink, cobalt #1240e0 strip and links, pale #eef2ff zones
+   TYPE one sans (Inter / Segoe UI Variable / system), weight not capitals
+   LAYOUT cobalt nav strip, title + lede, auto-fit grid of sport sheets, method last */
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--line:#dde2ee;--ink:#0b1020;--ink2:#36405a;--muted:#646e88;--cobalt:#1240e0;--zone:#eef2ff;
+  --sans:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);display:flex;flex-direction:column}
+nav.top{background:var(--cobalt);color:#fff;display:flex;align-items:center;gap:2px;padding:0 max(16px,2vw);min-height:50px;overflow-x:auto;scrollbar-width:none;flex:none}
+nav.top::-webkit-scrollbar{display:none}
+.brand{flex:none;font-weight:800;font-size:15px;margin-right:14px;white-space:nowrap;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.brand b{display:inline-block;width:10px;height:10px;background:#fff;border-radius:2px;margin-right:8px;font-size:0;vertical-align:1px}
+nav.top a.s{flex:none;font-weight:600;font-size:14px;color:rgba(255,255,255,.78);text-decoration:none;padding:14px 11px;white-space:nowrap;border-bottom:3px solid transparent}
+nav.top a.s:hover{color:#fff}
+nav.top a.s.on{color:#fff;border-bottom-color:#fff}
+nav.sub{display:flex;gap:4px;padding:6px max(16px,2vw);background:var(--zone);border-bottom:1px solid var(--line);flex:none;overflow-x:auto;align-items:center}
+nav.sub a{font-weight:600;font-size:13.5px;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:4px;white-space:nowrap}
+nav.sub a.on{background:var(--cobalt);color:#fff}
+nav.sub .open{margin-left:auto;font-weight:500;font-size:13px;color:var(--cobalt)}
+iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.home{flex:1;overflow:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:32px max(16px,2vw) 60px}
+h1{font-weight:800;font-size:clamp(30px,4.6vw,46px);margin:0;line-height:1.05;letter-spacing:-.02em}
+.lede{color:var(--ink2);font-size:16px;max-width:68ch;margin:10px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0;display:grid;align-content:start;overflow:hidden}
+.card h2{font-weight:750;font-size:19px;margin:0;padding:14px 16px 4px;letter-spacing:-.01em}
+.stats{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 12px}
+.stats span{font-size:12.5px;border-radius:4px;padding:2px 8px;color:var(--cobalt);background:var(--zone);font-weight:600;white-space:nowrap}
+.pg{display:block;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);padding:10px 16px}
+.pg b{font-size:15px;font-weight:700}
+.pg div{font-size:13.5px;color:var(--muted)}
+.pg:hover{background:var(--zone)}
+.pg:hover b{color:var(--cobalt)}
+.method{margin-top:22px}
+.method h2{padding-bottom:0}
+.method ol{color:var(--ink2);line-height:1.55;padding:8px 16px 14px 36px;margin:0;display:grid;gap:6px}
+.sec-t{font-weight:750;font-size:21px;letter-spacing:-.01em;margin:0 0 4px}
+.sec-s{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:80ch}
+.bc{border:1px solid var(--line);border-radius:6px;padding:12px 14px 10px;text-decoration:none;color:var(--ink);display:grid;gap:8px;background:var(--card)}
+.bc:hover{border-color:var(--cobalt)}
+.bc .hd{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.bc .sp{font-weight:700;color:var(--cobalt);background:var(--zone);border-radius:4px;padding:1px 7px}
+.bc .mu{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px;flex-wrap:wrap}
+.bc .sq{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.bc .at{color:var(--muted);font-weight:500}
+.bc .pick{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bc .pick b{font-size:15px}
+.bc .ed{font-weight:800;font-size:22px;color:var(--cobalt);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bc .ed small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.trk{position:relative;height:34px;margin:2px 4px 0}
+.trk .ln{position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.trk .gap{position:absolute;top:8px;height:8px;background:color-mix(in srgb,var(--cobalt) 22%,transparent);border-radius:2px}
+.trk .mk{position:absolute;top:4px;width:2px;height:16px;transform:translateX(-1px);background:var(--ink2)}
+.trk .dt{position:absolute;top:6px;width:12px;height:12px;border-radius:50%;transform:translateX(-6px);background:var(--cobalt);box-shadow:0 0 0 2px #fff}
+.trk .lb{position:absolute;top:21px;font-size:12px;white-space:nowrap;transform:translateX(-50%);color:var(--muted)}
+.trk .lb.m{color:var(--cobalt);font-weight:700}
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-bottom:30px}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:6px;padding:16px}
+.acc{display:grid;gap:12px;margin-top:6px}
+.ar{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.ar .nm{font-weight:700;font-size:14px}
+.ar .bar{position:relative;height:18px;background:var(--zone);border-radius:3px}
+.ar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--cobalt);border-radius:3px}
+.ar .elo{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.ar .v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.axis{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;gap:10px;font-size:12px;color:var(--muted)}
+.axis div{display:flex;justify-content:space-between}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+.key i{display:inline-block;width:12px;height:10px;background:var(--cobalt);border-radius:2px;margin-right:6px;vertical-align:-1px}
+.key i.e{width:2px;height:14px;background:var(--ink);vertical-align:-3px}
+.panel ol{color:var(--ink2);line-height:1.55;padding:0 0 0 20px;margin:6px 0 0;display:grid;gap:6px}
+.bhd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.bctl{display:flex;align-items:center;gap:8px}
+.bctl select{font:600 15px var(--sans);padding:8px 34px 8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:40px}
+.arw{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;flex:none}
+.arw:hover:not(:disabled){border-color:var(--cobalt);color:var(--cobalt)}
+.arw:disabled{opacity:.35;cursor:default}
+.cnt{font-size:13px;color:var(--muted);min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/3);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin-bottom:30px;padding:2px}
+.rail::-webkit-scrollbar{display:none}
+.rail>.bc{scroll-snap-align:start}
+@media(max-width:900px){.rail{grid-auto-columns:calc((100% - 12px)/2)}}
+@media(max-width:600px){.rail{grid-auto-columns:100%}}
+.card h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.decal{width:46px;height:46px;flex:none;object-fit:contain;display:inline-block}
+.decal svg{width:100%;height:100%;display:block}
+.bc .hd .lg{display:flex;align-items:center;gap:6px}
+.bc .hd .mini{width:18px;height:18px}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+</style>
+</head>
+<body>
+<nav class="top" id="top"></nav>
+<nav class="sub" id="sub" hidden></nav>
+<div class="home" id="home"></div>
+<iframe id="frame" title="Sport page" hidden></iframe>
+<script>
+const HUB = /*__HUB__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short = {nfl: "NFL", nba: "NBA", cbb: "CBB", cfb: "CFB", nhl: "NHL", soccer: "Soccer", tennis: "Tennis"};
+function drawTop(cur) {
+  $("top").innerHTML = `<a class="brand" href="#"><b>■</b> Matchup Models</a>` +
+    HUB.sports.map(s => `<a class="s ${cur === s.key ? "on" : ""}" href="#${s.key}">${short[s.key]}</a>`).join("");
+}
+function lumc(h) { if (!/^#[0-9a-f]{6}$/i.test(h || "")) return null; const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
+function tcol(h) { const l = lumc(h); return l == null || l > 0.85 ? "#9aa3b5" : h; }
+function sgn(x) { return x > 0 ? "+" + x : x === 0 ? "PK" : String(x).replace("-", "−"); }
+function track(r) {
+  const pct = r.kind === "prob";
+  const b = pct ? r.book * 100 : r.book, m = pct ? r.model * 100 : r.model;
+  const pad = pct ? 8 : Math.max(3, Math.abs(m - b) * 0.6);
+  let lo = Math.min(b, m) - pad, hi = Math.max(b, m) + pad;
+  if (pct) { lo = Math.max(0, lo); hi = Math.min(100, hi); }
+  const x = (v) => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const f = (v) => pct ? Math.round(v) + "%" : sgn(Math.round(v * 2) / 2);
+  const l = Math.min(b, m), w = Math.abs(m - b) / (hi - lo) * 100;
+  const close = Math.abs(m - b) / (hi - lo) < 0.22;
+  return `<div class="trk"><div class="ln"></div><div class="gap" style="left:${x(l)};width:${w.toFixed(1)}%"></div>
+    <div class="mk" style="left:${x(b)}"></div><div class="dt" style="left:${x(m)}"></div>
+    <div class="lb" style="left:${x(b)};${close ? `transform:translateX(${b < m ? "-100%" : "0"})` : ""}">Book ${f(b)}</div>
+    <div class="lb m" style="left:${x(m)};${close ? `transform:translateX(${m < b ? "-100%" : "0"})` : ""}">Model ${f(m)}</div></div>`;
+}
+const DECAL = {
+  basketball: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#e8742c"/><circle cx="24" cy="24" r="21" fill="none" stroke="#7a3410" stroke-width="2"/><path d="M3 24h42M24 3v42M9 9c8 7 8 23 0 30M39 9c-8 7-8 23 0 30" fill="none" stroke="#7a3410" stroke-width="2"/><ellipse cx="17" cy="14" rx="6" ry="3" fill="#fff" opacity=".18" transform="rotate(-30 17 14)"/></svg>`,
+  football: `<svg viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><ellipse cx="24" cy="24" rx="22" ry="13" fill="#8a4a24"/><ellipse cx="24" cy="24" rx="22" ry="13" fill="none" stroke="#4d260f" stroke-width="1.5"/><path d="M6 19c3-1 3 11 0 10M42 19c-3-1-3 11 0 10" stroke="#fff" stroke-width="2" fill="none"/><path d="M16 24h16" stroke="#fff" stroke-width="2"/><path d="M18 21v6M21 21v6M24 21v6M27 21v6M30 21v6" stroke="#fff" stroke-width="1.6"/><ellipse cx="18" cy="17" rx="7" ry="2.5" fill="#fff" opacity=".15"/></g></svg>`,
+  soccer: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#0b1020" stroke-width="2"/><path d="M24 15l8.6 6.2-3.3 10.1H18.7l-3.3-10.1z" fill="#0b1020"/><path d="M24 15V4.5M32.6 21.2l9.8-3.4M29.3 31.3l6 8.4M18.7 31.3l-6 8.4M15.4 21.2l-9.8-3.4" stroke="#0b1020" stroke-width="2"/><path d="M17 4.8l7 -.3 7 .3-1 4-6 2-6-2zM42.6 16l1.4 7-1.8 6.3-3.6-1.5-1.8-6.6 2.2-5.2zM5.4 16l-1.4 7 1.8 6.3 3.6-1.5 1.8-6.6-2.2-5.2zM13 40.5l5.8 3.6h10.4l5.8-3.6-3.5-3.4h-15z" fill="#0b1020"/></svg>`,
+  tennis: `<svg viewBox="0 0 48 48"><g transform="rotate(-38 20 20)"><ellipse cx="20" cy="15" rx="10" ry="13" fill="none" stroke="#1240e0" stroke-width="3"/><path d="M12 8h16M11 13h18M11 18h18M12 23h16M15 4v22M20 2v26M25 4v22" stroke="#1240e0" stroke-width="1" opacity=".55"/><rect x="18" y="28" width="4" height="16" rx="2" fill="#0b1020"/></g><circle cx="37" cy="36" r="8" fill="#d7e83a" stroke="#9aa81c" stroke-width="1"/><path d="M30 33c4 1 6 4 6 10M44 39c-4-1-6-4-6-10" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`
+};
+const DECAL_OF = { nfl: "img:nfl", nba: "img:nba", nhl: "img:nhl", cbb: "basketball", cfb: "football", soccer: "soccer", tennis: "tennis" };
+function decal(key, cls = "decal") {
+  const d = DECAL_OF[key] || "";
+  if (d.startsWith("img:")) { const src = (HUB.logos || {})[d.slice(4)]; return src ? `<img class="${cls}" src="${src}" alt="">` : ""; }
+  return DECAL[d] ? `<span class="${cls}" aria-hidden="true">${DECAL[d]}</span>` : "";
+}
+let BSPORT = "";
+function boardView() {
+  const all = (HUB.board || []).filter((r) => r.edge >= (r.kind === "prob" ? 3 : 1.5));
+  if (!all.length) return "";
+  const sports = [...new Set(all.map((r) => r.sport))];
+  return `<div class="bhd"><div><h2 class="sec-t">Where the model and the book disagree</h2>
+    <p class="sec-s" style="margin:0">The biggest gaps on the next slate. Spreads compare fair lines (home team's line); hockey and soccer compare win probability with the book's no-vig price. Leads to research, not locks.</p></div>
+    <div class="bctl"><select id="bsport" aria-label="Sport"><option value="">All sports (${all.length})</option>${sports.map((k) => `<option value="${k}">${esc(all.find((r) => r.sport === k).label)} (${all.filter((r) => r.sport === k).length})</option>`).join("")}</select>
+    <button class="arw" id="bprev" aria-label="Previous">‹</button><span class="cnt" id="bcnt"></span><button class="arw" id="bnext" aria-label="Next">›</button></div></div>
+    <div class="rail" id="rail"></div>`;
+}
+function boardCards() {
+  const when = (r) => r.tip ? new Date(r.tip).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) : r.date;
+  const rows = (HUB.board || []).filter((r) => r.edge >= (r.kind === "prob" ? 3 : 1.5) && (!BSPORT || r.sport === BSPORT));
+  if (BSPORT) rows.sort((a, b) => b.edge - a.edge);
+  $("rail").innerHTML = rows.map((r) => `<a class="bc" href="#${r.link}"><div class="hd"><span class="lg">${decal(r.sport, "decal mini")}<span class="sp">${esc(r.label)}</span></span><span>${esc(when(r))}</span></div>
+      <div class="mu"><span class="sq" style="background:${tcol(r.ac)}"></span>${esc(r.away)} <span class="at">at</span> <span class="sq" style="background:${tcol(r.hc)}"></span>${esc(r.home)}</div>
+      <div class="pick"><b>${esc(r.side)}</b><span class="ed">${r.kind === "prob" ? "+" + r.edge.toFixed(1) : r.edge.toFixed(1)}<small>${r.kind === "prob" ? "pts of win %" : "pts vs line"}</small></span></div>
+      ${track(r)}</a>`).join("");
+  $("rail").scrollLeft = 0;
+  setTimeout(railState, 50);
+}
+function railState() {
+  const r = $("rail"); if (!r) return;
+  const kids = r.children.length; if (!kids) { $("bcnt").textContent = "0"; return; }
+  const w = r.children[0].getBoundingClientRect().width + 12, per = Math.max(1, Math.round((r.clientWidth + 12) / w));
+  const first = Math.round(r.scrollLeft / w);
+  $("bcnt").textContent = `${first + 1}–${Math.min(kids, first + per)} of ${kids}`;
+  $("bprev").disabled = r.scrollLeft < 4; $("bnext").disabled = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4;
+}
+function wireBoard() {
+  if (!$("rail")) return;
+  boardCards();
+  $("bsport").addEventListener("input", (e) => { BSPORT = e.target.value; boardCards(); });
+  const page = (d) => { const r = $("rail"); r.scrollBy({ left: d * (r.clientWidth + 12), behavior: "smooth" }); };
+  $("bprev").addEventListener("click", () => page(-1)); $("bnext").addEventListener("click", () => page(1));
+  let t; $("rail").addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(railState, 80); });
+  window.addEventListener("resize", railState);
+}
+function accView() {
+  const A = HUB.acc || []; if (!A.length) return "";
+  const lo = 40, hi = 80, x = (v) => Math.max(0, Math.min(100, (v * 100 - lo) / (hi - lo) * 100)).toFixed(1) + "%";
+  return `<h2 class="sec-t">How often the model picks the winner</h2>
+    <p class="sec-s">Walk-forward backtests: every game predicted using only what was known before it. The black tick is a plain Elo rating on the same games.</p>
+    <div class="acc">${A.map((a) => `<a class="ar" href="#${a.link}" title="${a.games.toLocaleString()} games · Brier ${a.brier.toFixed(3)}"><span class="nm">${esc(a.label)}</span>
+      <span class="bar"><span class="fill" style="width:${x(a.acc)}"></span>${a.elo ? `<span class="elo" style="left:${x(a.elo)}"></span>` : ""}</span>
+      <span class="v">${(a.acc * 100).toFixed(1)}%</span></a>`).join("")}</div>
+    <div class="axis"><span></span><div><span>${lo}%</span><span>${(lo + hi) / 2}%</span><span>${hi}%</span></div><span></span></div>
+    <div class="key"><span><i></i>Model</span><span><i class="e"></i>Elo baseline</span><span>Soccer counts win, draw or loss, so 33% is a coin flip there.</span></div>`;
+}
+function homeView() { setTimeout(wireBoard, 0);
+  const fmt = iso => iso ? new Date(iso.length > 10 ? iso : iso + "T12:00").toLocaleString([], {month: "short", day: "numeric", hour: iso.length > 10 ? "numeric" : undefined, minute: iso.length > 10 ? "2-digit" : undefined}) : "–";
+  $("home").innerHTML = `<div class="wrap"><h1>Every sport, one method</h1>
+    <p class="lede">Your NFL, NBA and men's college basketball models, exactly as built, plus College Football, NHL, Soccer and Tennis on the same results-based methodology. Pick a sport above or a page below.</p>
+    ${boardView()}
+    <div class="duo"><div class="panel">${accView()}</div><div class="panel"><h2 class="sec-t">The shared methodology</h2><ol>
+      <li><b>Power rating</b> from results only: weighted ridge least squares on capped final margins (points, goals or games), a fixed home edge, and last season's rating as a fading prior.</li>
+      <li><b>Season simulation</b> with persistent per-team shocks, the sport's real tiebreakers and postseason format (NFL seeding, NBA Play-In, NCAA field, 12-team CFP, NHL wild cards, league tables, tennis draws).</li>
+      <li><b>Swing</b>: the season is simulated twice with the same seed and only this game flipped, giving "if win / if loss" odds with a margin of error.</li>
+      <li><b>Game and props models</b> (the holic pages): ridge plus gradient boosting on form, rest, opponent-adjusted ratings, Elo and lineups, checked walk-forward against seasons they never saw.</li>
+    </ol></div></div>
+    <h2 class="sec-t">Every sport</h2><p class="sec-s">Two pages per sport: the season matchup model and the game and props model.</p>
+    <div class="grid">${HUB.sports.map(s => `<div class="card"><h2>${esc(s.label)}${decal(s.key)}</h2>
+      <div class="stats">${s.games != null ? `<span>${s.games} game${s.games === 1 ? "" : "s"} on the page</span>` : ""}${s.slate ? `<span>${esc(s.slate)}</span>` : ""}
+        ${s.val && s.val.acc ? `<span>Backtest ${Math.round(s.val.acc * 100)}% correct${s.val.games ? " · " + Number(s.val.games).toLocaleString() + " games" : ""}</span>` : ""}
+        ${s.when ? `<span>Built ${esc(fmt(s.when))}</span>` : ""}</div>
+      ${s.pages.map((p, i) => `<a class="pg" href="#${s.key}${i ? "-" + (i + 1) : ""}"><b>${esc(p.name)} →</b><div>${esc(p.desc)}</div></a>`).join("")}</div>`).join("")}</div>
+    <div class="foot">Hub built ${esc(fmt(HUB.built))}. Each page shows when its own data was built. Model output, not betting advice.</div></div>`;
+}
+function route() {
+  const h = location.hash.slice(1);
+  const m = h.match(/^([a-z]+)(?:-(\d+))?$/) || [], key = m[1], sub = m[2] ? +m[2] - 1 : 0;
+  const s = HUB.sports.find(x => x.key === key);
+  drawTop(s ? s.key : "");
+  if (!s) { $("frame").hidden = true; $("sub").hidden = true; $("home").hidden = false; homeView(); document.title = "Matchup Models · every sport"; return; }
+  const i = Math.min(sub, s.pages.length - 1), pg = s.pages[i];
+  $("home").hidden = true; $("frame").hidden = false;
+  $("sub").hidden = false;
+  $("sub").innerHTML = s.pages.map((p, k) => `<a class="${k === i ? "on" : ""}" href="#${s.key}${k ? "-" + (k + 1) : ""}">${esc(p.name)}</a>`).join("") +
+    `<a class="open" href="${esc(pg.path)}" target="_blank" rel="noopener">Open full page ↗</a>`;
+  if ($("frame").getAttribute("src") !== pg.path) $("frame").setAttribute("src", pg.path);
+  document.title = `${s.label} · ${pg.name}`;
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+name: Daily build and deploy
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 5 AM Pacific (6 AM during daylight time)
+  workflow_dispatch:
+    inputs:
+      validate:
+        description: "Rerun the season-model backtests (slow)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - name: Build models and site
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          VALIDATE: ${{ inputs.validate && '1' || '0' }}
+        run: ./scripts/build_site.sh
+      - name: Save data cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
