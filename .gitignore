@@ -4,3 +4,5 @@ output/
 site/
 nfl-matchup/data_real/
 nfl-matchup/output_real/
+cbb-matchup/cbb_data
+cbb-matchup/output/

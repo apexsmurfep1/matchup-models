@@ -13,6 +13,7 @@ python build.py build all
 for s in nhl cfb soccer cbb; do python -W ignore -m holic.pipeline $s; done
 python -W ignore -m holic.tennis
 ./scripts/refresh_nfl.sh || echo "NFL refresh failed; keeping the last NFL page"
+./scripts/refresh_cbb.sh || echo "CBB refresh failed; keeping the last CBB page"
 rm -rf site && mkdir -p site
 cp -r static/. site/
 for s in $SPORTS; do mkdir -p site/$s && cp output/$s/index.html site/$s/index.html; done

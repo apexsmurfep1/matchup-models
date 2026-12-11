@@ -1,0 +1,63 @@
+{
+ "seasons": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "checkpoints": [
+  "01-01",
+  "02-01",
+  "03-01"
+ ],
+ "season_level": {
+  "auto": {
+   "brier": 0.0632,
+   "brier_baseline": 0.0794,
+   "skill": 0.2053,
+   "log_loss": 0.2235
+  },
+  "champion": {
+   "brier": 0.0024,
+   "brier_baseline": 0.0027,
+   "skill": 0.1133,
+   "log_loss": 0.0097
+  },
+  "f4": {
+   "brier": 0.0084,
+   "brier_baseline": 0.0109,
+   "skill": 0.231,
+   "log_loss": 0.0334
+  },
+  "ncaa": {
+   "brier": 0.0689,
+   "brier_baseline": 0.1529,
+   "skill": 0.5497,
+   "log_loss": 0.2385
+  },
+  "s16": {
+   "brier": 0.0227,
+   "brier_baseline": 0.0421,
+   "skill": 0.4617,
+   "log_loss": 0.0784
+  }
+ },
+ "ncaa_skill_by_checkpoint": {
+  "01-01": 0.454,
+  "02-01": 0.563,
+  "03-01": 0.633
+ },
+ "game_level": {
+  "brier": 0.1884,
+  "log_loss": 0.5541,
+  "n_games": 22764,
+  "accuracy": 0.7057
+ },
+ "committee": {
+  "resume_win_weight": 3.0,
+  "committee_sd": 2.5,
+  "brier": 0.0107,
+  "deterministic_overlap": 0.9347
+ }
+}
