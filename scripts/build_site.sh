@@ -18,6 +18,7 @@ rm -rf site && mkdir -p site
 cp -r static/. site/
 for s in $SPORTS; do mkdir -p site/$s && cp output/$s/index.html site/$s/index.html; done
 python -m holic.assemble site nhl cbb cfb soccer tennis
+python enhance.py site || echo "enhance step failed; pages ship without public splits"
 python theme.py site
 python hub.py site
 touch site/.nojekyll
