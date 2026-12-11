@@ -42,7 +42,7 @@ for key, label, pages in SPEC:
     except Exception as e:
         print("no data for", key, e)
     cards.append({"key": key, "label": label, "pages": [{"path": p, "name": n, "desc": ds} for p, n, ds in pages], **info})
-hub = {"sports": cards, "built": dt.datetime.now().isoformat(timespec="minutes")}
+hub = {"sports": cards, "built": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}
 
 # ---- cross-sport board (holic / NBAholic predictions vs the book) and backtest accuracy
 SHORT = {"nfl": "NFL", "nba": "NBA", "cbb": "CBB", "cfb": "CFB", "nhl": "NHL", "soccer": "Soccer", "tennis": "Tennis"}
@@ -64,7 +64,8 @@ def board_and_acc():
                 if eb.get("win_accuracy") is not None:
                     k = eb.get("games") or r.get("ensemble", {}).get("games") or 1
                     n += k; e += eb["win_accuracy"] * k
-            acc.append({"key": key, "label": SHORT[key], "acc": o.get("win_accuracy"), "elo": (e / n) if n else None,
+            spark = [round(r.get("ensemble", {}).get("win_accuracy"), 4) for r in bt.get("per_season", []) if r.get("ensemble", {}).get("win_accuracy") is not None]
+            acc.append({"key": key, "label": SHORT[key], "acc": o.get("win_accuracy"), "elo": (e / n) if n else None, "spark": spark,
                         "games": o.get("games"), "brier": o.get("brier"), "three_way": key == "soccer", "link": link})
         pr = _load(f"{d}/predictions.json"); meta = _load(f"{d}/meta.json") or {}
         if not pr: continue

@@ -100,6 +100,78 @@ h1{font-weight:800;font-size:clamp(30px,4.6vw,46px);margin:0;line-height:1.05;le
 .bc .hd .lg{display:flex;align-items:center;gap:6px}
 .bc .hd .mini{width:18px;height:18px}
 .foot{font-size:13px;color:var(--muted);margin-top:18px}
+/* ---- v2: clear decision surface (hero strip, signal rail, collapsed sport cards, model health) ---- */
+:root{--soft:#f5f7fb;--good:#1c7c4a;--warn:#b7791f;--bad:#c2362b;--t:160ms}
+.wrap{padding:24px max(16px,2vw) 56px}
+h1{font-size:clamp(26px,3.6vw,36px)}
+.lede{font-size:15px;margin:8px 0 20px}
+.hp{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:5px 11px;cursor:pointer;font-family:var(--sans)}
+.hp i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;margin:0 0 24px;overflow:hidden}
+.hero>div{padding:14px 16px 12px;border-right:1px solid var(--line)}
+.hero>div:last-child{border-right:0}
+.hero .k{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero .v{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:4px;border-bottom:2px solid var(--cobalt);display:inline-block;padding-bottom:2px}
+.hero .s{font-size:13px;color:var(--ink2);margin-top:6px}
+.hero a{color:inherit;text-decoration:none}
+@media(max-width:860px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero>div:nth-child(2){border-right:0}.hero>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.lens{display:flex;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lens span{font-size:12px;font-weight:700;color:var(--muted);padding:0 8px 0 10px;letter-spacing:.04em;text-transform:uppercase}
+.lens button{font:600 13px var(--sans);border:0;background:none;color:var(--ink2);padding:6px 11px;border-radius:999px;cursor:pointer;transition:background var(--t),color var(--t)}
+.lens button.on{background:var(--cobalt);color:#fff}
+.sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+@media(max-width:900px){.sigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sigs{grid-template-columns:minmax(0,1fr)}}
+.sig{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:6px;padding:10px 12px;transition:border-color var(--t),transform var(--t),background var(--t)}
+.sig:hover{border-color:var(--cobalt);background:var(--soft)}
+.sig.t1{border-left-color:var(--cobalt)}
+.sig.t3{opacity:.78}
+.sig .rk{font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;width:18px}
+.sig .side{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sig .gm{grid-column:2;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sig .gm .decal{width:16px;height:16px}
+.sig .ed{grid-row:1/3;grid-column:3;text-align:right;font-weight:800;font-size:20px;color:var(--cobalt);font-variant-numeric:tabular-nums;line-height:1}
+.sig .ed small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px}
+.sig .mb{grid-column:2/4;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.more{font:600 13.5px var(--sans);color:var(--cobalt);background:none;border:0;cursor:pointer;padding:4px 0}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:20px;text-align:center;color:var(--ink2);font-size:14px;background:var(--soft)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;align-items:start}
+.sc{border:1px solid var(--line);border-radius:8px;background:var(--card);transition:border-color var(--t),box-shadow var(--t)}
+.sc[open]{border-color:var(--cobalt);box-shadow:0 2px 10px rgba(18,64,224,.08)}
+.sc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 14px}
+.sc summary::-webkit-details-marker{display:none}
+.sc .decal{width:34px;height:34px;grid-column:1;grid-row:1/3}
+.sc .nm{grid-column:2;grid-row:1;font-weight:750;font-size:16px;letter-spacing:-.01em}
+.sc .gt{grid-column:2;grid-row:2;font-size:12.5px;color:var(--muted)}
+.badge{grid-column:3;grid-row:1/3;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums}
+.badge.g{background:#e3f4ea;color:var(--good)}.badge.a{background:#fbf0dc;color:var(--warn)}.badge.r{background:#fbe5e2;color:var(--bad)}
+.sc .cta{grid-column:1/-1;grid-row:3;display:block;margin:6px 0 0;text-align:center;font-weight:700;font-size:13.5px;background:var(--zone);color:var(--cobalt);text-decoration:none;border-radius:6px;padding:7px;transition:background var(--t),color var(--t)}
+.sc .cta:hover{background:var(--cobalt);color:#fff}
+.sc .xb{border-top:1px solid var(--line);padding:10px 14px 12px;display:grid;gap:8px;animation:fade var(--t) ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.sc .xb a{text-decoration:none;color:var(--ink)}
+.sc .xb a b{font-size:14px}.sc .xb a:hover b{color:var(--cobalt)}
+.sc .xb a div{font-size:12.5px;color:var(--muted)}
+.sc .meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.spark{width:110px;height:26px}
+details.pnl{border:1px solid var(--line);border-radius:8px;margin-top:12px;background:var(--card)}
+details.pnl>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:750;font-size:16px}
+details.pnl>summary::-webkit-details-marker{display:none}
+details.pnl>summary span{font-size:12.5px;font-weight:600;color:var(--muted)}
+details.pnl>summary span::after{content:" ▾";display:inline-block;transition:transform var(--t)}
+details.pnl[open]>summary span::after{transform:rotate(180deg)}
+details.pnl .pb{padding:0 16px 16px}
+.ms{display:grid;gap:10px;margin-top:4px}
+.mr{display:grid;grid-template-columns:62px minmax(0,1fr) 54px 84px;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mr .nm{font-weight:700;font-size:13.5px}
+.mr .bar{position:relative;height:6px;background:var(--soft);border-radius:3px}
+.mr .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.mr .elo{position:absolute;top:-5px;bottom:-5px;width:1.5px;background:var(--ink)}
+.mr .v{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.mr .br{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.sech{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.sech .sec-s{margin:0}
+.bctl select{min-height:34px;font-size:13.5px;padding:6px 30px 6px 10px}
 </style>
 </head>
 <body>
@@ -112,28 +184,28 @@ const HUB = /*__HUB__*/null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const short = {nfl: "NFL", nba: "NBA", cbb: "CBB", cfb: "CFB", nhl: "NHL", soccer: "Soccer", tennis: "Tennis"};
+const fmt = iso => iso ? new Date(iso.length > 10 ? iso : iso + "T12:00").toLocaleString([], {month: "short", day: "numeric", hour: iso.length > 10 ? "numeric" : undefined, minute: iso.length > 10 ? "2-digit" : undefined}) : "–";
+function sgn(x) { return x > 0 ? "+" + x : x === 0 ? "PK" : String(x).replace("-", "−"); }
+
+// ---- model health: green >= 65%, amber 58-64%, red < 58% (soccer is three-way: green >= 52%, amber 47-51%)
+const GRADE = k => k === "soccer" ? [0.52, 0.47] : [0.65, 0.58];
+const grade = (k, a) => a == null ? "" : a >= GRADE(k)[0] ? "g" : a >= GRADE(k)[1] ? "a" : "r";
+function accOf(s) { const h = (HUB.acc || []).find(a => a.key === s.key); return h ? h : s.val && s.val.acc ? {acc: s.val.acc, brier: s.val.brier, games: s.val.games, spark: []} : null; }
+function health() {
+  const rows = HUB.sports.map(s => ({k: s.key, a: accOf(s)})).filter(r => r.a && r.a.acc != null);
+  const gs = rows.map(r => grade(r.k, r.a.acc));
+  const worst = gs.includes("r") ? "r" : gs.includes("a") ? "a" : "g";
+  return {n: rows.filter(r => grade(r.k, r.a.acc) === "g").length, of: rows.length, worst, rows};
+}
+const HCOL = {g: "#43d17f", a: "#f2b544", r: "#ff6b5e"};
 function drawTop(cur) {
+  const h = health();
   $("top").innerHTML = `<a class="brand" href="#"><b>■</b> Matchup Models</a>` +
-    HUB.sports.map(s => `<a class="s ${cur === s.key ? "on" : ""}" href="#${s.key}">${short[s.key]}</a>`).join("");
+    HUB.sports.map(s => `<a class="s ${cur === s.key ? "on" : ""}" href="#${s.key}">${short[s.key]}</a>`).join("") +
+    `<button class="hp" id="hp" title="Model health: the weakest sport sets the colour"><i style="background:${HCOL[h.worst]}"></i>${h.n}/${h.of} models strong</button>`;
+  $("hp").onclick = () => { if (location.hash.length > 1) location.hash = ""; setTimeout(() => { const p = $("health"); if (p) { p.open = true; p.scrollIntoView({behavior: "smooth", block: "start"}); } }, 60); };
 }
 function lumc(h) { if (!/^#[0-9a-f]{6}$/i.test(h || "")) return null; const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
-function tcol(h) { const l = lumc(h); return l == null || l > 0.85 ? "#9aa3b5" : h; }
-function sgn(x) { return x > 0 ? "+" + x : x === 0 ? "PK" : String(x).replace("-", "−"); }
-function track(r) {
-  const pct = r.kind === "prob";
-  const b = pct ? r.book * 100 : r.book, m = pct ? r.model * 100 : r.model;
-  const pad = pct ? 8 : Math.max(3, Math.abs(m - b) * 0.6);
-  let lo = Math.min(b, m) - pad, hi = Math.max(b, m) + pad;
-  if (pct) { lo = Math.max(0, lo); hi = Math.min(100, hi); }
-  const x = (v) => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
-  const f = (v) => pct ? Math.round(v) + "%" : sgn(Math.round(v * 2) / 2);
-  const l = Math.min(b, m), w = Math.abs(m - b) / (hi - lo) * 100;
-  const close = Math.abs(m - b) / (hi - lo) < 0.22;
-  return `<div class="trk"><div class="ln"></div><div class="gap" style="left:${x(l)};width:${w.toFixed(1)}%"></div>
-    <div class="mk" style="left:${x(b)}"></div><div class="dt" style="left:${x(m)}"></div>
-    <div class="lb" style="left:${x(b)};${close ? `transform:translateX(${b < m ? "-100%" : "0"})` : ""}">Book ${f(b)}</div>
-    <div class="lb m" style="left:${x(m)};${close ? `transform:translateX(${m < b ? "-100%" : "0"})` : ""}">Model ${f(m)}</div></div>`;
-}
 const DECAL = {
   basketball: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#e8742c"/><circle cx="24" cy="24" r="21" fill="none" stroke="#7a3410" stroke-width="2"/><path d="M3 24h42M24 3v42M9 9c8 7 8 23 0 30M39 9c-8 7-8 23 0 30" fill="none" stroke="#7a3410" stroke-width="2"/><ellipse cx="17" cy="14" rx="6" ry="3" fill="#fff" opacity=".18" transform="rotate(-30 17 14)"/></svg>`,
   football: `<svg viewBox="0 0 48 48"><g transform="rotate(-35 24 24)"><ellipse cx="24" cy="24" rx="22" ry="13" fill="#8a4a24"/><ellipse cx="24" cy="24" rx="22" ry="13" fill="none" stroke="#4d260f" stroke-width="1.5"/><path d="M6 19c3-1 3 11 0 10M42 19c-3-1-3 11 0 10" stroke="#fff" stroke-width="2" fill="none"/><path d="M16 24h16" stroke="#fff" stroke-width="2"/><path d="M18 21v6M21 21v6M24 21v6M27 21v6M30 21v6" stroke="#fff" stroke-width="1.6"/><ellipse cx="18" cy="17" rx="7" ry="2.5" fill="#fff" opacity=".15"/></g></svg>`,
@@ -146,74 +218,95 @@ function decal(key, cls = "decal") {
   if (d.startsWith("img:")) { const src = (HUB.logos || {})[d.slice(4)]; return src ? `<img class="${cls}" src="${src}" alt="">` : ""; }
   return DECAL[d] ? `<span class="${cls}" aria-hidden="true">${DECAL[d]}</span>` : "";
 }
-let BSPORT = "";
-function boardView() {
-  const all = (HUB.board || []).filter((r) => r.edge >= (r.kind === "prob" ? 3 : 1.5));
-  if (!all.length) return "";
-  const sports = [...new Set(all.map((r) => r.sport))];
-  return `<div class="bhd"><div><h2 class="sec-t">Where the model and the book disagree</h2>
-    <p class="sec-s" style="margin:0">The biggest gaps on the next slate. Spreads compare fair lines (home team's line); hockey and soccer compare win probability with the book's no-vig price. Leads to research, not locks.</p></div>
-    <div class="bctl"><select id="bsport" aria-label="Sport"><option value="">All sports (${all.length})</option>${sports.map((k) => `<option value="${k}">${esc(all.find((r) => r.sport === k).label)} (${all.filter((r) => r.sport === k).length})</option>`).join("")}</select>
-    <button class="arw" id="bprev" aria-label="Previous">‹</button><span class="cnt" id="bcnt"></span><button class="arw" id="bnext" aria-label="Next">›</button></div></div>
-    <div class="rail" id="rail"></div>`;
+// ---- confidence lens: one bar for spreads (pts vs line) and win-probability edges (pts of win %)
+const LENS = [{id: "all", name: "All", sp: 1.5, pr: 3}, {id: "lean", name: "≥ Lean", sp: 2.5, pr: 4}, {id: "strong", name: "≥ Strong", sp: 4, pr: 6}, {id: "max", name: "Max", sp: 6, pr: 9}];
+let LID = (() => { try { return localStorage.getItem("lens") || "all"; } catch (e) { return "all"; } })();
+let BSPORT = "", SHOWALL = false;
+const lens = () => LENS.find(l => l.id === LID) || LENS[0];
+const score = r => r.kind === "prob" ? r.edge / 6 : r.edge / 4;          // 1.0 = a "strong" edge in either unit
+const tier = r => score(r) >= 1.5 ? "t1" : score(r) >= 0.75 ? "t2" : "t3";
+function edges(all = false) {
+  const L = lens(), acc = k => (HUB.acc || []).find(a => a.key === k)?.acc || 0.6;
+  return (HUB.board || []).filter(r => r.edge >= (r.kind === "prob" ? L.pr : L.sp) && (all || !BSPORT || r.sport === BSPORT))
+    .sort((a, b) => score(b) - score(a) || acc(b.sport) - acc(a.sport));
 }
-function boardCards() {
-  const when = (r) => r.tip ? new Date(r.tip).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) : r.date;
-  const rows = (HUB.board || []).filter((r) => r.edge >= (r.kind === "prob" ? 3 : 1.5) && (!BSPORT || r.sport === BSPORT));
-  if (BSPORT) rows.sort((a, b) => b.edge - a.edge);
-  $("rail").innerHTML = rows.map((r) => `<a class="bc" href="#${r.link}"><div class="hd"><span class="lg">${decal(r.sport, "decal mini")}<span class="sp">${esc(r.label)}</span></span><span>${esc(when(r))}</span></div>
-      <div class="mu"><span class="sq" style="background:${tcol(r.ac)}"></span>${esc(r.away)} <span class="at">at</span> <span class="sq" style="background:${tcol(r.hc)}"></span>${esc(r.home)}</div>
-      <div class="pick"><b>${esc(r.side)}</b><span class="ed">${r.kind === "prob" ? "+" + r.edge.toFixed(1) : r.edge.toFixed(1)}<small>${r.kind === "prob" ? "pts of win %" : "pts vs line"}</small></span></div>
-      ${track(r)}</a>`).join("");
-  $("rail").scrollLeft = 0;
-  setTimeout(railState, 50);
+function heroView() {
+  const E = edges(true), top = E[0], h = health(), L = lens();
+  const unit = r => r.kind === "prob" ? "pts of win %" : "pts vs the line";
+  return `<div class="hero">
+    <div><div class="k">Highest-edge play</div>${top ? `<a href="#${top.link}"><div class="v">${esc(top.side)}</div><div class="s">${esc(top.label)} · ${esc(top.away)} at ${esc(top.home)} · ${top.kind === "prob" ? "+" : ""}${top.edge.toFixed(1)} ${unit(top)}</div></a>` : `<div class="v">–</div><div class="s">Nothing clears the bar today</div>`}</div>
+    <div><div class="k">Games with an edge</div><div class="v">${E.length}</div><div class="s">At the "${esc(L.name.replace("≥ ", ""))}" bar: ${L.sp}+ pts vs a spread or ${L.pr}+ pts of win %</div></div>
+    <div><div class="k">Model health</div><div class="v">${h.n} of ${h.of}</div><div class="s">sports at or above their strong mark (65%; 52% for three-way soccer)</div></div>
+    <div><div class="k">Last refresh</div><div class="v">${esc(fmt(HUB.built))}</div><div class="s">Every page rebuilds each morning; NBA when your PC runs it</div></div></div>`;
 }
-function railState() {
-  const r = $("rail"); if (!r) return;
-  const kids = r.children.length; if (!kids) { $("bcnt").textContent = "0"; return; }
-  const w = r.children[0].getBoundingClientRect().width + 12, per = Math.max(1, Math.round((r.clientWidth + 12) / w));
-  const first = Math.round(r.scrollLeft / w);
-  $("bcnt").textContent = `${first + 1}–${Math.min(kids, first + per)} of ${kids}`;
-  $("bprev").disabled = r.scrollLeft < 4; $("bnext").disabled = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4;
+function signalView() {
+  if (!(HUB.board || []).length) return "";
+  const sports = [...new Set((HUB.board || []).map(r => r.sport))];
+  return `<div class="sech"><div><h2 class="sec-t">Top edges</h2><p class="sec-s">Where the model and the book disagree most on the next slate, strongest first. Leads to research, not locks.</p></div>
+    <div class="bctl"><div class="lens" id="lens"><span>Confidence</span>${LENS.map(l => `<button data-l="${l.id}" class="${l.id === LID ? "on" : ""}">${l.name}</button>`).join("")}</div>
+    <select id="bsport" aria-label="Sport"><option value="">All sports</option>${sports.map(k => `<option value="${k}" ${k === BSPORT ? "selected" : ""}>${esc(short[k])}</option>`).join("")}</select></div></div>
+    <div id="sigs"></div>`;
 }
-function wireBoard() {
-  if (!$("rail")) return;
-  boardCards();
-  $("bsport").addEventListener("input", (e) => { BSPORT = e.target.value; boardCards(); });
-  const page = (d) => { const r = $("rail"); r.scrollBy({ left: d * (r.clientWidth + 12), behavior: "smooth" }); };
-  $("bprev").addEventListener("click", () => page(-1)); $("bnext").addEventListener("click", () => page(1));
-  let t; $("rail").addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(railState, 80); });
-  window.addEventListener("resize", railState);
+function drawSignals() {
+  const box = $("sigs"); if (!box) return;
+  const E = edges(), vis = SHOWALL ? E : E.slice(0, 6);
+  const when = r => r.tip ? new Date(r.tip).toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"}) : r.date;
+  const mb = r => r.kind === "prob" ? `Model ${Math.round(r.model * 100)}% · book ${Math.round(r.book * 100)}% to win` : `Model ${sgn(r.model)} · book ${sgn(r.book)} (home line)`;
+  box.innerHTML = E.length ? `<div class="sigs">${vis.map((r, i) => `<a class="sig ${tier(r)}" href="#${r.link}"><span class="rk">${i + 1}</span><span class="side">${esc(r.side)}</span>
+      <span class="ed">${r.kind === "prob" ? "+" : ""}${r.edge.toFixed(1)}<small>${r.kind === "prob" ? "win %" : "pts"}</small></span>
+      <span class="gm">${decal(r.sport, "decal")}${esc(r.label)} · ${esc(r.away)} at ${esc(r.home)} · ${esc(when(r))}</span><span class="mb">${mb(r)}</span></a>`).join("")}</div>
+    ${E.length > 6 ? `<button class="more" id="more">${SHOWALL ? "Show top 6" : `View all ${E.length} edges`}</button>` : ""}`
+    : `<div class="empty">No plays clear the "${esc(lens().name.replace("≥ ", ""))}" bar${BSPORT ? " in " + esc(short[BSPORT]) : ""} on today's slate. The model is selective; try a lower confidence setting.</div>`;
+  const m = $("more"); if (m) m.onclick = () => { SHOWALL = !SHOWALL; drawSignals(); };
 }
-function accView() {
-  const A = HUB.acc || []; if (!A.length) return "";
-  const lo = 40, hi = 80, x = (v) => Math.max(0, Math.min(100, (v * 100 - lo) / (hi - lo) * 100)).toFixed(1) + "%";
-  return `<h2 class="sec-t">How often the model picks the winner</h2>
-    <p class="sec-s">Walk-forward backtests: every game predicted using only what was known before it. The black tick is a plain Elo rating on the same games.</p>
-    <div class="acc">${A.map((a) => `<a class="ar" href="#${a.link}" title="${a.games.toLocaleString()} games · Brier ${a.brier.toFixed(3)}"><span class="nm">${esc(a.label)}</span>
-      <span class="bar"><span class="fill" style="width:${x(a.acc)}"></span>${a.elo ? `<span class="elo" style="left:${x(a.elo)}"></span>` : ""}</span>
-      <span class="v">${(a.acc * 100).toFixed(1)}%</span></a>`).join("")}</div>
-    <div class="axis"><span></span><div><span>${lo}%</span><span>${(lo + hi) / 2}%</span><span>${hi}%</span></div><span></span></div>
-    <div class="key"><span><i></i>Model</span><span><i class="e"></i>Elo baseline</span><span>Soccer counts win, draw or loss, so 33% is a coin flip there.</span></div>`;
+function wireSignals() {
+  drawSignals();
+  const l = $("lens"); if (l) l.onclick = e => { const b = e.target.closest("button"); if (!b) return; LID = b.dataset.l; try { localStorage.setItem("lens", LID); } catch (x) {}
+    l.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); SHOWALL = false; drawSignals(); $("heroBox").innerHTML = heroView(); };
+  const s = $("bsport"); if (s) s.oninput = e => { BSPORT = e.target.value; SHOWALL = false; drawSignals(); };
 }
-function homeView() { setTimeout(wireBoard, 0);
-  const fmt = iso => iso ? new Date(iso.length > 10 ? iso : iso + "T12:00").toLocaleString([], {month: "short", day: "numeric", hour: iso.length > 10 ? "numeric" : undefined, minute: iso.length > 10 ? "2-digit" : undefined}) : "–";
+function spark(arr, k) {
+  if (!arr || arr.length < 2) return "";
+  const lo = Math.min(...arr) - 0.01, hi = Math.max(...arr) + 0.01, w = 110, h = 26;
+  const pts = arr.map((v, i) => `${(i / (arr.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (v - lo) / (hi - lo) * (h - 6)).toFixed(1)}`);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}"><polyline points="${pts.join(" ")}" fill="none" stroke="var(--cobalt)" stroke-width="1.6"/><circle cx="${pts.at(-1).split(",")[0]}" cy="${pts.at(-1).split(",")[1]}" r="2.4" fill="var(--cobalt)"/></svg>`;
+}
+function sportCards() {
+  return `<div class="sgrid">${HUB.sports.map(s => { const a = accOf(s), g = a ? grade(s.key, a.acc) : "";
+    return `<details class="sc"><summary>${decal(s.key)}<span class="nm">${esc(s.label)}</span>${a ? `<span class="badge ${g}">${(a.acc * 100).toFixed(1)}%</span>` : "<span></span>"}
+      <span class="gt">${s.games != null ? `${s.games} game${s.games === 1 ? "" : "s"}` : "No games"}${s.slate ? " · " + esc(/^\d{4}-\d\d-\d\d$/.test(s.slate) ? new Date(s.slate + "T12:00").toLocaleDateString([], {month: "short", day: "numeric"}) : s.slate) : ""}</span>
+      <a class="cta" href="#${s.key}">Open slate</a></summary>
+      <div class="xb">${s.pages.map((p, i) => `<a href="#${s.key}${i ? "-" + (i + 1) : ""}"><b>${esc(p.name)} →</b><div>${esc(p.desc)}</div></a>`).join("")}
+        ${a ? `<div class="meta"><span>Brier ${a.brier != null ? a.brier.toFixed(3) : "–"}${a.games ? " · " + Number(a.games).toLocaleString() + " games" : ""}</span>${spark(a.spark, s.key)}</div>` : ""}
+        ${s.when ? `<div class="meta"><span>Built ${esc(fmt(s.when))}</span></div>` : ""}</div></details>`; }).join("")}</div>`;
+}
+function healthPanel() {
+  const A = HUB.sports.map(s => { const a = accOf(s); return a && a.acc != null ? {...a, key: s.key, label: short[s.key], link: a.link || s.key} : null; }).filter(Boolean); if (!A.length) return "";
+  const lo = 40, hi = 80, x = v => Math.max(0, Math.min(100, (v * 100 - lo) / (hi - lo) * 100)).toFixed(1) + "%";
+  const C = {g: "var(--good)", a: "var(--warn)", r: "var(--bad)"};
+  return `<details class="pnl" id="health"><summary>Model health <span>How often each model picks the winner</span></summary><div class="pb">
+    <p class="sec-s">Walk-forward backtests: every game predicted using only what was known before it. The hairline is a plain Elo rating on the same games. Green at 65%+ (52%+ for three-way soccer), amber within 7 points of that, red below.</p>
+    <div class="ms">${A.map(a => `<a class="mr" href="#${a.link}"><span class="nm">${esc(a.label)}</span><span class="bar"><span class="fill" style="width:${x(a.acc)};background:${C[grade(a.key, a.acc)]}"></span>${a.elo ? `<span class="elo" style="left:${x(a.elo)}" title="Elo ${(a.elo * 100).toFixed(1)}%"></span>` : ""}</span>
+      <span class="v">${(a.acc * 100).toFixed(1)}%</span><span class="br">${a.brier != null ? "Brier " + a.brier.toFixed(3) : ""}</span></a>`).join("")}</div>
+    <div class="axis" style="grid-template-columns:62px minmax(0,1fr) 148px;margin-top:6px"><span></span><div><span>${lo}%</span><span>${(lo + hi) / 2}%</span><span>${hi}%</span></div><span></span></div></div></details>`;
+}
+function methodPanel() {
+  return `<details class="pnl"><summary>The shared methodology <span>Four steps behind every page</span></summary><div class="pb"><ol style="color:var(--ink2);line-height:1.55;padding-left:20px;margin:0;display:grid;gap:6px">
+    <li><b>Power rating</b> from results only: weighted ridge least squares on capped final margins (points, goals or games), a fixed home edge, and last season's rating as a fading prior.</li>
+    <li><b>Season simulation</b> with persistent per-team shocks, the sport's real tiebreakers and postseason format.</li>
+    <li><b>Swing</b>: the season is simulated twice with the same seed and only this game flipped, giving "if win / if loss" odds with a margin of error.</li>
+    <li><b>Game and props models</b> (the holic pages): ridge plus gradient boosting on form, rest, opponent-adjusted ratings, Elo and lineups, checked walk-forward against seasons they never saw.</li></ol></div></details>`;
+}
+function homeView() {
   $("home").innerHTML = `<div class="wrap"><h1>Every sport, one method</h1>
-    <p class="lede">Your NFL, NBA and men's college basketball models, exactly as built, plus College Football, NHL, Soccer and Tennis on the same results-based methodology. Pick a sport above or a page below.</p>
-    ${boardView()}
-    <div class="duo"><div class="panel">${accView()}</div><div class="panel"><h2 class="sec-t">The shared methodology</h2><ol>
-      <li><b>Power rating</b> from results only: weighted ridge least squares on capped final margins (points, goals or games), a fixed home edge, and last season's rating as a fading prior.</li>
-      <li><b>Season simulation</b> with persistent per-team shocks, the sport's real tiebreakers and postseason format (NFL seeding, NBA Play-In, NCAA field, 12-team CFP, NHL wild cards, league tables, tennis draws).</li>
-      <li><b>Swing</b>: the season is simulated twice with the same seed and only this game flipped, giving "if win / if loss" odds with a margin of error.</li>
-      <li><b>Game and props models</b> (the holic pages): ridge plus gradient boosting on form, rest, opponent-adjusted ratings, Elo and lineups, checked walk-forward against seasons they never saw.</li>
-    </ol></div></div>
-    <h2 class="sec-t">Every sport</h2><p class="sec-s">Two pages per sport: the season matchup model and the game and props model.</p>
-    <div class="grid">${HUB.sports.map(s => `<div class="card"><h2>${esc(s.label)}${decal(s.key)}</h2>
-      <div class="stats">${s.games != null ? `<span>${s.games} game${s.games === 1 ? "" : "s"} on the page</span>` : ""}${s.slate ? `<span>${esc(s.slate)}</span>` : ""}
-        ${s.val && s.val.acc ? `<span>Backtest ${Math.round(s.val.acc * 100)}% correct${s.val.games ? " · " + Number(s.val.games).toLocaleString() + " games" : ""}</span>` : ""}
-        ${s.when ? `<span>Built ${esc(fmt(s.when))}</span>` : ""}</div>
-      ${s.pages.map((p, i) => `<a class="pg" href="#${s.key}${i ? "-" + (i + 1) : ""}"><b>${esc(p.name)} →</b><div>${esc(p.desc)}</div></a>`).join("")}</div>`).join("")}</div>
+    <p class="lede">Today's strongest signals first, every model one click away.</p>
+    <div id="heroBox">${heroView()}</div>
+    ${signalView()}
+    <h2 class="sec-t" style="margin-top:28px">Sports</h2><p class="sec-s">Tap a sport for both of its models, its Brier score and its accuracy by season.</p>
+    ${sportCards()}
+    ${healthPanel()}${methodPanel()}
     <div class="foot">Hub built ${esc(fmt(HUB.built))}. Each page shows when its own data was built. Model output, not betting advice.</div></div>`;
+  wireSignals();
 }
 function route() {
   const h = location.hash.slice(1);

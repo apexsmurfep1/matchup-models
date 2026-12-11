@@ -160,6 +160,21 @@ def main():
         s = s[:k] + block + s[k:] if k >= 0 else s + block
         p.write_text(s, encoding="utf-8")
         print(f"enhanced {p}: public splits on {n}/{len(data['games'])} games")
+    add_focus()
+
+
+def add_focus():
+    """Today's Focus card on the Games tab of every holic / NBAholic page."""
+    js = (WEB / "focus.js").read_text()
+    block = f'<!--focus--><script id="focus-js">\n{js}</script><!--/focus-->'
+    for rel in ("nba/model", "cbb/holic", "cfb/holic", "nhl/holic", "soccer/holic", "tennis/holic"):
+        p = SITE / rel / "index.html"
+        if not p.exists():
+            continue
+        s = re.sub(r"<!--focus-->.*?<!--/focus-->", "", p.read_text(encoding="utf-8"), flags=re.S)
+        k = s.lower().rfind("</body>")
+        p.write_text(s[:k] + block + s[k:] if k >= 0 else s + block, encoding="utf-8")
+        print("focus card added to", p)
 
 
 if __name__ == "__main__":

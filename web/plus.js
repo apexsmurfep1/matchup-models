@@ -25,16 +25,49 @@
   }
   wrap("stakesCard", (f, ...a) => dropdown(f(...a), "stakes", "What's at stake"));
   wrap("historyCard", (f, ...a) => dropdown(f(...a), "history", "History"));
+  wrap("lineupCard", (f, ...a) => { const h = f(...a); return h ? dropdown(h, "lineups", "Lineups") : h; });
 
   // ---------- renames ----------
   wrap("tapeCard", (f, ...a) => f(...a).replace(/Tale of the tape/i, "Down to the Numbers"));
   wrap("hurtsCard", (f, ...a) => f(...a).replace(/<div class="kicker"[^>]*>\s*Where it hurts\s*<\/div>/i, '<div class="h2">Depth chart</div>').replace(/Where it hurts/i, "Depth chart"));
 
-  // ---------- logos ----------
+  // ---------- logos + focus strip ----------
+  function focus(g) {
+    const o = g.odds || {}, md = o.model || {}; if (md.p_home == null) return "";
+    const A = g.away.abbr, Hm = g.home.abbr, sgn = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1).replace(/\.0$/, "");
+    const goals = typeof S !== "undefined" && S && ["goals", "games"].includes(S.unit);
+    const pd = md.p_draw || 0, pa = 1 - md.p_home - pd;
+    const imp = v => v < 0 ? -v / (-v + 100) : 100 / (v + 100);
+    let ih = o.implied_home, ia = o.implied_away;
+    if (ih == null && o.ml_home != null && o.ml_away != null) { const a = imp(o.ml_home), b = imp(o.ml_away); ih = a / (a + b); ia = b / (a + b); }
+    let lead, sub, edgeTxt = "";
+    if (!goals && o.spread_home != null && md.margin_home != null) {
+      const fair = -md.margin_home, d = fair - o.spread_home, home = d < 0, e = Math.abs(d);
+      lead = e < 1 ? `Model agrees with the line` : `${home ? Hm : A} ${sgn(home ? o.spread_home : -o.spread_home)}`;
+      edgeTxt = e < 1 ? "" : `${e.toFixed(1)} pts of value`;
+      sub = `Fair line ${md.margin_home >= 0 ? Hm : A} −${Math.abs(md.margin_home).toFixed(1)} vs book ${o.favorite ? o.favorite + " −" + o.spread_pts : "PK"}`;
+    } else if (ih != null) {
+      const c = [[Hm, md.p_home - ih, md.p_home, ih, o.ml_home], [A, pa - ia, pa, ia, o.ml_away]].sort((x, y) => y[1] - x[1]);
+      const [who, e, mp, bp, price] = c[0];
+      lead = e < 0.03 ? `Model agrees with the price` : `${who} ${price != null ? (price > 0 ? "+" : "") + price : ""}`;
+      edgeTxt = e < 0.03 ? "" : `+${(e * 100).toFixed(1)} pts of win %`;
+      sub = `Model ${Math.round(mp * 100)}% vs ${Math.round(bp * 100)}% no-vig for ${who}`;
+    } else {
+      lead = `${md.p_home >= pa ? Hm : A} ${Math.round(Math.max(md.p_home, pa) * 100)}% to win`; sub = "No line posted yet; this is the model's own number";
+    }
+    const units = Object.values(g.units || {}).flat().filter(u => u && u.off_pct != null);
+    const km = units.sort((a, b) => Math.abs(b.off_pct - b.def_pct) - Math.abs(a.off_pct - a.def_pct))[0];
+    const ord = n => { const v = n % 100, x = ["th", "st", "nd", "rd"]; return n + (x[(v - 20) % 10] || x[v] || x[0]); };
+    const why = km ? `Key mismatch: ${km.off} ${String(km.title).toLowerCase()} (${ord(km.off_pct)} percentile) vs ${km.def} (${ord(km.def_pct)}).` : "";
+    const wp = `${A} ${Math.round(pa * 100)}%${pd ? ` · draw ${Math.round(pd * 100)}%` : ""} · ${Hm} ${Math.round(md.p_home * 100)}%`;
+    return `<div class="card focus2"><div class="f2l"><div class="f2k">Model pick</div><div class="f2b">${H(lead)}${edgeTxt ? `<span>${H(edgeTxt)}</span>` : ""}</div></div>
+      <div class="f2r"><div class="f2s">${H(sub)}</div><div class="f2p">Win probability · ${H(wp)}</div>${why ? `<div class="f2w">${H(why)}</div>` : ""}</div></div>`;
+  }
   wrap("header", (f, g, ...rest) => {
     let html = f(g, ...rest), i = 0;
     const logo = t => t.logo ? `<img class="tlogo" src="${H(t.logo)}" alt="${H(t.abbr)}">` : null;
-    return html.replace(/<svg class="(jersey|helmet)"[\s\S]*?<\/svg>/g, m => { const t = i++ === 0 ? g.away : g.home; return logo(t) || m; });
+    html = html.replace(/<svg class="(jersey|helmet)"[\s\S]*?<\/svg>/g, m => { const t = i++ === 0 ? g.away : g.home; return logo(t) || m; });
+    return html + focus(g);
   });
 
   // ---------- public meters ----------
@@ -107,8 +140,8 @@
     };
     const P2 = g.pace;
     const tempo = P2 && P2.text ? `<div class="micro" style="margin:2px 0 8px"><b style="font-family:var(--cond)">Tempo</b> ${H(g.away.abbr)} ${P2.away?.toFixed?.(1) ?? ""} · ${H(g.home.abbr)} ${P2.home?.toFixed?.(1) ?? ""} poss. ${H(P2.text)}</div>` : "";
-    return `<div class="card sec"><div class="h2">${H(words.units_heading || "Unit vs unit")}</div>${tempo}<div class="tors">${side("away", "home")}${side("home", "away")}</div>
-      <div class="note">League percentile, opponent-adjusted; a longer bar is better for that side and the solid bar holds the edge. Tap a row for the detail.</div></div>`;
+    return dropdown(`<div class="card sec"><div class="h2">x</div>${tempo}<div class="tors">${side("away", "home")}${side("home", "away")}</div>
+      <div class="note">League percentile, opponent-adjusted; a longer bar is better for that side and the solid bar holds the edge. Tap a row for the detail.</div></div>`, "units", H(words.units_heading || "Unit vs unit"));
   });
 
   // ---------- wiring ----------
