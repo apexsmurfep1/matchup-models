@@ -20,6 +20,7 @@ for s in $SPORTS; do mkdir -p site/$s && cp output/$s/index.html site/$s/index.h
 python -m holic.assemble site nhl cbb cfb soccer tennis
 python enhance.py site || echo "enhance step failed; pages ship without public splits"
 python theme.py site
+python props.py site || echo "props step failed; hub ships without the Props page"
 python hub.py site
 touch site/.nojekyll
 echo "site built: $(du -sh site | cut -f1)"

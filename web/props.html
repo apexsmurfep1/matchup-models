@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player props · Matchup Models</title>
+<style>
+:root{--bg:#fff;--ink:#0b1020;--ink2:#36405a;--muted:#646e88;--line:#dde2ee;--soft:#f5f7fb;--zone:#eef2ff;--cobalt:#1240e0;--good:#1c7c4a;--warn:#b7791f;--bad:#c2362b;--t:160ms;
+  --sans:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,2vw) 56px}
+h1{font-size:clamp(24px,3.2vw,32px);font-weight:800;letter-spacing:-.02em;margin:0}
+.lede{color:var(--ink2);margin:6px 0 16px;max-width:80ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chips{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.chips button{font:600 13px var(--sans);border:0;background:none;color:var(--ink2);padding:6px 12px;border-radius:999px;cursor:pointer;transition:background var(--t),color var(--t)}
+.chips button.on{background:var(--cobalt);color:#fff}
+.chips span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 6px 0 10px;align-self:center}
+select,input[type=search]{font:500 13.5px var(--sans);padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:34px}
+label.chk{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
+.sech{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.sech h2{font-size:18px;font-weight:750;letter-spacing:-.01em;margin:0}
+.sech span{font-size:12.5px;color:var(--muted)}
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.focus{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.focus{grid-template-columns:1fr}}
+.fc{border:1px solid var(--line);border-left:3px solid var(--line);border-radius:8px;padding:11px 13px;cursor:pointer;transition:border-color var(--t),background var(--t)}
+.fc:hover{border-color:var(--cobalt);background:var(--soft)}.fc.t1{border-left-color:var(--cobalt)}
+.fc .pl{font-size:13px;font-weight:650;color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.fc .bet{font-size:21px;font-weight:800;letter-spacing:-.01em;margin-top:2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fc .bet span{font-size:14px;color:var(--cobalt);white-space:nowrap}
+.fc .pv{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.fc .wy{font-size:12.5px;color:var(--muted);margin-top:3px}
+.q{font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;letter-spacing:.02em}
+.q.Solid{background:#e3f4ea;color:var(--good)}.q.OK{background:var(--zone);color:var(--cobalt)}.q.Thin{background:#fbf0dc;color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th:nth-child(-n+3){text-align:left}th.on{color:var(--cobalt)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:13.5px;white-space:nowrap}
+td:nth-child(-n+3){text-align:left}
+tr.r{cursor:pointer;transition:background var(--t)}tr.r:hover{background:var(--soft)}tr.r.open{background:var(--zone)}
+td .sub{display:block;font-size:12px;color:var(--muted)}
+td.e{font-weight:800;color:var(--cobalt)}td.e.lo{color:var(--ink2);font-weight:600}
+tr.dr td{background:var(--soft);white-space:normal;text-align:left;padding:10px 14px}
+.drw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}@media(max-width:760px){.drw{grid-template-columns:1fr}}
+.bars{display:flex;align-items:flex-end;gap:4px;height:70px;position:relative;border-bottom:1px solid var(--line);padding-top:4px}
+.bars i{flex:1;background:#c8d2ea;border-radius:2px 2px 0 0;position:relative}.bars i.h{background:var(--cobalt)}
+.bars .ln{position:absolute;left:0;right:0;border-top:1.5px dashed var(--bad)}
+.kv{display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:13px}.kv span:nth-child(even){text-align:right;font-weight:650}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:20px;text-align:center;color:var(--ink2);background:var(--soft)}
+details.pnl{border:1px solid var(--line);border-radius:8px;margin-top:14px}
+details.pnl>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:750;font-size:16px}
+details.pnl>summary::-webkit-details-marker{display:none}details.pnl>summary span{font-size:12.5px;font-weight:600;color:var(--muted)}
+details.pnl>summary span::after{content:" ▾"}details.pnl[open]>summary span::after{content:" ▴"}
+details.pnl .pb{padding:0 16px 16px}
+.hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.hc{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.hc b{font-size:14px}.hc .m{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.hc svg{width:100%;height:120px;display:block;margin-top:6px}
+.foot{font-size:12.5px;color:var(--muted);margin-top:16px}
+.more{font:600 13.5px var(--sans);color:var(--cobalt);background:none;border:0;cursor:pointer;padding:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D = /*__PROPS__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const P = p => p == null ? "–" : Math.round(p * 100) + "%";
+const ML = v => v == null ? "–" : (v > 0 ? "+" : "") + v;
+const LENS = [{id: "all", name: "All", e: 0.04}, {id: "lean", name: "≥ Lean", e: 0.06}, {id: "strong", name: "≥ Strong", e: 0.09}, {id: "max", name: "Max", e: 0.12}];
+const st = {sport: (D.sports[0] || {}).key, date: "", lens: (() => { try { return localStorage.getItem("plens") || "lean"; } catch (e) { return "lean"; } })(),
+  prop: "", q: "", thin: false, sort: "edge", dir: -1, open: null, all: false};
+const S = () => D.sports.find(s => s.key === st.sport) || D.sports[0];
+const lens = () => LENS.find(l => l.id === st.lens) || LENS[1];
+function rows() {
+  const s = S(), L = lens(), q = st.q.toLowerCase();
+  return s.rows.filter(r => (!st.date || r.date === st.date) && (!st.prop || r.prop === st.prop) && (st.thin || r.q !== "Thin") && r.edge >= L.e
+    && (!q || (r.player + " " + r.team + " " + r.opp).toLowerCase().includes(q)));
+}
+function why(r) {
+  const w = [...(r.why || [])];
+  if (r.hits != null && r.last10 && r.last10.length >= 6) { const h = r.side === "Over" ? r.hits : r.last10.length - r.hits; if (h >= 7) w.push(`${r.side.toLowerCase()} hit in ${h} of the last ${r.last10.length}`); }
+  if (r.proj != null && Math.abs(r.proj - r.line) / Math.max(r.line, 0.5) >= 0.15) w.push(`projects ${r.proj} vs a ${r.line} line`);
+  return w.length ? w[0][0].toUpperCase() + w.slice(0, 2).join("; ").slice(1) + "." : "";
+}
+function focus(R) {
+  const top = R.slice(0, 6);
+  return `<div class="sech"><h2>Top props</h2><span>Strongest edges vs the book's no-vig price, sample quality shown</span></div>
+    ${top.length ? `<div class="focus">${top.map((r, i) => `<div class="fc ${r.edge >= 0.1 ? "t1" : ""}" data-k="${R.indexOf(r)}"><div class="pl"><span>${esc(r.player)} · ${esc(r.team)}</span><span class="q ${r.q}">${r.q}</span></div>
+      <div class="bet">${r.side} ${r.line} ${esc(r.prop)}<span>+${(r.edge * 100).toFixed(1)}</span></div>
+      <div class="pv">Model ${P(r.p)} vs book ${P(r.book_p)}${r.two_sided ? " no-vig" : ""} · ${ML(r.price)} · ${esc(r.game)}</div><div class="wy">${esc(why(r))}</div></div>`).join("")}</div>`
+    : `<div class="empty">No props clear the "${esc(lens().name.replace("≥ ", ""))}" bar on this slate. The model is selective; lower the confidence setting to see more.</div>`}`;
+}
+function board(R) {
+  const cols = [["player", "Player"], ["prop", "Prop"], ["side", "Pick"], ["proj", "Proj"], ["p", "Model"], ["book_p", "Book"], ["price", "Price"], ["edge", "Edge"], ["gp", "GP"]];
+  const sorted = [...R].sort((a, b) => { const x = a[st.sort], y = b[st.sort]; return (typeof x === "string" ? String(x).localeCompare(y) : (x ?? -1e9) - (y ?? -1e9)) * st.dir; });
+  const vis = st.all ? sorted : sorted.slice(0, 40);
+  return `<div class="sech"><h2>Every prop</h2><span>${R.length} props at this bar · tap a row for the detail</span></div>
+    ${R.length ? `<div class="tbl"><table><thead><tr>${cols.map(([k, n]) => `<th data-s="${k}" class="${st.sort === k ? "on" : ""}">${n}${st.sort === k ? (st.dir < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}</tr></thead><tbody>
+      ${vis.map(r => { const k = S().rows.indexOf(r); return `<tr class="r ${st.open === k ? "open" : ""}" data-k="${k}"><td>${esc(r.player)}<span class="sub">${esc(r.team)} · ${esc(r.game)}</span></td><td>${esc(r.prop)}</td><td><b>${r.side} ${r.line}</b></td>
+        <td>${r.proj ?? "–"}</td><td>${P(r.p)}</td><td>${P(r.book_p)}</td><td>${ML(r.price)}</td><td class="e ${r.edge < 0.06 ? "lo" : ""}">+${(r.edge * 100).toFixed(1)}</td><td>${r.gp ?? "–"} <span class="q ${r.q}">${r.q}</span></td></tr>
+        ${st.open === k ? `<tr class="dr"><td colspan="9">${drawer(r)}</td></tr>` : ""}`; }).join("")}</tbody></table></div>
+      ${R.length > 40 ? `<button class="more" id="all">${st.all ? "Show top 40" : `Show all ${R.length}`}</button>` : ""}` : ""}`;
+}
+function drawer(r) {
+  const L = r.last10 || [], mx = Math.max(r.line * 1.6, ...L, 1);
+  const bars = L.length ? `<div class="bars">${L.map(v => `<i class="${v > r.line ? "h" : ""}" style="height:${(v / mx * 100).toFixed(0)}%" title="${v}"></i>`).join("")}<div class="ln" style="bottom:${(r.line / mx * 100).toFixed(0)}%"></div></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px">Last ${L.length} games, oldest first. Blue cleared ${r.line}; the dashed line is the line.</div>` : `<div style="font-size:13px;color:var(--muted)">No recent game log for this prop.</div>`;
+  return `<div class="drw"><div>${bars}</div><div class="kv">
+    <span>Projection</span><span>${r.proj ?? "–"}</span><span>Season / last 10 avg</span><span>${r.season ?? "–"} / ${r.l10 ?? "–"}</span>
+    <span>Model P(${r.side.toLowerCase()})</span><span>${P(r.p)} <span style="color:var(--muted);font-weight:500">(raw ${P(r.p_raw)})</span></span>
+    <span>Book ${r.two_sided ? "no-vig" : "implied (one-sided, incl. vig)"}</span><span>${P(r.book_p)} · ${ML(r.price)} ${esc(r.book || "")}</span>
+    <span>Expected role</span><span>${r.min != null ? Math.round(r.min) + (st.sport === "cfb" ? " snaps" : " min") : "–"} · ${Math.round((r.role || 1) * 100)}% of season</span>
+    <span>Games played</span><span>${r.gp ?? "–"}</span>${why(r) ? `<span>Why</span><span style="font-weight:500;text-align:left">${esc(why(r))}</span>` : ""}</div></div>`;
+}
+function calSvg(c) {
+  const W = 240, H = 120, x = p => 8 + p * (W - 16), y = p => H - 8 - p * (H - 16), pts = (c || []).filter(b => b.n >= 100);
+  return `<svg viewBox="0 0 ${W} ${H}"><line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="#c8d0e0" stroke-dasharray="3 3"/>
+    <polyline points="${pts.map(b => `${x(b.p).toFixed(1)},${y(b.a).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--cobalt)" stroke-width="1.8"/>
+    ${pts.map(b => `<circle cx="${x(b.p).toFixed(1)}" cy="${y(b.a).toFixed(1)}" r="${Math.min(4, 1.5 + Math.log10(b.n) / 1.5).toFixed(1)}" fill="var(--cobalt)"/>`).join("")}</svg>`;
+}
+function health() {
+  const s = S();
+  return `<details class="pnl"><summary>Model health · ${esc(s.label)} <span>Walk-forward backtest and calibration by prop type</span></summary><div class="pb">
+    <p style="font-size:13px;color:var(--ink2);margin:0 0 10px">Every prop predicted from data before the game. The line on each chart is predicted vs actual over-rate (on the diagonal = calibrated). The page recalibrates each prop type from these bins before comparing with the book, so a 74% that historically hit 65% is shown as 65%.</p>
+    <div class="hg">${s.health.map(h => `<div class="hc"><b>${esc(h.label)}</b><div class="m">${h.n ? Number(h.n).toLocaleString() + " props · " : ""}MAE ${h.mae?.toFixed(2) ?? "–"} vs ${h.mae_base?.toFixed(2) ?? "–"} season avg
+      ${h.brier ? `<br>Brier ${h.brier.toFixed(3)} vs ${h.brier_base.toFixed(3)}` : h.acc ? `<br>Picks vs season-avg line ${(h.acc * 100).toFixed(1)}%` : ""}${h.drift != null ? `<br>Largest bin miss before recalibration: ${(h.drift * 100).toFixed(1)} pts` : ""}</div>${calSvg(h.calib)}</div>`).join("")}</div></div></details>`;
+}
+function render() {
+  const s = S(), R = rows(), props = [...new Set(s.rows.map(r => r.prop))];
+  $("#app").innerHTML = `<h1>Player props</h1><p class="lede">One page for every sport's player props: the model's projection, recalibrated from its own backtest, against the sportsbook's price. Strongest first.</p>
+    <div class="bar"><div class="chips" id="sp">${D.sports.map(x => `<button data-v="${x.key}" class="${x.key === s.key ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>
+      <div class="chips" id="ln"><span>Confidence</span>${LENS.map(l => `<button data-v="${l.id}" class="${l.id === st.lens ? "on" : ""}">${l.name}</button>`).join("")}</div></div>
+    <div class="bar"><select id="dt"><option value="">All dates</option>${s.dates.map(d => `<option ${d === st.date ? "selected" : ""} value="${d}">${new Date(d + "T12:00").toLocaleDateString([], {weekday: "short", month: "short", day: "numeric"})}</option>`).join("")}</select>
+      <select id="pp"><option value="">All props</option>${props.map(p => `<option ${p === st.prop ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>
+      <input type="search" id="q" placeholder="Player or team" value="${esc(st.q)}"><label class="chk"><input type="checkbox" id="th" ${st.thin ? "checked" : ""}> Include thin samples</label></div>
+    ${focus(R)}${board(R)}${health()}
+    <div class="foot">${esc(s.label)} data updated ${s.updated ? new Date(s.updated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : "–"} · page built ${new Date(D.built).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}. Edge = recalibrated model probability minus the book's no-vig probability (one-sided anytime prices keep their vig, so they understate the edge). Model output, not betting advice.</div>`;
+  wire();
+}
+function wire() {
+  $("#sp").onclick = e => { const b = e.target.closest("button"); if (b) { st.sport = b.dataset.v; st.date = ""; st.prop = ""; st.open = null; st.all = false; render(); } };
+  $("#ln").onclick = e => { const b = e.target.closest("button[data-v]"); if (b) { st.lens = b.dataset.v; try { localStorage.setItem("plens", st.lens); } catch (x) {} st.open = null; render(); } };
+  $("#dt").oninput = e => { st.date = e.target.value; render(); };
+  $("#pp").oninput = e => { st.prop = e.target.value; render(); };
+  $("#th").oninput = e => { st.thin = e.target.checked; render(); };
+  const q = $("#q"); q.oninput = e => { st.q = e.target.value; const p = e.target.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(p, p); };
+  document.querySelectorAll("th[data-s]").forEach(th => th.onclick = () => { const k = th.dataset.s; st.dir = st.sort === k ? -st.dir : (["player", "prop", "side"].includes(k) ? 1 : -1); st.sort = k; render(); });
+  document.querySelectorAll("tr.r").forEach(tr => tr.onclick = () => { const k = +tr.dataset.k; st.open = st.open === k ? null : k; render(); });
+  document.querySelectorAll(".fc").forEach(fc => fc.onclick = () => { const r = rows()[+fc.dataset.k]; st.open = S().rows.indexOf(r); st.sort = "edge"; st.dir = -1; render(); document.querySelector("tr.dr")?.scrollIntoView({behavior: "smooth", block: "center"}); });
+  const a = $("#all"); if (a) a.onclick = () => { st.all = !st.all; render(); };
+}
+if (!D || !D.sports.length) document.getElementById("app").innerHTML = `<div class="empty">No prop data yet.</div>`; else render();
+</script>
+</body>
+</html>

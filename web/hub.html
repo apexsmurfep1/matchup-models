@@ -25,6 +25,7 @@ nav.top a.s{flex:none;font-weight:600;font-size:14px;color:rgba(255,255,255,.78)
 nav.top a.s:hover{color:#fff}
 nav.top a.s.on{color:#fff;border-bottom-color:#fff}
 nav.sub{display:flex;gap:4px;padding:6px max(16px,2vw);background:var(--zone);border-bottom:1px solid var(--line);flex:none;overflow-x:auto;align-items:center}
+nav.sub[hidden]{display:none}
 nav.sub a{font-weight:600;font-size:13.5px;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:4px;white-space:nowrap}
 nav.sub a.on{background:var(--cobalt);color:#fff}
 nav.sub .open{margin-left:auto;font-weight:500;font-size:13px;color:var(--cobalt)}
@@ -202,6 +203,7 @@ function drawTop(cur) {
   const h = health();
   $("top").innerHTML = `<a class="brand" href="#"><b>■</b> Matchup Models</a>` +
     HUB.sports.map(s => `<a class="s ${cur === s.key ? "on" : ""}" href="#${s.key}">${short[s.key]}</a>`).join("") +
+    `<a class="s ${cur === "props" ? "on" : ""}" href="#props">Props</a>` +
     `<button class="hp" id="hp" title="Model health: the weakest sport sets the colour"><i style="background:${HCOL[h.worst]}"></i>${h.n}/${h.of} models strong</button>`;
   $("hp").onclick = () => { if (location.hash.length > 1) location.hash = ""; setTimeout(() => { const p = $("health"); if (p) { p.open = true; p.scrollIntoView({behavior: "smooth", block: "start"}); } }, 60); };
 }
@@ -299,7 +301,7 @@ function methodPanel() {
 }
 function homeView() {
   $("home").innerHTML = `<div class="wrap"><h1>Every sport, one method</h1>
-    <p class="lede">Today's strongest signals first, every model one click away.</p>
+    <p class="lede">Today's strongest signals first, every model one click away. Player props for every sport now live on one page: <a href="#props" style="color:var(--cobalt);font-weight:650">open Props</a>.</p>
     <div id="heroBox">${heroView()}</div>
     ${signalView()}
     <h2 class="sec-t" style="margin-top:28px">Sports</h2><p class="sec-s">Tap a sport for both of its models, its Brier score and its accuracy by season.</p>
@@ -312,7 +314,8 @@ function route() {
   const h = location.hash.slice(1);
   const m = h.match(/^([a-z]+)(?:-(\d+))?$/) || [], key = m[1], sub = m[2] ? +m[2] - 1 : 0;
   const s = HUB.sports.find(x => x.key === key);
-  drawTop(s ? s.key : "");
+  drawTop(s ? s.key : h === "props" ? "props" : "");
+  if (h === "props") { $("home").hidden = true; $("sub").hidden = true; $("frame").hidden = false; if ($("frame").getAttribute("src") !== "props/index.html") $("frame").setAttribute("src", "props/index.html"); document.title = "Player props · Matchup Models"; return; }
   if (!s) { $("frame").hidden = true; $("sub").hidden = true; $("home").hidden = false; homeView(); document.title = "Matchup Models · every sport"; return; }
   const i = Math.min(sub, s.pages.length - 1), pg = s.pages[i];
   $("home").hidden = true; $("frame").hidden = false;

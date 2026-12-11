@@ -16,19 +16,19 @@ def gl(v):
 cards = []
 SPEC = [
   ("nfl", "NFL", [("nfl/index.html", "Matchup model", "Results-based power rating → season sims → swing, every game this week"),
-                  ("nfl/holic/index.html", "NFLholic", "Core Match v4 card, PPR + v4 rankings, Matchup Center props")]),
+                  ("nfl/holic/index.html", "Classic", "Core Match v4 card, PPR + v4 rankings, Matchup Center props")]),
   ("nba", "NBA", [("nba/index.html", "Matchup model", "Results-based rating, Play-In + bracket sims, rotation & injuries"),
-                  ("nba/model/index.html", "NBAholic", "Game & props model: ML ensemble, market edges, player props, backtest")]),
+                  ("nba/model/index.html", "Classic", "Game & props model: ML ensemble, market edges, player props, backtest")]),
   ("cbb", "Men's College Basketball", [("cbb/index.html", "Matchup model", "Results-based D-I rating, conference tournaments, bracketology"),
-                                        ("cbb/holic/index.html", "CBBholic", "NBAholic method: ridge + boosting game model, player projections, backtest")]),
+                                        ("cbb/holic/index.html", "Classic", "NBAholic method: ridge + boosting game model, player projections, backtest")]),
   ("cfb", "College Football", [("cfb/index.html", "Matchup model", "Results-based FBS rating, 12-team CFP sims, bowls"),
-                               ("cfb/holic/index.html", "CFBholic", "NBAholic method: game model vs the spread, player yardage projections")]),
+                               ("cfb/holic/index.html", "Classic", "NBAholic method: game model vs the spread, player yardage projections")]),
   ("nhl", "NHL", [("nhl/index.html", "Matchup model", "Results-based rating in goals, OT/SO, wild cards, Cup sims"),
-                  ("nhl/holic/index.html", "NHLholic", "NBAholic method: game model, injuries, player props vs DraftKings")]),
+                  ("nhl/holic/index.html", "Classic", "NBAholic method: game model, injuries, player props vs DraftKings")]),
   ("soccer", "Soccer", [("soccer/index.html", "Matchup model", "Top 5 European leagues: 3-way prices, title/top-4/relegation sims"),
-                        ("soccer/holic/index.html", "Soccerholic", "NBAholic method: 3-way game model, player shots / goals vs DraftKings")]),
+                        ("soccer/holic/index.html", "Classic", "NBAholic method: 3-way game model, player shots / goals vs DraftKings")]),
   ("tennis", "Tennis", [("tennis/index.html", "Matchup model", "ATP + WTA game-margin ratings, match prices, tournament sims"),
-                        ("tennis/holic/index.html", "Tennisholic", "NBAholic method: match model, set-score / total-games / handicap prices")]),
+                        ("tennis/holic/index.html", "Classic", "NBAholic method: match model, set-score / total-games / handicap prices")]),
 ]
 for key, label, pages in SPEC:
     first = pages[0][0]
