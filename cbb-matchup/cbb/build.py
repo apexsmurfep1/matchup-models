@@ -113,6 +113,10 @@ def attach_odds(model, home, away, line):
     return o
 
 
+def _i(x):
+    return 0 if x != x or x is None else int(x)
+
+
 def build(date: str, params: Params, odds_source: str, bookmaker: str, out_dir: Path, max_age=10.0,
           season: int = 2026) -> Path:
     t0 = time.time()
@@ -148,7 +152,7 @@ def build(date: str, params: Params, odds_source: str, bookmaker: str, out_dir: 
         return {"abbr": tm.abbr.get(t, ""), "id": t, "name": tm.name.get(t, ""), "nick": tm.nick.get(t, ""),
                 "colors": [color if color != "#000000" or True else "#333333", tm.alt.get(t, "#999999")],
                 "ap": None if rank_ap in (None, 99) else int(rank_ap), "rank": int(r["rank"]),
-                "record": f"{int(r.w)}-{int(r.l)}", "conf": conf, "conf_record": f"{r.conf_rec[0]}-{r.conf_rec[1]}",
+                "record": f"{_i(r.w)}-{_i(r.l)}", "conf": conf, "conf_record": f"{r.conf_rec[0]}-{r.conf_rec[1]}",
                 "place": (f"{ordinal(place)} in the {conf}" if sum(r.conf_rec) else f"{conf} play not started"), "home_record": "-".join(map(str, r.home)),
                 "away_record": "-".join(map(str, r.away)), "last10": "-".join(map(str, r.last10)), "streak": r.streak}
 
@@ -306,11 +310,12 @@ def build(date: str, params: Params, odds_source: str, bookmaker: str, out_dir: 
     conf_tables = {}
     for c in confs:
         mem = tape[tape.conf == c].index
-        rows = [{"abbr": tm.abbr[t], "name": tm.name[t], "record": f"{int(tape.loc[t, 'w'])}-{int(tape.loc[t, 'l'])}",
+        rows = [{"abbr": tm.abbr[t], "name": tm.name[t], "record": f"{_i(tape.loc[t, 'w'])}-{_i(tape.loc[t, 'l'])}",
                  "conf_record": f"{tape.loc[t, 'conf_rec'][0]}-{tape.loc[t, 'conf_rec'][1]}", "rank": int(tape.loc[t, "rank"]),
                  "proj_conf": f"{summ.loc[t, 'exp_conf_w']:.1f}-{summ.loc[t, 'exp_conf_l']:.1f}",
                  "reg_champ": float(summ.loc[t, "reg_champ"]), "auto": float(summ.loc[t, "auto"]),
-                 "ncaa": float(summ.loc[t, "ncaa"])} for t in mem]
+                 "ncaa": float(summ.loc[t, "ncaa"])} for t in mem
+                if isinstance(tape.loc[t, "conf_rec"], (list, tuple)) and t in summ.index and tape.loc[t, "rank"] == tape.loc[t, "rank"]]
         conf_tables[CONF_SHORT.get(c, c)] = sorted(rows, key=lambda x: -float(x["proj_conf"].split("-")[0]))
     s = summ.copy()
     s["abbr"], s["name"], s["conf"] = tm.abbr.reindex(s.index), tm.name.reindex(s.index), tape.conf.reindex(s.index).map(lambda c: CONF_SHORT.get(c, c))

@@ -1,0 +1,4 @@
+{
+  "_help": "Add players to 'players'. impact = points of margin lost if fully out. status: Out | Doubtful | Questionable | Probable. game_date (YYYY-MM-DD) is optional.",
+  "players": []
+}

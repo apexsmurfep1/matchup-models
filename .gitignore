@@ -1,5 +1,7 @@
 __pycache__/
-data/
+/data/
+**/data/
+!static/nba/model/data/
 output/
 site/
 nfl-matchup/data_real/

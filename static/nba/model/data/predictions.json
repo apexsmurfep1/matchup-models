@@ -1,0 +1,7601 @@
+[
+ {
+  "game_id": "0022600342",
+  "date": "2026-12-12",
+  "tipoff_utc": "2026-12-13T00:00:00Z",
+  "arena": "Capital One Arena",
+  "label": "",
+  "home": "WAS",
+  "away": "CHA",
+  "neutral": false,
+  "pred_margin": 1.6,
+  "pred_total": 217.1,
+  "home_win_prob": 0.556,
+  "home_spread": -1.6,
+  "model_margin_pre_injury": 1.6,
+  "model_total_pre_injury": 217.1,
+  "proj_home_pts": 109.4,
+  "proj_away_pts": 107.8,
+  "injuries": {
+   "home": [
+    {
+     "player": "Deandre Ayton",
+     "pid": 1629028,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "official",
+     "p_out": 0.0,
+     "exp_min": 7.9,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Justin Champagnie",
+     "pid": 1630551,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Foot Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tristan Vukcevic",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hip Impingement",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jamir Watkins",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left ACLRepair/Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Michael Ajayi",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kylan Boswell",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "PJ Hall",
+     "pid": 1641790,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kon Knueppel",
+     "pid": 1642851,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hamstring Strain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -1.4,
+   "adj_net_diff": -0.5,
+   "net_last10_diff": 0.8,
+   "elo_diff": -22.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 531.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 98.8,
+   "injury_swing": 0.0
+  },
+  "market": {
+   "provider": "Draft Kings",
+   "home_spread": 1.5,
+   "total": 216.5,
+   "home_ml": 101,
+   "away_ml": -120,
+   "home_prob": 0.477,
+   "open_home_spread": -1.5,
+   "open_total": 216.5,
+   "spread_edge": 3.1,
+   "total_edge": 0.6,
+   "prob_edge": 0.079,
+   "ats_side": "WAS +1.5",
+   "ou_side": "Over 216.5",
+   "history": [
+    [
+     "2026-12-11T23:56:27+00:00",
+     -1.5,
+     217.5
+    ],
+    [
+     "2026-12-12T00:13:38+00:00",
+     -1.5,
+     216.5
+    ],
+    [
+     "2026-12-12T01:14:33+00:00",
+     1.5,
+     216.5
+    ],
+    [
+     "2026-12-12T01:34:50+00:00",
+     -1.5,
+     216.5
+    ],
+    [
+     "2026-12-12T02:56:07+00:00",
+     1.5,
+     217.5
+    ],
+    [
+     "2026-12-12T05:59:08+00:00",
+     -1.5,
+     216.5
+    ],
+    [
+     "2026-12-12T07:00:10+00:00",
+     -1.5,
+     217.5
+    ],
+    [
+     "2026-12-12T10:02:31+00:00",
+     -1.5,
+     218.5
+    ],
+    [
+     "2026-12-12T11:43:41+00:00",
+     -1.5,
+     218.5
+    ],
+    [
+     "2026-12-12T23:46:08+00:00",
+     1.5,
+     216.5
+    ]
+   ],
+   "toward_model": -1
+  }
+ },
+ {
+  "game_id": "0022600343",
+  "date": "2026-12-12",
+  "tipoff_utc": "2026-12-13T00:30:00Z",
+  "arena": "Xfinity Mobile Arena",
+  "label": "",
+  "home": "PHI",
+  "away": "ORL",
+  "neutral": false,
+  "pred_margin": 3.1,
+  "pred_total": 215.6,
+  "home_win_prob": 0.606,
+  "home_spread": -3.1,
+  "model_margin_pre_injury": 3.1,
+  "model_total_pre_injury": 215.6,
+  "proj_home_pts": 109.4,
+  "proj_away_pts": 106.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Jaylen Brown",
+     "pid": 1627759,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hamstring Injury Management",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 4.6,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Justin Edwards",
+     "pid": 1642348,
+     "status": "Available",
+     "reason": "-",
+     "source": "official",
+     "p_out": 0.0,
+     "exp_min": 7.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ariel Hukporti",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Achilles Tendon Rupture/Tear",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Paolo Banchero",
+     "pid": 1631094,
+     "status": "Out",
+     "reason": "Injury/Illness - Right High Ankle Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Colin Castleton",
+     "pid": 1630658,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jonathan Isaac",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Alex Morales",
+     "pid": 1631457,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 1.0,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Izaiyah Nelson",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankleinjuryrecovery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Noah Penda",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Partiallytornhamstring",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 1.3,
+   "adj_net_diff": 1.5,
+   "net_last10_diff": -4.1,
+   "elo_diff": 100.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1386.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 99.7,
+   "injury_swing": 0.0
+  },
+  "market": {
+   "provider": "Draft Kings",
+   "home_spread": -1.5,
+   "total": 212.5,
+   "home_ml": -129,
+   "away_ml": 109,
+   "home_prob": 0.541,
+   "open_home_spread": -3.5,
+   "open_total": 216.5,
+   "spread_edge": 1.6,
+   "total_edge": 3.1,
+   "prob_edge": 0.065,
+   "ats_side": "PHI -1.5",
+   "ou_side": "Over 212.5",
+   "history": [
+    [
+     "2026-12-11T23:56:27+00:00",
+     -3.5,
+     215.5
+    ],
+    [
+     "2026-12-12T01:14:33+00:00",
+     -3.5,
+     215.5
+    ],
+    [
+     "2026-12-12T01:55:12+00:00",
+     -3.5,
+     215.5
+    ],
+    [
+     "2026-12-12T02:56:07+00:00",
+     -3.5,
+     215.5
+    ],
+    [
+     "2026-12-12T03:16:25+00:00",
+     -3.5,
+     215.5
+    ],
+    [
+     "2026-12-12T04:17:30+00:00",
+     -3.5,
+     215.5
+    ],
+    [
+     "2026-12-12T11:43:41+00:00",
+     -3.5,
+     214.5
+    ],
+    [
+     "2026-12-12T12:03:55+00:00",
+     -2.5,
+     214.5
+    ],
+    [
+     "2026-12-12T23:46:08+00:00",
+     -1.5,
+     212.5
+    ]
+   ],
+   "toward_model": 1
+  }
+ },
+ {
+  "game_id": "0022600344",
+  "date": "2026-12-12",
+  "tipoff_utc": "2026-12-13T01:00:00Z",
+  "arena": "Rocket Arena",
+  "label": "",
+  "home": "CLE",
+  "away": "GSW",
+  "neutral": false,
+  "pred_margin": 3.1,
+  "pred_total": 229.8,
+  "home_win_prob": 0.607,
+  "home_spread": -3.1,
+  "model_margin_pre_injury": 2.4,
+  "model_total_pre_injury": 229.7,
+  "proj_home_pts": 116.4,
+  "proj_away_pts": 113.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Khalifa Diop",
+     "pid": 1631215,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 1.3,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Craig Porter Jr.",
+     "pid": 1641854,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "official",
+     "p_out": 0.0,
+     "exp_min": 3.8,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Meleek Thomas",
+     "pid": 1643509,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "official",
+     "p_out": 0.0,
+     "exp_min": 17.5,
+     "worth": 0.8,
+     "expected": 0.0
+    },
+    {
+     "player": "Nae'Qwan Tomlin",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Low Back Stress Reaction",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ernest Udeh Jr.",
+     "pid": 1643640,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.5,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Charles Bassey",
+     "pid": 1629646,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Quadriceps Soreness",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 21.8,
+     "worth": 1.3,
+     "expected": 0.6
+    },
+    {
+     "player": "Draymond Green",
+     "pid": 203110,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Shoulder Impingement",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 20.4,
+     "worth": 0.3,
+     "expected": 0.3
+    },
+    {
+     "player": "Jimmy Butler III",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right ACLRepair/Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "De'Anthony Melton",
+     "pid": 1629001,
+     "status": "Probable",
+     "reason": "Injury/Illness - Right Low Back Tightness",
+     "source": "official",
+     "p_out": 0.05,
+     "exp_min": 22.2,
+     "worth": 0.7,
+     "expected": 0.0
+    },
+    {
+     "player": "Moses Moody",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Patellar Tendon Repair/Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kristaps Porzingis",
+     "pid": null,
+     "status": "Out",
+     "reason": "Not With Team",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -1.7,
+   "adj_net_diff": -1.8,
+   "net_last10_diff": -4.1,
+   "elo_diff": 70.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 3478.0,
+   "away_tz_change": 3,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 102.5,
+   "injury_swing": 0.7
+  },
+  "market": {
+   "provider": "Draft Kings",
+   "home_spread": -2.5,
+   "total": 233.5,
+   "home_ml": -142,
+   "away_ml": 120,
+   "home_prob": 0.563,
+   "open_home_spread": -3.5,
+   "open_total": 234.5,
+   "spread_edge": 0.6,
+   "total_edge": -3.7,
+   "prob_edge": 0.044,
+   "ats_side": "CLE -2.5",
+   "ou_side": "Under 233.5",
+   "history": [
+    [
+     "2026-12-11T23:56:27+00:00",
+     -3.5,
+     234.5
+    ],
+    [
+     "2026-12-12T04:17:30+00:00",
+     -2.5,
+     233.5
+    ],
+    [
+     "2026-12-12T04:37:50+00:00",
+     -3.5,
+     233.5
+    ],
+    [
+     "2026-12-12T11:23:27+00:00",
+     -2.5,
+     232.5
+    ],
+    [
+     "2026-12-12T23:46:08+00:00",
+     -2.5,
+     233.5
+    ]
+   ],
+   "toward_model": 1
+  }
+ },
+ {
+  "game_id": "0022600345",
+  "date": "2026-12-12",
+  "tipoff_utc": "2026-12-13T01:30:00Z",
+  "arena": "Kaseya Center",
+  "label": "",
+  "home": "MIA",
+  "away": "NYK",
+  "neutral": false,
+  "pred_margin": 2.8,
+  "pred_total": 228.9,
+  "home_win_prob": 0.598,
+  "home_spread": -2.8,
+  "model_margin_pre_injury": 4.0,
+  "model_total_pre_injury": 228.7,
+  "proj_home_pts": 115.9,
+  "proj_away_pts": 113.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Pelle Larsson",
+     "pid": 1641796,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 23.1,
+     "worth": 1.6,
+     "expected": 1.6
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "pid": 203507,
+     "status": "Available",
+     "reason": "Injury/Illness - Left Toe Soreness",
+     "source": "official",
+     "p_out": 0.0,
+     "exp_min": 25.4,
+     "worth": 3.8,
+     "expected": 0.0
+    },
+    {
+     "player": "Klay Thompson",
+     "pid": 202691,
+     "status": "Available",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "official",
+     "p_out": 0.0,
+     "exp_min": 24.9,
+     "worth": 1.4,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Miles McBride",
+     "pid": 1630540,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Athletic Pubalgia",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 12.5,
+     "worth": 0.4,
+     "expected": 0.4
+    },
+    {
+     "player": "OG Anunoby",
+     "pid": 1628384,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 14.0,
+     "worth": 0.5,
+     "expected": 0.2
+    },
+    {
+     "player": "Jordan Clarkson",
+     "pid": 203903,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Plantar Fasciitis",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.7,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -2.0,
+   "adj_net_diff": -1.1,
+   "net_last10_diff": 6.9,
+   "elo_diff": 24.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1052.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 101.9,
+   "injury_swing": -1.1
+  },
+  "market": {
+   "provider": "Draft Kings",
+   "home_spread": -2.5,
+   "total": 222.5,
+   "home_ml": -135,
+   "away_ml": 114,
+   "home_prob": 0.551,
+   "open_home_spread": -2.5,
+   "open_total": 225.5,
+   "spread_edge": 0.3,
+   "total_edge": 6.4,
+   "prob_edge": 0.047,
+   "ats_side": "MIA -2.5",
+   "ou_side": "Over 222.5",
+   "history": [
+    [
+     "2026-12-11T23:56:27+00:00",
+     -2.5,
+     225.5
+    ],
+    [
+     "2026-12-12T02:56:07+00:00",
+     -2.5,
+     224.5
+    ],
+    [
+     "2026-12-12T05:59:08+00:00",
+     -2.5,
+     223.5
+    ],
+    [
+     "2026-12-12T07:00:10+00:00",
+     -2.5,
+     224.5
+    ],
+    [
+     "2026-12-12T10:02:31+00:00",
+     -2.5,
+     223.5
+    ],
+    [
+     "2026-12-12T23:46:08+00:00",
+     -2.5,
+     222.5
+    ]
+   ],
+   "toward_model": 0
+  }
+ },
+ {
+  "game_id": "0022600346",
+  "date": "2026-12-12",
+  "tipoff_utc": "2026-12-13T02:00:00Z",
+  "arena": "Mortgage Matchup Center",
+  "label": "",
+  "home": "PHX",
+  "away": "MIN",
+  "neutral": false,
+  "pred_margin": -3.6,
+  "pred_total": 221.4,
+  "home_win_prob": 0.378,
+  "home_spread": 3.6,
+  "model_margin_pre_injury": -4.8,
+  "model_total_pre_injury": 221.8,
+  "proj_home_pts": 108.9,
+  "proj_away_pts": 112.5,
+  "injuries": {
+   "home": [
+    {
+     "player": "Luke Kennard",
+     "pid": 1628379,
+     "status": "Doubtful",
+     "reason": "Injury/Illness - Cervical Thoracic Soreness",
+     "source": "official",
+     "p_out": 0.85,
+     "exp_min": 15.1,
+     "worth": 0.4,
+     "expected": 0.4
+    },
+    {
+     "player": "Mark Williams",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Terrence Shannon Jr",
+     "pid": 1630545,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Wrist Contusion",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 27.0,
+     "worth": 0.9,
+     "expected": 0.9
+    },
+    {
+     "player": "LaMelo Ball",
+     "pid": 1630163,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 12.6,
+     "worth": 0.5,
+     "expected": 0.5
+    },
+    {
+     "player": "Joan Beringer",
+     "pid": 1642866,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Knee Soreness",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 17.3,
+     "worth": 0.7,
+     "expected": 0.3
+    },
+    {
+     "player": "Jaylen Clark",
+     "pid": 1641740,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Achilles Tendon Repair/Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Anthony Edwards",
+     "pid": 1630162,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Arthroscopy",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Rocco Zikarsky",
+     "pid": 1642911,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -8.2,
+   "adj_net_diff": -8.2,
+   "net_last10_diff": -7.5,
+   "elo_diff": -75.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1021.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 102.1,
+   "injury_swing": 1.2
+  },
+  "market": {
+   "provider": "Draft Kings",
+   "home_spread": 1.5,
+   "total": 215.5,
+   "home_ml": 105,
+   "away_ml": -125,
+   "home_prob": 0.468,
+   "open_home_spread": 2.5,
+   "open_total": 220.5,
+   "spread_edge": -2.1,
+   "total_edge": 5.9,
+   "prob_edge": -0.09,
+   "ats_side": "MIN -1.5",
+   "ou_side": "Over 215.5",
+   "history": [
+    [
+     "2026-12-11T23:56:27+00:00",
+     2.5,
+     220.5
+    ],
+    [
+     "2026-12-12T01:55:12+00:00",
+     2.5,
+     219.5
+    ],
+    [
+     "2026-12-12T02:15:31+00:00",
+     2.5,
+     219.5
+    ],
+    [
+     "2026-12-12T02:35:49+00:00",
+     2.5,
+     219.5
+    ],
+    [
+     "2026-12-12T02:56:07+00:00",
+     2.5,
+     219.5
+    ],
+    [
+     "2026-12-12T04:37:50+00:00",
+     2.5,
+     216.5
+    ],
+    [
+     "2026-12-12T04:58:10+00:00",
+     2.5,
+     216.5
+    ],
+    [
+     "2026-12-12T05:59:08+00:00",
+     1.5,
+     216.5
+    ],
+    [
+     "2026-12-12T07:40:42+00:00",
+     1.5,
+     215.5
+    ],
+    [
+     "2026-12-12T08:01:00+00:00",
+     2.5,
+     215.5
+    ],
+    [
+     "2026-12-12T12:03:55+00:00",
+     1.5,
+     215.5
+    ]
+   ],
+   "toward_model": -1
+  }
+ },
+ {
+  "game_id": "0022600347",
+  "date": "2026-12-12",
+  "tipoff_utc": "2026-12-13T02:30:00Z",
+  "arena": "Delta Center",
+  "label": "",
+  "home": "UTA",
+  "away": "DEN",
+  "neutral": false,
+  "pred_margin": -1.7,
+  "pred_total": 230.9,
+  "home_win_prob": 0.441,
+  "home_spread": 1.7,
+  "model_margin_pre_injury": -1.7,
+  "model_total_pre_injury": 230.9,
+  "proj_home_pts": 114.6,
+  "proj_away_pts": 116.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Jonas Aidoo",
+     "pid": 1643265,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.1,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kobe Bufkin",
+     "pid": 1641723,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.1,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "DaRon Holmes II",
+     "pid": 1641747,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.6,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Bryce Hopkins",
+     "pid": 1643624,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 1.7,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Spencer Jones",
+     "pid": 1642461,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 10.5,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Cam Whitmore",
+     "pid": 1641715,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.9,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -4.6,
+   "adj_net_diff": -3.6,
+   "net_last10_diff": 4.1,
+   "elo_diff": -66.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 962.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 103.6,
+   "injury_swing": 0.0
+  },
+  "market": {
+   "provider": "Draft Kings",
+   "home_spread": 5.5,
+   "total": 236.5,
+   "home_ml": 190,
+   "away_ml": -229,
+   "home_prob": 0.331,
+   "open_home_spread": 6.5,
+   "open_total": 231.5,
+   "spread_edge": 3.8,
+   "total_edge": -5.6,
+   "prob_edge": 0.11,
+   "ats_side": "UTA +5.5",
+   "ou_side": "Under 236.5",
+   "history": [
+    [
+     "2026-12-11T23:56:27+00:00",
+     6.5,
+     231.5
+    ],
+    [
+     "2026-12-12T02:56:07+00:00",
+     6.5,
+     232.5
+    ],
+    [
+     "2026-12-12T04:17:30+00:00",
+     5.5,
+     233.5
+    ],
+    [
+     "2026-12-12T04:58:10+00:00",
+     5.5,
+     235.5
+    ],
+    [
+     "2026-12-12T05:38:48+00:00",
+     5.5,
+     235.5
+    ],
+    [
+     "2026-12-12T07:40:42+00:00",
+     5.5,
+     236.5
+    ],
+    [
+     "2026-12-12T23:46:08+00:00",
+     5.5,
+     236.5
+    ]
+   ],
+   "toward_model": 1
+  }
+ },
+ {
+  "game_id": "0022600348",
+  "date": "2026-12-12",
+  "tipoff_utc": "2026-12-13T03:00:00Z",
+  "arena": "Moda Center",
+  "label": "",
+  "home": "POR",
+  "away": "ATL",
+  "neutral": false,
+  "pred_margin": -1.8,
+  "pred_total": 221.9,
+  "home_win_prob": 0.439,
+  "home_spread": 1.8,
+  "model_margin_pre_injury": 0.6,
+  "model_total_pre_injury": 222.5,
+  "proj_home_pts": 110.1,
+  "proj_away_pts": 111.8,
+  "injuries": {
+   "home": [
+    {
+     "player": "Jrue Holiday",
+     "pid": 201950,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder Strain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 24.7,
+     "worth": 2.0,
+     "expected": 2.0
+    },
+    {
+     "player": "Damian Lillard",
+     "pid": 203081,
+     "status": "Doubtful",
+     "reason": "Injury/Illness - Right Calf Injury Management",
+     "source": "official",
+     "p_out": 0.85,
+     "exp_min": 13.1,
+     "worth": 1.1,
+     "expected": 1.0
+    },
+    {
+     "player": "V\u00edt Krej\u010d\u00ed",
+     "pid": 1630249,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Fracture",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Shaedon Sharpe",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Meniscus Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Hansen Yang",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Luguentz Dort",
+     "pid": 1629652,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder ACjointsprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 22.0,
+     "worth": 0.9,
+     "expected": 0.9
+    },
+    {
+     "player": "Rafael Castro",
+     "pid": null,
+     "status": "Doubtful",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 0.85,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Mouhamed Gueye",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Foot Fracture",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "CJ McCollum",
+     "pid": 203468,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Calf Strain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 3.0,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Asa Newell",
+     "pid": 1642854,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Greattoesurgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Henri Veesaar",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right ACLRepair/Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jalen Wilson",
+     "pid": null,
+     "status": "Available",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 0.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 0.5,
+   "adj_net_diff": 1.1,
+   "net_last10_diff": -3.6,
+   "elo_diff": 49.0,
+   "home_rest": 1,
+   "away_rest": 3,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 3489.0,
+   "away_tz_change": -3,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 105.1,
+   "injury_swing": -2.4
+  },
+  "market": {
+   "provider": "Draft Kings",
+   "home_spread": -1.5,
+   "total": 227.5,
+   "home_ml": -117,
+   "away_ml": -101,
+   "home_prob": 0.518,
+   "open_home_spread": -1.5,
+   "open_total": 225.5,
+   "spread_edge": -3.3,
+   "total_edge": -5.6,
+   "prob_edge": -0.079,
+   "ats_side": "ATL +1.5",
+   "ou_side": "Under 227.5",
+   "history": [
+    [
+     "2026-12-11T23:56:27+00:00",
+     -1.5,
+     225.5
+    ],
+    [
+     "2026-12-12T04:37:50+00:00",
+     -1.5,
+     226.5
+    ],
+    [
+     "2026-12-12T04:58:10+00:00",
+     -1.5,
+     227.5
+    ],
+    [
+     "2026-12-12T05:59:08+00:00",
+     -1.5,
+     227.5
+    ],
+    [
+     "2026-12-12T07:20:26+00:00",
+     -1.5,
+     228.5
+    ],
+    [
+     "2026-12-12T23:46:08+00:00",
+     -1.5,
+     227.5
+    ]
+   ],
+   "toward_model": 0
+  }
+ },
+ {
+  "game_id": "0022600349",
+  "date": "2026-12-13",
+  "tipoff_utc": "2026-12-13T20:00:00Z",
+  "arena": "Barclays Center",
+  "label": "",
+  "home": "BKN",
+  "away": "BOS",
+  "neutral": false,
+  "pred_margin": -8.0,
+  "pred_total": 215.9,
+  "home_win_prob": 0.242,
+  "home_spread": 8.0,
+  "model_margin_pre_injury": -8.6,
+  "model_total_pre_injury": 216.1,
+  "proj_home_pts": 103.9,
+  "proj_away_pts": 112.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Grant Nelson",
+     "pid": 1641761,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Ankle Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 15.4,
+     "worth": 0.6,
+     "expected": 0.6
+    },
+    {
+     "player": "Joshua Jefferson",
+     "pid": 1643538,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Trey Murphy III",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Trade Pending",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jordan Poole",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Trade Pending",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Drake Powell",
+     "pid": 1642962,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ben Saraf",
+     "pid": 1642879,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.9,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Nolan Traore",
+     "pid": 1642849,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 4.1,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Moritz Wagner",
+     "pid": 1629021,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 6.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Paul George",
+     "pid": 202331,
+     "status": "Questionable",
+     "reason": "Rest",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 24.9,
+     "worth": 1.3,
+     "expected": 0.6
+    },
+    {
+     "player": "Neemias Queta",
+     "pid": 1629674,
+     "status": "Questionable",
+     "reason": "Rest",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 25.7,
+     "worth": 1.3,
+     "expected": 0.6
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -13.0,
+   "adj_net_diff": -12.7,
+   "net_last10_diff": -8.6,
+   "elo_diff": -224.0,
+   "home_rest": 2,
+   "away_rest": 4,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1200.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 98.4,
+   "injury_swing": 0.6
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600350",
+  "date": "2026-12-13",
+  "tipoff_utc": "2026-12-13T20:30:00Z",
+  "arena": "Paycom Center",
+  "label": "",
+  "home": "OKC",
+  "away": "TOR",
+  "neutral": false,
+  "pred_margin": 4.0,
+  "pred_total": 223.3,
+  "home_win_prob": 0.638,
+  "home_spread": -4.0,
+  "model_margin_pre_injury": 3.8,
+  "model_total_pre_injury": 223.3,
+  "proj_home_pts": 113.7,
+  "proj_away_pts": 109.7,
+  "injuries": {
+   "home": [
+    {
+     "player": "Chet Holmgren",
+     "pid": 1631096,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee/Injury Recovery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Collin Murray-Boyles",
+     "pid": 1642867,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Shin/Tibia Contusion",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 17.8,
+     "worth": 0.4,
+     "expected": 0.2
+    },
+    {
+     "player": "Jaden Bradley",
+     "pid": 1643558,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 1.3,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Trayce Jackson-Davis",
+     "pid": 1631218,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 6.4,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Kawhi Leonard",
+     "pid": 202695,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kevin McCullar Jr.",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Malachi Smith",
+     "pid": 1641869,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 2.9,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 2.1,
+   "adj_net_diff": 2.2,
+   "net_last10_diff": -3.6,
+   "elo_diff": 140.0,
+   "home_rest": 2,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1179.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 100.4,
+   "injury_swing": 0.2
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600351",
+  "date": "2026-12-13",
+  "tipoff_utc": "2026-12-13T22:00:00Z",
+  "arena": "Gainbridge Fieldhouse",
+  "label": "",
+  "home": "IND",
+  "away": "DET",
+  "neutral": false,
+  "pred_margin": -3.8,
+  "pred_total": 218.7,
+  "home_win_prob": 0.371,
+  "home_spread": 3.8,
+  "model_margin_pre_injury": -4.0,
+  "model_total_pre_injury": 219.2,
+  "proj_home_pts": 107.5,
+  "proj_away_pts": 111.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Quenton Jackson",
+     "pid": 1631245,
+     "status": "Out",
+     "reason": "Injury/Illness - Left5th Metatarsal Fracture (Jones Fracture)",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 13.1,
+     "worth": 0.8,
+     "expected": 0.8
+    },
+    {
+     "player": "Johnny Furphy",
+     "pid": null,
+     "status": "Out",
+     "reason": "Returnto Competition Reconditioning",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tyrese Haliburton",
+     "pid": 1630169,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Calf Tightness/Soreness",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 6.3,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ben Sheppard",
+     "pid": 1641767,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Meniscus Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Paul Reed",
+     "pid": 1630194,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Ankle Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 18.4,
+     "worth": 1.0,
+     "expected": 1.0
+    },
+    {
+     "player": "Javonte Green",
+     "pid": 1629750,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Adductor Strain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 17.9,
+     "worth": 0.4,
+     "expected": 0.4
+    },
+    {
+     "player": "Cade Cunningham",
+     "pid": 1630595,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Tendinopathy",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 6.9,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Jalen Duren",
+     "pid": 1631105,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain,Left Ankle Sprain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ugonna Onyenso",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Taurean Prince",
+     "pid": 1627752,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Arthroscopy",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -7.4,
+   "adj_net_diff": -7.3,
+   "net_last10_diff": -4.8,
+   "elo_diff": -130.0,
+   "home_rest": 2,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 937.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 101.6,
+   "injury_swing": 0.2
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600352",
+  "date": "2026-12-13",
+  "tipoff_utc": "2026-12-13T23:00:00Z",
+  "arena": "United Center",
+  "label": "",
+  "home": "CHI",
+  "away": "HOU",
+  "neutral": false,
+  "pred_margin": -8.2,
+  "pred_total": 230.6,
+  "home_win_prob": 0.238,
+  "home_spread": 8.2,
+  "model_margin_pre_injury": -8.2,
+  "model_total_pre_injury": 230.6,
+  "proj_home_pts": 111.2,
+  "proj_away_pts": 119.4,
+  "injuries": {
+   "home": [
+    {
+     "player": "Tobe Awaka",
+     "pid": 1643591,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Leonard Miller",
+     "pid": 1631159,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Illness",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 2.8,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Norman Powell",
+     "pid": 1626181,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Injury",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 8.5,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": []
+  },
+  "factors": {
+   "net_diff": -12.4,
+   "adj_net_diff": -12.3,
+   "net_last10_diff": -7.8,
+   "elo_diff": -184.0,
+   "home_rest": 2,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 2814.0,
+   "away_tz_change": 2,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 102.5,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600353",
+  "date": "2026-12-13",
+  "tipoff_utc": "2026-12-14T00:00:00Z",
+  "arena": "Frost Bank Center",
+  "label": "",
+  "home": "SAS",
+  "away": "LAC",
+  "neutral": false,
+  "pred_margin": 10.5,
+  "pred_total": 222.4,
+  "home_win_prob": 0.819,
+  "home_spread": -10.5,
+  "model_margin_pre_injury": 15.3,
+  "model_total_pre_injury": 224.6,
+  "proj_home_pts": 116.4,
+  "proj_away_pts": 106.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Victor Wembanyama",
+     "pid": 1641705,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Hip Contusion",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 27.2,
+     "worth": 4.0,
+     "expected": 1.8
+    },
+    {
+     "player": "De'Aaron Fox",
+     "pid": 1628368,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Soreness",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 24.7,
+     "worth": 1.4,
+     "expected": 1.4
+    },
+    {
+     "player": "Keldon Johnson",
+     "pid": 1629640,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 22.5,
+     "worth": 1.1,
+     "expected": 1.1
+    },
+    {
+     "player": "Dylan Harper",
+     "pid": 1642844,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Ankle Soreness",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 12.5,
+     "worth": 1.0,
+     "expected": 0.4
+    },
+    {
+     "player": "Tobias Harris",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Calf Strain",
+     "source": "official",
+     "p_out": 0.45,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jayden Quaintance",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Bradley Beal",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Injury Management",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cam Christie",
+     "pid": 1642353,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.9,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Nick Martinelli",
+     "pid": 1643568,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jordan Miller",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Rotator Cuff Surgery",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "YanicKonan Niederhauser",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "official",
+     "p_out": 1.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 12.8,
+   "adj_net_diff": 10.9,
+   "net_last10_diff": 16.0,
+   "elo_diff": 367.0,
+   "home_rest": 4,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1946.0,
+   "away_tz_change": 2,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 101.1,
+   "injury_swing": -4.8
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600354",
+  "date": "2026-12-13",
+  "tipoff_utc": "2026-12-14T02:00:00Z",
+  "arena": "Golden 1 Center",
+  "label": "",
+  "home": "SAC",
+  "away": "NOP",
+  "neutral": false,
+  "pred_margin": -2.6,
+  "pred_total": 227.0,
+  "home_win_prob": 0.409,
+  "home_spread": 2.6,
+  "model_margin_pre_injury": -2.6,
+  "model_total_pre_injury": 227.0,
+  "proj_home_pts": 112.2,
+  "proj_away_pts": 114.8,
+  "injuries": {
+   "home": [],
+   "away": []
+  },
+  "factors": {
+   "net_diff": -4.9,
+   "adj_net_diff": -3.5,
+   "net_last10_diff": -5.8,
+   "elo_diff": 11.0,
+   "home_rest": 2,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 4027.0,
+   "away_tz_change": -3,
+   "altitude": false,
+   "hca": 1.8,
+   "exp_pace": 103.5,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600355",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T00:00:00Z",
+  "arena": "Spectrum Center",
+  "label": "",
+  "home": "CHA",
+  "away": "TOR",
+  "neutral": false,
+  "pred_margin": -0.2,
+  "pred_total": 215.8,
+  "home_win_prob": 0.492,
+  "home_spread": 0.2,
+  "model_margin_pre_injury": -0.4,
+  "model_total_pre_injury": 215.9,
+  "proj_home_pts": 107.8,
+  "proj_away_pts": 108.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Kon Knueppel",
+     "pid": 1642851,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "PJ Hall",
+     "pid": 1641790,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kylan Boswell",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Michael Ajayi",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Collin Murray-Boyles",
+     "pid": 1642867,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Shin/Tibia Contusion",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 16.1,
+     "worth": 0.6,
+     "expected": 0.2
+    },
+    {
+     "player": "Jaden Bradley",
+     "pid": 1643558,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.4,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Trayce Jackson-Davis",
+     "pid": 1631218,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 7.1,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Kawhi Leonard",
+     "pid": 202695,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kevin McCullar Jr.",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Malachi Smith",
+     "pid": 1641869,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 3.2,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -6.0,
+   "adj_net_diff": -6.1,
+   "net_last10_diff": -7.2,
+   "elo_diff": -5.0,
+   "home_rest": 1,
+   "away_rest": 0,
+   "home_b2b": false,
+   "away_b2b": true,
+   "away_travel_km": 1511.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 97.6,
+   "injury_swing": 0.2
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600356",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T00:00:00Z",
+  "arena": "Little Caesars Arena",
+  "label": "",
+  "home": "DET",
+  "away": "BKN",
+  "neutral": false,
+  "pred_margin": 10.9,
+  "pred_total": 211.2,
+  "home_win_prob": 0.828,
+  "home_spread": -10.9,
+  "model_margin_pre_injury": 12.4,
+  "model_total_pre_injury": 212.1,
+  "proj_home_pts": 111.1,
+  "proj_away_pts": 100.2,
+  "injuries": {
+   "home": [
+    {
+     "player": "Paul Reed",
+     "pid": 1630194,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 18.2,
+     "worth": 1.6,
+     "expected": 1.3
+    },
+    {
+     "player": "Javonte Green",
+     "pid": 1629750,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Adductor Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 16.0,
+     "worth": 0.8,
+     "expected": 0.6
+    },
+    {
+     "player": "Taurean Prince",
+     "pid": 1627752,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Arthroscopy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ugonna Onyenso",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jalen Duren",
+     "pid": 1631105,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain,Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cade Cunningham",
+     "pid": 1630595,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Tendinopathy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 7.7,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Grant Nelson",
+     "pid": 1641761,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 15.4,
+     "worth": 0.4,
+     "expected": 0.3
+    },
+    {
+     "player": "Joshua Jefferson",
+     "pid": 1643538,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Trey Murphy III",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Trade Pending",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jordan Poole",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Trade Pending",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Drake Powell",
+     "pid": 1642962,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ben Saraf",
+     "pid": 1642879,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.0,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Nolan Traore",
+     "pid": 1642849,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.0,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Moritz Wagner",
+     "pid": 1629021,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 4.4,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 10.7,
+   "adj_net_diff": 10.9,
+   "net_last10_diff": 9.2,
+   "elo_diff": 331.0,
+   "home_rest": 0,
+   "away_rest": 0,
+   "home_b2b": true,
+   "away_b2b": true,
+   "away_travel_km": 778.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 99.4,
+   "injury_swing": -1.5
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600357",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T00:00:00Z",
+  "arena": "Kia Center",
+  "label": "",
+  "home": "ORL",
+  "away": "PHI",
+  "neutral": false,
+  "pred_margin": 1.7,
+  "pred_total": 214.3,
+  "home_win_prob": 0.56,
+  "home_spread": -1.7,
+  "model_margin_pre_injury": 1.7,
+  "model_total_pre_injury": 214.3,
+  "proj_home_pts": 108.0,
+  "proj_away_pts": 106.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Noah Penda",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Partiallytornhamstring",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Izaiyah Nelson",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankleinjuryrecovery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Alex Morales",
+     "pid": 1631457,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.1,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jonathan Isaac",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Colin Castleton",
+     "pid": 1630658,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Paolo Banchero",
+     "pid": 1631094,
+     "status": "Out",
+     "reason": "Injury/Illness - Right High Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Ariel Hukporti",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Achilles Tendon Rupture/Tear",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Justin Edwards",
+     "pid": 1642348,
+     "status": "Available",
+     "reason": "-",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 6.3,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "pid": 1627759,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hamstring Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 5.1,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -1.3,
+   "adj_net_diff": -1.5,
+   "net_last10_diff": 4.1,
+   "elo_diff": 40.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1386.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 99.6,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600358",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T00:30:00Z",
+  "arena": "TD Garden",
+  "label": "",
+  "home": "BOS",
+  "away": "WAS",
+  "neutral": false,
+  "pred_margin": 11.4,
+  "pred_total": 214.0,
+  "home_win_prob": 0.839,
+  "home_spread": -11.4,
+  "model_margin_pre_injury": 12.4,
+  "model_total_pre_injury": 214.5,
+  "proj_home_pts": 112.7,
+  "proj_away_pts": 101.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Paul George",
+     "pid": 202331,
+     "status": "Questionable",
+     "reason": "Rest",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 25.1,
+     "worth": 1.8,
+     "expected": 0.5
+    },
+    {
+     "player": "Neemias Queta",
+     "pid": 1629674,
+     "status": "Questionable",
+     "reason": "Rest",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 25.6,
+     "worth": 1.8,
+     "expected": 0.5
+    }
+   ],
+   "away": [
+    {
+     "player": "Deandre Ayton",
+     "pid": 1629028,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 7.9,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Justin Champagnie",
+     "pid": 1630551,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Foot Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jamir Watkins",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tristan Vukcevic",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hip Impingement",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 13.5,
+   "adj_net_diff": 12.5,
+   "net_last10_diff": 8.5,
+   "elo_diff": 396.0,
+   "home_rest": 0,
+   "away_rest": 1,
+   "home_b2b": true,
+   "away_b2b": false,
+   "away_travel_km": 633.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 99.2,
+   "injury_swing": -1.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600359",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T01:00:00Z",
+  "arena": "United Center",
+  "label": "",
+  "home": "CHI",
+  "away": "MIA",
+  "neutral": false,
+  "pred_margin": -5.8,
+  "pred_total": 236.1,
+  "home_win_prob": 0.306,
+  "home_spread": 5.8,
+  "model_margin_pre_injury": -6.3,
+  "model_total_pre_injury": 236.2,
+  "proj_home_pts": 115.1,
+  "proj_away_pts": 121.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Leonard Miller",
+     "pid": 1631159,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 2.3,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tobe Awaka",
+     "pid": 1643591,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Norman Powell",
+     "pid": 1626181,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Injury",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 6.6,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Pelle Larsson",
+     "pid": 1641796,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 25.7,
+     "worth": 0.8,
+     "expected": 0.7
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "pid": 203507,
+     "status": "Available",
+     "reason": "Injury/Illness - Left Toe Soreness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 25.0,
+     "worth": 3.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Klay Thompson",
+     "pid": 202691,
+     "status": "Available",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 25.2,
+     "worth": 1.2,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -6.8,
+   "adj_net_diff": -6.4,
+   "net_last10_diff": -5.5,
+   "elo_diff": -97.0,
+   "home_rest": 0,
+   "away_rest": 1,
+   "home_b2b": true,
+   "away_b2b": false,
+   "away_travel_km": 1917.0,
+   "away_tz_change": -1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 106.8,
+   "injury_swing": 0.5
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600360",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T01:00:00Z",
+  "arena": "American Airlines Center",
+  "label": "",
+  "home": "DAL",
+  "away": "MIL",
+  "neutral": false,
+  "pred_margin": 12.5,
+  "pred_total": 229.6,
+  "home_win_prob": 0.862,
+  "home_spread": -12.5,
+  "model_margin_pre_injury": 11.2,
+  "model_total_pre_injury": 229.5,
+  "proj_home_pts": 121.1,
+  "proj_away_pts": 108.6,
+  "injuries": {
+   "home": [],
+   "away": [
+    {
+     "player": "Kyle Kuzma",
+     "pid": 1628398,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Adductorsoreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 22.4,
+     "worth": 0.9,
+     "expected": 0.7
+    },
+    {
+     "player": "Myles Turner",
+     "pid": 1626167,
+     "status": "Out",
+     "reason": "Injury/Illness - Right MCLSprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 12.4,
+     "worth": 0.5,
+     "expected": 0.4
+    },
+    {
+     "player": "Kasparas Jaku\u010dionis",
+     "pid": 1642857,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 3.3,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Gary Trent Jr.",
+     "pid": 1629018,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Adductorsoreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.5,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Bogoljub Markovi\u0107",
+     "pid": 1642881,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kam Jones",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 8.5,
+   "adj_net_diff": 8.0,
+   "net_last10_diff": 9.2,
+   "elo_diff": 229.0,
+   "home_rest": 3,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 676.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 103.1,
+   "injury_swing": 1.3
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600361",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T01:00:00Z",
+  "arena": "FedExForum",
+  "label": "",
+  "home": "MEM",
+  "away": "GSW",
+  "neutral": false,
+  "pred_margin": 5.4,
+  "pred_total": 215.8,
+  "home_win_prob": 0.681,
+  "home_spread": -5.4,
+  "model_margin_pre_injury": 6.5,
+  "model_total_pre_injury": 216.7,
+  "proj_home_pts": 110.6,
+  "proj_away_pts": 105.2,
+  "injuries": {
+   "home": [
+    {
+     "player": "Ty Jerome",
+     "pid": 1629660,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 21.7,
+     "worth": 2.0,
+     "expected": 1.6
+    },
+    {
+     "player": "Richie Saunders",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "GG Jackson",
+     "pid": 1641713,
+     "status": "Out",
+     "reason": "Injury/Illness - Left5th Metatarsal Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cameron Boozer",
+     "pid": 1643409,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Medial Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Karim L\u00f3pez",
+     "pid": 1643510,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.4,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Charles Bassey",
+     "pid": 1629646,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Quadriceps Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 22.4,
+     "worth": 1.4,
+     "expected": 0.4
+    },
+    {
+     "player": "Draymond Green",
+     "pid": 203110,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Shoulder Impingement",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 19.9,
+     "worth": 0.4,
+     "expected": 0.3
+    },
+    {
+     "player": "Kristaps Porzingis",
+     "pid": null,
+     "status": "Out",
+     "reason": "Not With Team",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Moses Moody",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Patellar Tendon Repair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "De'Anthony Melton",
+     "pid": 1629001,
+     "status": "Probable",
+     "reason": "Injury/Illness - Right Low Back Tightness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 22.3,
+     "worth": 0.8,
+     "expected": 0.0
+    },
+    {
+     "player": "Jimmy Butler III",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 4.5,
+   "adj_net_diff": 4.4,
+   "net_last10_diff": 9.2,
+   "elo_diff": 105.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1015.0,
+   "away_tz_change": -1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 101.6,
+   "injury_swing": -1.1
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600362",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T01:30:00Z",
+  "arena": "Toyota Center",
+  "label": "",
+  "home": "HOU",
+  "away": "NYK",
+  "neutral": false,
+  "pred_margin": 5.5,
+  "pred_total": 220.7,
+  "home_win_prob": 0.683,
+  "home_spread": -5.5,
+  "model_margin_pre_injury": 5.3,
+  "model_total_pre_injury": 220.5,
+  "proj_home_pts": 113.1,
+  "proj_away_pts": 107.6,
+  "injuries": {
+   "home": [],
+   "away": [
+    {
+     "player": "Miles McBride",
+     "pid": 1630540,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Athletic Pubalgia",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 13.0,
+     "worth": 0.4,
+     "expected": 0.3
+    },
+    {
+     "player": "Jordan Clarkson",
+     "pid": 203903,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Plantar Fasciitis",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.8,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "OG Anunoby",
+     "pid": 1628384,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 11.6,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 3.6,
+   "adj_net_diff": 4.7,
+   "net_last10_diff": 9.1,
+   "elo_diff": 111.0,
+   "home_rest": 0,
+   "away_rest": 1,
+   "home_b2b": true,
+   "away_b2b": false,
+   "away_travel_km": 1555.0,
+   "away_tz_change": -1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 97.6,
+   "injury_swing": 0.2
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600363",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T02:00:00Z",
+  "arena": "Mortgage Matchup Center",
+  "label": "",
+  "home": "PHX",
+  "away": "ATL",
+  "neutral": false,
+  "pred_margin": -2.0,
+  "pred_total": 221.6,
+  "home_win_prob": 0.431,
+  "home_spread": 2.0,
+  "model_margin_pre_injury": -1.9,
+  "model_total_pre_injury": 221.5,
+  "proj_home_pts": 109.8,
+  "proj_away_pts": 111.8,
+  "injuries": {
+   "home": [
+    {
+     "player": "Luke Kennard",
+     "pid": 1628379,
+     "status": "Doubtful",
+     "reason": "Injury/Illness - Cervical Thoracic Soreness",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 14.9,
+     "worth": 0.6,
+     "expected": 0.3
+    },
+    {
+     "player": "Mark Williams",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Luguentz Dort",
+     "pid": 1629652,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder ACjointsprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 22.4,
+     "worth": 0.3,
+     "expected": 0.2
+    },
+    {
+     "player": "Jalen Wilson",
+     "pid": null,
+     "status": "Available",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Henri Veesaar",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Asa Newell",
+     "pid": 1642854,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Greattoesurgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "CJ McCollum",
+     "pid": 203468,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Calf Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Mouhamed Gueye",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Foot Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Rafael Castro",
+     "pid": null,
+     "status": "Doubtful",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -3.8,
+   "adj_net_diff": -4.3,
+   "net_last10_diff": -5.8,
+   "elo_diff": -23.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1619.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 102.9,
+   "injury_swing": -0.2
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600364",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T02:00:00Z",
+  "arena": "Delta Center",
+  "label": "",
+  "home": "UTA",
+  "away": "MIN",
+  "neutral": false,
+  "pred_margin": -5.3,
+  "pred_total": 225.4,
+  "home_win_prob": 0.324,
+  "home_spread": 5.3,
+  "model_margin_pre_injury": -6.4,
+  "model_total_pre_injury": 225.4,
+  "proj_home_pts": 110.1,
+  "proj_away_pts": 115.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Kobe Bufkin",
+     "pid": 1641723,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.1,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jonas Aidoo",
+     "pid": 1643265,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.1,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Terrence Shannon Jr",
+     "pid": 1630545,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Wrist Contusion",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 27.7,
+     "worth": 0.9,
+     "expected": 0.7
+    },
+    {
+     "player": "Joan Beringer",
+     "pid": 1642866,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Knee Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 17.8,
+     "worth": 0.8,
+     "expected": 0.2
+    },
+    {
+     "player": "Rocco Zikarsky",
+     "pid": 1642911,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Anthony Edwards",
+     "pid": 1630162,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Arthroscopy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Achilles Tendon Repair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jaylen Clark",
+     "pid": 1641740,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "pid": 1630163,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 10.1,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -11.3,
+   "adj_net_diff": -10.2,
+   "net_last10_diff": -5.9,
+   "elo_diff": -173.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 814.0,
+   "away_tz_change": 0,
+   "altitude": true,
+   "hca": 1.6,
+   "exp_pace": 104.0,
+   "injury_swing": 1.1
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600365",
+  "date": "2026-12-14",
+  "tipoff_utc": "2026-12-15T03:00:00Z",
+  "arena": "Crypto.com Arena",
+  "label": "",
+  "home": "LAL",
+  "away": "NOP",
+  "neutral": false,
+  "pred_margin": 13.1,
+  "pred_total": 225.8,
+  "home_win_prob": 0.873,
+  "home_spread": -13.1,
+  "model_margin_pre_injury": 13.1,
+  "model_total_pre_injury": 225.8,
+  "proj_home_pts": 119.5,
+  "proj_away_pts": 106.3,
+  "injuries": {
+   "home": [],
+   "away": []
+  },
+  "factors": {
+   "net_diff": 9.1,
+   "adj_net_diff": 9.2,
+   "net_last10_diff": 6.9,
+   "elo_diff": 323.0,
+   "home_rest": 3,
+   "away_rest": 0,
+   "home_b2b": false,
+   "away_b2b": true,
+   "away_travel_km": 582.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 103.2,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600366",
+  "date": "2026-12-15",
+  "tipoff_utc": "2026-12-16T01:00:00Z",
+  "arena": "Rocket Arena",
+  "label": "",
+  "home": "CLE",
+  "away": "SAS",
+  "neutral": false,
+  "pred_margin": -5.2,
+  "pred_total": 231.2,
+  "home_win_prob": 0.324,
+  "home_spread": 5.2,
+  "model_margin_pre_injury": -7.5,
+  "model_total_pre_injury": 232.4,
+  "proj_home_pts": 113.0,
+  "proj_away_pts": 118.2,
+  "injuries": {
+   "home": [
+    {
+     "player": "Ernest Udeh Jr.",
+     "pid": 1643640,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.5,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Nae'Qwan Tomlin",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Low Back Stress Reaction",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Meleek Thomas",
+     "pid": 1643509,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 16.1,
+     "worth": 0.8,
+     "expected": 0.0
+    },
+    {
+     "player": "Khalifa Diop",
+     "pid": 1631215,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.3,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Craig Porter Jr.",
+     "pid": 1641854,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 2.7,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Victor Wembanyama",
+     "pid": 1641705,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Hip Contusion",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 26.6,
+     "worth": 3.3,
+     "expected": 1.0
+    },
+    {
+     "player": "De'Aaron Fox",
+     "pid": 1628368,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Soreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 23.9,
+     "worth": 0.8,
+     "expected": 0.7
+    },
+    {
+     "player": "Keldon Johnson",
+     "pid": 1629640,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 22.0,
+     "worth": 0.6,
+     "expected": 0.5
+    },
+    {
+     "player": "Dylan Harper",
+     "pid": 1642844,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Ankle Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 13.9,
+     "worth": 0.7,
+     "expected": 0.2
+    },
+    {
+     "player": "Tobias Harris",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Calf Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jayden Quaintance",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -10.5,
+   "adj_net_diff": -10.0,
+   "net_last10_diff": -18.9,
+   "elo_diff": -166.0,
+   "home_rest": 2,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 2019.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 102.2,
+   "injury_swing": 2.3
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600367",
+  "date": "2026-12-15",
+  "tipoff_utc": "2026-12-16T04:00:00Z",
+  "arena": "Moda Center",
+  "label": "",
+  "home": "POR",
+  "away": "DEN",
+  "neutral": false,
+  "pred_margin": 3.2,
+  "pred_total": 228.0,
+  "home_win_prob": 0.611,
+  "home_spread": -3.2,
+  "model_margin_pre_injury": 4.6,
+  "model_total_pre_injury": 228.4,
+  "proj_home_pts": 115.6,
+  "proj_away_pts": 112.4,
+  "injuries": {
+   "home": [
+    {
+     "player": "Jrue Holiday",
+     "pid": 201950,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 24.0,
+     "worth": 1.6,
+     "expected": 1.3
+    },
+    {
+     "player": "Hansen Yang",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Shaedon Sharpe",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Meniscus Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Damian Lillard",
+     "pid": 203081,
+     "status": "Doubtful",
+     "reason": "Injury/Illness - Right Calf Injury Management",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 10.7,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "V\u00edt Krej\u010d\u00ed",
+     "pid": 1630249,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "DaRon Holmes II",
+     "pid": 1641747,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.7,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Bryce Hopkins",
+     "pid": 1643624,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.9,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Cam Whitmore",
+     "pid": 1641715,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.0,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Spencer Jones",
+     "pid": 1642461,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 9.8,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 2.8,
+   "adj_net_diff": 3.8,
+   "net_last10_diff": 4.8,
+   "elo_diff": 104.0,
+   "home_rest": 2,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1020.0,
+   "away_tz_change": -1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 103.6,
+   "injury_swing": -1.4
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600368",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T00:00:00Z",
+  "arena": "TD Garden",
+  "label": "",
+  "home": "BOS",
+  "away": "WAS",
+  "neutral": false,
+  "pred_margin": 13.2,
+  "pred_total": 214.4,
+  "home_win_prob": 0.874,
+  "home_spread": -13.2,
+  "model_margin_pre_injury": 14.0,
+  "model_total_pre_injury": 214.9,
+  "proj_home_pts": 113.8,
+  "proj_away_pts": 100.6,
+  "injuries": {
+   "home": [
+    {
+     "player": "Paul George",
+     "pid": 202331,
+     "status": "Questionable",
+     "reason": "Rest",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 23.6,
+     "worth": 1.6,
+     "expected": 0.5
+    },
+    {
+     "player": "Neemias Queta",
+     "pid": 1629674,
+     "status": "Questionable",
+     "reason": "Rest",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 25.0,
+     "worth": 1.7,
+     "expected": 0.5
+    }
+   ],
+   "away": [
+    {
+     "player": "Deandre Ayton",
+     "pid": 1629028,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 7.8,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Justin Champagnie",
+     "pid": 1630551,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Foot Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jamir Watkins",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tristan Vukcevic",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hip Impingement",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 13.5,
+   "adj_net_diff": 12.5,
+   "net_last10_diff": 8.5,
+   "elo_diff": 396.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 0.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 99.1,
+   "injury_swing": -0.9
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600369",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T00:00:00Z",
+  "arena": "Spectrum Center",
+  "label": "",
+  "home": "CHA",
+  "away": "LAC",
+  "neutral": false,
+  "pred_margin": 1.9,
+  "pred_total": 215.7,
+  "home_win_prob": 0.567,
+  "home_spread": -1.9,
+  "model_margin_pre_injury": 1.9,
+  "model_total_pre_injury": 215.7,
+  "proj_home_pts": 108.8,
+  "proj_away_pts": 106.9,
+  "injuries": {
+   "home": [
+    {
+     "player": "Kon Knueppel",
+     "pid": 1642851,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "PJ Hall",
+     "pid": 1641790,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kylan Boswell",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Michael Ajayi",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Cam Christie",
+     "pid": 1642353,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.9,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Nick Martinelli",
+     "pid": 1643568,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jordan Miller",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Rotator Cuff Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "YanicKonan Niederhauser",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Bradley Beal",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -0.8,
+   "adj_net_diff": -2.2,
+   "net_last10_diff": 1.3,
+   "elo_diff": 82.0,
+   "home_rest": 1,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1772.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 98.0,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600370",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T00:00:00Z",
+  "arena": "Little Caesars Arena",
+  "label": "",
+  "home": "DET",
+  "away": "PHX",
+  "neutral": false,
+  "pred_margin": 7.2,
+  "pred_total": 211.8,
+  "home_win_prob": 0.734,
+  "home_spread": -7.2,
+  "model_margin_pre_injury": 8.9,
+  "model_total_pre_injury": 212.6,
+  "proj_home_pts": 109.5,
+  "proj_away_pts": 102.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Paul Reed",
+     "pid": 1630194,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 17.0,
+     "worth": 1.4,
+     "expected": 1.1
+    },
+    {
+     "player": "Javonte Green",
+     "pid": 1629750,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Adductor Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 15.1,
+     "worth": 0.7,
+     "expected": 0.6
+    },
+    {
+     "player": "Taurean Prince",
+     "pid": 1627752,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Arthroscopy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ugonna Onyenso",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jalen Duren",
+     "pid": 1631105,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain,Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cade Cunningham",
+     "pid": 1630595,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Tendinopathy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 4.1,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Luke Kennard",
+     "pid": 1628379,
+     "status": "Doubtful",
+     "reason": "Injury/Illness - Cervical Thoracic Soreness",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 14.9,
+     "worth": 0.1,
+     "expected": 0.1
+    },
+    {
+     "player": "Mark Williams",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 6.9,
+   "adj_net_diff": 7.2,
+   "net_last10_diff": 6.6,
+   "elo_diff": 228.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 2715.0,
+   "away_tz_change": 2,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 99.3,
+   "injury_swing": -1.7
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600371",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T00:00:00Z",
+  "arena": "Gainbridge Fieldhouse",
+  "label": "",
+  "home": "IND",
+  "away": "GSW",
+  "neutral": false,
+  "pred_margin": 2.9,
+  "pred_total": 227.4,
+  "home_win_prob": 0.601,
+  "home_spread": -2.9,
+  "model_margin_pre_injury": 3.2,
+  "model_total_pre_injury": 227.3,
+  "proj_home_pts": 115.2,
+  "proj_away_pts": 112.2,
+  "injuries": {
+   "home": [
+    {
+     "player": "Quenton Jackson",
+     "pid": 1631245,
+     "status": "Out",
+     "reason": "Injury/Illness - Left5th Metatarsal Fracture (Jones Fracture)",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 12.1,
+     "worth": 1.1,
+     "expected": 0.9
+    },
+    {
+     "player": "Johnny Furphy",
+     "pid": null,
+     "status": "Out",
+     "reason": "Returnto Competition Reconditioning",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tyrese Haliburton",
+     "pid": 1630169,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Calf Tightness/Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 7.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ben Sheppard",
+     "pid": 1641767,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Meniscus Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Charles Bassey",
+     "pid": 1629646,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Quadriceps Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 22.5,
+     "worth": 1.7,
+     "expected": 0.5
+    },
+    {
+     "player": "Draymond Green",
+     "pid": 203110,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Shoulder Impingement",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 19.5,
+     "worth": 0.4,
+     "expected": 0.3
+    },
+    {
+     "player": "Kristaps Porzingis",
+     "pid": null,
+     "status": "Out",
+     "reason": "Not With Team",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Moses Moody",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Patellar Tendon Repair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "De'Anthony Melton",
+     "pid": 1629001,
+     "status": "Probable",
+     "reason": "Injury/Illness - Right Low Back Tightness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 22.8,
+     "worth": 1.1,
+     "expected": 0.0
+    },
+    {
+     "player": "Jimmy Butler III",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -2.4,
+   "adj_net_diff": -1.9,
+   "net_last10_diff": 5.1,
+   "elo_diff": 22.0,
+   "home_rest": 2,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 619.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 102.9,
+   "injury_swing": -0.3
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600372",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T00:00:00Z",
+  "arena": "Kia Center",
+  "label": "",
+  "home": "ORL",
+  "away": "CLE",
+  "neutral": false,
+  "pred_margin": 6.5,
+  "pred_total": 220.9,
+  "home_win_prob": 0.714,
+  "home_spread": -6.5,
+  "model_margin_pre_injury": 6.5,
+  "model_total_pre_injury": 220.9,
+  "proj_home_pts": 113.7,
+  "proj_away_pts": 107.2,
+  "injuries": {
+   "home": [
+    {
+     "player": "Noah Penda",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Partiallytornhamstring",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Izaiyah Nelson",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankleinjuryrecovery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Alex Morales",
+     "pid": 1631457,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.2,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jonathan Isaac",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Colin Castleton",
+     "pid": 1630658,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Paolo Banchero",
+     "pid": 1631094,
+     "status": "Out",
+     "reason": "Injury/Illness - Right High Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Ernest Udeh Jr.",
+     "pid": 1643640,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.5,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Nae'Qwan Tomlin",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Low Back Stress Reaction",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Meleek Thomas",
+     "pid": 1643509,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 15.4,
+     "worth": 0.5,
+     "expected": 0.0
+    },
+    {
+     "player": "Khalifa Diop",
+     "pid": 1631215,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.3,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Craig Porter Jr.",
+     "pid": 1641854,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 1.5,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 0.6,
+   "adj_net_diff": 0.8,
+   "net_last10_diff": 10.8,
+   "elo_diff": 110.0,
+   "home_rest": 1,
+   "away_rest": 0,
+   "home_b2b": false,
+   "away_b2b": true,
+   "away_travel_km": 1441.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 100.6,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600373",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T00:30:00Z",
+  "arena": "Barclays Center",
+  "label": "",
+  "home": "BKN",
+  "away": "DAL",
+  "neutral": false,
+  "pred_margin": -3.8,
+  "pred_total": 224.8,
+  "home_win_prob": 0.372,
+  "home_spread": 3.8,
+  "model_margin_pre_injury": -3.3,
+  "model_total_pre_injury": 224.8,
+  "proj_home_pts": 110.5,
+  "proj_away_pts": 114.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Grant Nelson",
+     "pid": 1641761,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 15.4,
+     "worth": 0.5,
+     "expected": 0.4
+    },
+    {
+     "player": "Joshua Jefferson",
+     "pid": 1643538,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Trey Murphy III",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Trade Pending",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jordan Poole",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Trade Pending",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Drake Powell",
+     "pid": 1642962,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ben Saraf",
+     "pid": 1642879,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.1,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Nolan Traore",
+     "pid": 1642849,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Moritz Wagner",
+     "pid": 1629021,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.2,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": []
+  },
+  "factors": {
+   "net_diff": -5.1,
+   "adj_net_diff": -5.7,
+   "net_last10_diff": -5.4,
+   "elo_diff": -50.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 2208.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 101.6,
+   "injury_swing": -0.5
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600374",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T00:30:00Z",
+  "arena": "Scotiabank Arena",
+  "label": "",
+  "home": "TOR",
+  "away": "SAS",
+  "neutral": false,
+  "pred_margin": -2.0,
+  "pred_total": 222.0,
+  "home_win_prob": 0.431,
+  "home_spread": 2.0,
+  "model_margin_pre_injury": -4.4,
+  "model_total_pre_injury": 223.2,
+  "proj_home_pts": 110.0,
+  "proj_away_pts": 112.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Collin Murray-Boyles",
+     "pid": 1642867,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Shin/Tibia Contusion",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 17.5,
+     "worth": 0.9,
+     "expected": 0.3
+    },
+    {
+     "player": "Jaden Bradley",
+     "pid": 1643558,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.6,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Trayce Jackson-Davis",
+     "pid": 1631218,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 5.9,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kawhi Leonard",
+     "pid": 202695,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kevin McCullar Jr.",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Malachi Smith",
+     "pid": 1641869,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.6,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Victor Wembanyama",
+     "pid": 1641705,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Hip Contusion",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 25.9,
+     "worth": 3.3,
+     "expected": 1.0
+    },
+    {
+     "player": "De'Aaron Fox",
+     "pid": 1628368,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Soreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 23.6,
+     "worth": 1.0,
+     "expected": 0.8
+    },
+    {
+     "player": "Keldon Johnson",
+     "pid": 1629640,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 21.9,
+     "worth": 0.7,
+     "expected": 0.6
+    },
+    {
+     "player": "Dylan Harper",
+     "pid": 1642844,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Ankle Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 15.6,
+     "worth": 1.0,
+     "expected": 0.3
+    },
+    {
+     "player": "Tobias Harris",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Calf Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jayden Quaintance",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -7.7,
+   "adj_net_diff": -7.0,
+   "net_last10_diff": -7.5,
+   "elo_diff": -140.0,
+   "home_rest": 1,
+   "away_rest": 0,
+   "home_b2b": false,
+   "away_b2b": true,
+   "away_travel_km": 305.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 100.4,
+   "injury_swing": 2.4
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600375",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T01:00:00Z",
+  "arena": "United Center",
+  "label": "",
+  "home": "CHI",
+  "away": "UTA",
+  "neutral": false,
+  "pred_margin": 1.9,
+  "pred_total": 229.8,
+  "home_win_prob": 0.566,
+  "home_spread": -1.9,
+  "model_margin_pre_injury": 1.9,
+  "model_total_pre_injury": 229.8,
+  "proj_home_pts": 115.9,
+  "proj_away_pts": 114.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Leonard Miller",
+     "pid": 1631159,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 2.6,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tobe Awaka",
+     "pid": 1643591,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Norman Powell",
+     "pid": 1626181,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Injury",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 3.2,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Kobe Bufkin",
+     "pid": 1641723,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.1,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Jonas Aidoo",
+     "pid": 1643265,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.1,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 0.1,
+   "adj_net_diff": -0.5,
+   "net_last10_diff": 0.9,
+   "elo_diff": 94.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 2020.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 105.0,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600376",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T01:00:00Z",
+  "arena": "FedExForum",
+  "label": "",
+  "home": "MEM",
+  "away": "MIA",
+  "neutral": false,
+  "pred_margin": 0.7,
+  "pred_total": 224.4,
+  "home_win_prob": 0.525,
+  "home_spread": -0.7,
+  "model_margin_pre_injury": 1.7,
+  "model_total_pre_injury": 225.2,
+  "proj_home_pts": 112.5,
+  "proj_away_pts": 111.8,
+  "injuries": {
+   "home": [
+    {
+     "player": "Ty Jerome",
+     "pid": 1629660,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 21.1,
+     "worth": 2.1,
+     "expected": 1.7
+    },
+    {
+     "player": "Richie Saunders",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "GG Jackson",
+     "pid": 1641713,
+     "status": "Out",
+     "reason": "Injury/Illness - Left5th Metatarsal Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cameron Boozer",
+     "pid": 1643409,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Medial Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Karim L\u00f3pez",
+     "pid": 1643510,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.4,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Pelle Larsson",
+     "pid": 1641796,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 27.0,
+     "worth": 0.8,
+     "expected": 0.6
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "pid": 203507,
+     "status": "Available",
+     "reason": "Injury/Illness - Left Toe Soreness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 24.1,
+     "worth": 3.1,
+     "expected": 0.0
+    },
+    {
+     "player": "Klay Thompson",
+     "pid": 202691,
+     "status": "Available",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 25.5,
+     "worth": 1.2,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 2.7,
+   "adj_net_diff": 2.5,
+   "net_last10_diff": -2.2,
+   "elo_diff": 18.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 778.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 104.2,
+   "injury_swing": -1.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600377",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T01:00:00Z",
+  "arena": "Smoothie King Center",
+  "label": "",
+  "home": "NOP",
+  "away": "NYK",
+  "neutral": false,
+  "pred_margin": -3.8,
+  "pred_total": 223.2,
+  "home_win_prob": 0.372,
+  "home_spread": 3.8,
+  "model_margin_pre_injury": -4.1,
+  "model_total_pre_injury": 223.0,
+  "proj_home_pts": 109.7,
+  "proj_away_pts": 113.5,
+  "injuries": {
+   "home": [],
+   "away": [
+    {
+     "player": "Miles McBride",
+     "pid": 1630540,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Athletic Pubalgia",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 12.9,
+     "worth": 0.1,
+     "expected": 0.1
+    },
+    {
+     "player": "OG Anunoby",
+     "pid": 1628384,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 13.0,
+     "worth": 0.4,
+     "expected": 0.1
+    },
+    {
+     "player": "Jordan Clarkson",
+     "pid": 203903,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Plantar Fasciitis",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.9,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -9.2,
+   "adj_net_diff": -8.6,
+   "net_last10_diff": -4.6,
+   "elo_diff": -189.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 510.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 100.4,
+   "injury_swing": 0.3
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600378",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T01:00:00Z",
+  "arena": "Paycom Center",
+  "label": "",
+  "home": "OKC",
+  "away": "SAC",
+  "neutral": false,
+  "pred_margin": 14.6,
+  "pred_total": 224.0,
+  "home_win_prob": 0.898,
+  "home_spread": -14.6,
+  "model_margin_pre_injury": 14.6,
+  "model_total_pre_injury": 224.0,
+  "proj_home_pts": 119.3,
+  "proj_away_pts": 104.7,
+  "injuries": {
+   "home": [
+    {
+     "player": "Chet Holmgren",
+     "pid": 1631096,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee/Injury Recovery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": []
+  },
+  "factors": {
+   "net_diff": 13.6,
+   "adj_net_diff": 12.4,
+   "net_last10_diff": 9.6,
+   "elo_diff": 352.0,
+   "home_rest": 2,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 2151.0,
+   "away_tz_change": 2,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 101.9,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600379",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T01:30:00Z",
+  "arena": "Toyota Center",
+  "label": "",
+  "home": "HOU",
+  "away": "MIL",
+  "neutral": false,
+  "pred_margin": 17.3,
+  "pred_total": 228.6,
+  "home_win_prob": 0.933,
+  "home_spread": -17.3,
+  "model_margin_pre_injury": 16.6,
+  "model_total_pre_injury": 228.5,
+  "proj_home_pts": 122.9,
+  "proj_away_pts": 105.7,
+  "injuries": {
+   "home": [],
+   "away": [
+    {
+     "player": "Kyle Kuzma",
+     "pid": 1628398,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Adductorsoreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 21.2,
+     "worth": 0.7,
+     "expected": 0.6
+    },
+    {
+     "player": "Kasparas Jaku\u010dionis",
+     "pid": 1642857,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.6,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Myles Turner",
+     "pid": 1626167,
+     "status": "Out",
+     "reason": "Injury/Illness - Right MCLSprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 10.9,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Gary Trent Jr.",
+     "pid": 1629018,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Adductorsoreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.8,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Bogoljub Markovi\u0107",
+     "pid": 1642881,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kam Jones",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 16.6,
+   "adj_net_diff": 15.7,
+   "net_last10_diff": 16.7,
+   "elo_diff": 391.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 365.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 100.5,
+   "injury_swing": 0.6
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600380",
+  "date": "2026-12-16",
+  "tipoff_utc": "2026-12-17T02:30:00Z",
+  "arena": "Target Center",
+  "label": "",
+  "home": "MIN",
+  "away": "LAL",
+  "neutral": false,
+  "pred_margin": 1.4,
+  "pred_total": 221.2,
+  "home_win_prob": 0.547,
+  "home_spread": -1.4,
+  "model_margin_pre_injury": 3.3,
+  "model_total_pre_injury": 221.8,
+  "proj_home_pts": 111.3,
+  "proj_away_pts": 109.9,
+  "injuries": {
+   "home": [
+    {
+     "player": "Terrence Shannon Jr",
+     "pid": 1630545,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Wrist Contusion",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 27.9,
+     "worth": 1.7,
+     "expected": 1.4
+    },
+    {
+     "player": "Joan Beringer",
+     "pid": 1642866,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Knee Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 18.0,
+     "worth": 1.3,
+     "expected": 0.4
+    },
+    {
+     "player": "Rocco Zikarsky",
+     "pid": 1642911,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Anthony Edwards",
+     "pid": 1630162,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Arthroscopy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Achilles Tendon Repair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jaylen Clark",
+     "pid": 1641740,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "pid": 1630163,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 7.4,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": []
+  },
+  "factors": {
+   "net_diff": 2.6,
+   "adj_net_diff": 2.6,
+   "net_last10_diff": 4.1,
+   "elo_diff": 83.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 2450.0,
+   "away_tz_change": 2,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 103.0,
+   "injury_swing": -1.9
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600381",
+  "date": "2026-12-17",
+  "tipoff_utc": "2026-12-18T00:00:00Z",
+  "arena": "Gainbridge Fieldhouse",
+  "label": "",
+  "home": "IND",
+  "away": "POR",
+  "neutral": false,
+  "pred_margin": -2.0,
+  "pred_total": 226.6,
+  "home_win_prob": 0.432,
+  "home_spread": 2.0,
+  "model_margin_pre_injury": -2.7,
+  "model_total_pre_injury": 226.8,
+  "proj_home_pts": 112.3,
+  "proj_away_pts": 114.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Johnny Furphy",
+     "pid": null,
+     "status": "Out",
+     "reason": "Returnto Competition Reconditioning",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tyrese Haliburton",
+     "pid": 1630169,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Calf Tightness/Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 7.9,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Quenton Jackson",
+     "pid": 1631245,
+     "status": "Out",
+     "reason": "Injury/Illness - Left5th Metatarsal Fracture (Jones Fracture)",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 11.4,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ben Sheppard",
+     "pid": 1641767,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Meniscus Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Jrue Holiday",
+     "pid": 201950,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 23.1,
+     "worth": 1.1,
+     "expected": 0.9
+    },
+    {
+     "player": "Hansen Yang",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Shaedon Sharpe",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Meniscus Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Damian Lillard",
+     "pid": 203081,
+     "status": "Doubtful",
+     "reason": "Injury/Illness - Right Calf Injury Management",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 7.9,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "V\u00edt Krej\u010d\u00ed",
+     "pid": 1630249,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -4.9,
+   "adj_net_diff": -5.4,
+   "net_last10_diff": -0.6,
+   "elo_diff": -44.0,
+   "home_rest": 0,
+   "away_rest": 1,
+   "home_b2b": true,
+   "away_b2b": false,
+   "away_travel_km": 3027.0,
+   "away_tz_change": 3,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 104.1,
+   "injury_swing": 0.7
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600382",
+  "date": "2026-12-17",
+  "tipoff_utc": "2026-12-18T00:00:00Z",
+  "arena": "Xfinity Mobile Arena",
+  "label": "",
+  "home": "PHI",
+  "away": "DAL",
+  "neutral": false,
+  "pred_margin": 5.8,
+  "pred_total": 223.4,
+  "home_win_prob": 0.692,
+  "home_spread": -5.8,
+  "model_margin_pre_injury": 5.8,
+  "model_total_pre_injury": 223.4,
+  "proj_home_pts": 114.6,
+  "proj_away_pts": 108.8,
+  "injuries": {
+   "home": [
+    {
+     "player": "Ariel Hukporti",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Achilles Tendon Rupture/Tear",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Justin Edwards",
+     "pid": 1642348,
+     "status": "Available",
+     "reason": "-",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 7.1,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jaylen Brown",
+     "pid": 1627759,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hamstring Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 5.8,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": []
+  },
+  "factors": {
+   "net_diff": 0.7,
+   "adj_net_diff": 0.4,
+   "net_last10_diff": -3.5,
+   "elo_diff": 128.0,
+   "home_rest": 2,
+   "away_rest": 0,
+   "home_b2b": false,
+   "away_b2b": true,
+   "away_travel_km": 134.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 102.0,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600383",
+  "date": "2026-12-17",
+  "tipoff_utc": "2026-12-18T02:00:00Z",
+  "arena": "Ball Arena",
+  "label": "",
+  "home": "DEN",
+  "away": "ATL",
+  "neutral": false,
+  "pred_margin": 0.5,
+  "pred_total": 229.9,
+  "home_win_prob": 0.518,
+  "home_spread": -0.5,
+  "model_margin_pre_injury": 0.5,
+  "model_total_pre_injury": 229.6,
+  "proj_home_pts": 115.2,
+  "proj_away_pts": 114.7,
+  "injuries": {
+   "home": [
+    {
+     "player": "DaRon Holmes II",
+     "pid": 1641747,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.8,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Bryce Hopkins",
+     "pid": 1643624,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.1,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cam Whitmore",
+     "pid": 1641715,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.1,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Spencer Jones",
+     "pid": 1642461,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 8.8,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Jalen Wilson",
+     "pid": null,
+     "status": "Available",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Henri Veesaar",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Asa Newell",
+     "pid": 1642854,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Greattoesurgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "CJ McCollum",
+     "pid": 203468,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Calf Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Mouhamed Gueye",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Foot Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Luguentz Dort",
+     "pid": 1629652,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder ACjointsprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 21.4,
+     "worth": 0.1,
+     "expected": 0.0
+    },
+    {
+     "player": "Rafael Castro",
+     "pid": null,
+     "status": "Doubtful",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -2.3,
+   "adj_net_diff": -2.7,
+   "net_last10_diff": -8.3,
+   "elo_diff": 15.0,
+   "home_rest": 1,
+   "away_rest": 2,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 942.0,
+   "away_tz_change": 0,
+   "altitude": true,
+   "hca": 1.7,
+   "exp_pace": 104.5,
+   "injury_swing": -0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600384",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T00:00:00Z",
+  "arena": "Spectrum Center",
+  "label": "",
+  "home": "CHA",
+  "away": "OKC",
+  "neutral": false,
+  "pred_margin": -3.9,
+  "pred_total": 219.5,
+  "home_win_prob": 0.368,
+  "home_spread": 3.9,
+  "model_margin_pre_injury": -3.9,
+  "model_total_pre_injury": 219.5,
+  "proj_home_pts": 107.8,
+  "proj_away_pts": 111.7,
+  "injuries": {
+   "home": [
+    {
+     "player": "Kon Knueppel",
+     "pid": 1642851,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "PJ Hall",
+     "pid": 1641790,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kylan Boswell",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Michael Ajayi",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Chet Holmgren",
+     "pid": 1631096,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee/Injury Recovery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -8.1,
+   "adj_net_diff": -8.3,
+   "net_last10_diff": -3.6,
+   "elo_diff": -75.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1511.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 98.4,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600385",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T01:00:00Z",
+  "arena": "Kaseya Center",
+  "label": "",
+  "home": "MIA",
+  "away": "LAC",
+  "neutral": false,
+  "pred_margin": 8.0,
+  "pred_total": 231.9,
+  "home_win_prob": 0.756,
+  "home_spread": -8.0,
+  "model_margin_pre_injury": 8.8,
+  "model_total_pre_injury": 231.9,
+  "proj_home_pts": 119.9,
+  "proj_away_pts": 112.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Pelle Larsson",
+     "pid": 1641796,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 26.6,
+     "worth": 1.0,
+     "expected": 0.8
+    },
+    {
+     "player": "Giannis Antetokounmpo",
+     "pid": 203507,
+     "status": "Available",
+     "reason": "Injury/Illness - Left Toe Soreness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 27.6,
+     "worth": 4.1,
+     "expected": 0.0
+    },
+    {
+     "player": "Klay Thompson",
+     "pid": 202691,
+     "status": "Available",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 25.9,
+     "worth": 1.4,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Cam Christie",
+     "pid": 1642353,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.6,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Nick Martinelli",
+     "pid": 1643568,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jordan Miller",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Rotator Cuff Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "YanicKonan Niederhauser",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Bradley Beal",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 5.9,
+   "adj_net_diff": 4.7,
+   "net_last10_diff": 12.6,
+   "elo_diff": 217.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1052.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 103.7,
+   "injury_swing": -0.8
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600386",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T00:00:00Z",
+  "arena": "Capital One Arena",
+  "label": "",
+  "home": "WAS",
+  "away": "NYK",
+  "neutral": false,
+  "pred_margin": -5.1,
+  "pred_total": 219.7,
+  "home_win_prob": 0.33,
+  "home_spread": 5.1,
+  "model_margin_pre_injury": -5.4,
+  "model_total_pre_injury": 219.6,
+  "proj_home_pts": 107.3,
+  "proj_away_pts": 112.4,
+  "injuries": {
+   "home": [
+    {
+     "player": "Deandre Ayton",
+     "pid": 1629028,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 7.3,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Justin Champagnie",
+     "pid": 1630551,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Foot Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jamir Watkins",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Tristan Vukcevic",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hip Impingement",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Miles McBride",
+     "pid": 1630540,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Athletic Pubalgia",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 14.7,
+     "worth": 0.4,
+     "expected": 0.3
+    },
+    {
+     "player": "OG Anunoby",
+     "pid": 1628384,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 14.9,
+     "worth": 0.6,
+     "expected": 0.2
+    },
+    {
+     "player": "Jordan Clarkson",
+     "pid": 203903,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Plantar Fasciitis",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.0,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -10.1,
+   "adj_net_diff": -8.6,
+   "net_last10_diff": -3.6,
+   "elo_diff": -204.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1554.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 99.0,
+   "injury_swing": 0.4
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600387",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T00:30:00Z",
+  "arena": "TD Garden",
+  "label": "",
+  "home": "BOS",
+  "away": "UTA",
+  "neutral": false,
+  "pred_margin": 11.2,
+  "pred_total": 216.0,
+  "home_win_prob": 0.835,
+  "home_spread": -11.2,
+  "model_margin_pre_injury": 12.1,
+  "model_total_pre_injury": 216.6,
+  "proj_home_pts": 113.6,
+  "proj_away_pts": 102.4,
+  "injuries": {
+   "home": [
+    {
+     "player": "Paul George",
+     "pid": 202331,
+     "status": "Questionable",
+     "reason": "Rest",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 27.0,
+     "worth": 1.8,
+     "expected": 0.5
+    },
+    {
+     "player": "Neemias Queta",
+     "pid": 1629674,
+     "status": "Questionable",
+     "reason": "Rest",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 24.3,
+     "worth": 1.5,
+     "expected": 0.4
+    }
+   ],
+   "away": [
+    {
+     "player": "Kobe Bufkin",
+     "pid": 1641723,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.1,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Jonas Aidoo",
+     "pid": 1643265,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.1,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 12.3,
+   "adj_net_diff": 11.0,
+   "net_last10_diff": 4.4,
+   "elo_diff": 359.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1369.0,
+   "away_tz_change": 1,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 100.2,
+   "injury_swing": -0.9
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600388",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T00:30:00Z",
+  "arena": "Barclays Center",
+  "label": "",
+  "home": "BKN",
+  "away": "ORL",
+  "neutral": false,
+  "pred_margin": -4.7,
+  "pred_total": 215.8,
+  "home_win_prob": 0.341,
+  "home_spread": 4.7,
+  "model_margin_pre_injury": -4.3,
+  "model_total_pre_injury": 215.9,
+  "proj_home_pts": 105.6,
+  "proj_away_pts": 110.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Grant Nelson",
+     "pid": 1641761,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 16.4,
+     "worth": 0.5,
+     "expected": 0.4
+    },
+    {
+     "player": "Joshua Jefferson",
+     "pid": 1643538,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Trey Murphy III",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Trade Pending",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jordan Poole",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Trade Pending",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Drake Powell",
+     "pid": 1642962,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ben Saraf",
+     "pid": 1642879,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.3,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Nolan Traore",
+     "pid": 1642849,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Moritz Wagner",
+     "pid": 1629021,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.6,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Noah Penda",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Partiallytornhamstring",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Izaiyah Nelson",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankleinjuryrecovery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Alex Morales",
+     "pid": 1631457,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.4,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Jonathan Isaac",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Colin Castleton",
+     "pid": 1630658,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Paolo Banchero",
+     "pid": 1631094,
+     "status": "Out",
+     "reason": "Injury/Illness - Right High Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -4.6,
+   "adj_net_diff": -4.6,
+   "net_last10_diff": -5.9,
+   "elo_diff": -79.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1510.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 99.0,
+   "injury_swing": -0.5
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600389",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T00:30:00Z",
+  "arena": "Little Caesars Arena",
+  "label": "",
+  "home": "DET",
+  "away": "CLE",
+  "neutral": false,
+  "pred_margin": 7.5,
+  "pred_total": 217.9,
+  "home_win_prob": 0.744,
+  "home_spread": -7.5,
+  "model_margin_pre_injury": 9.1,
+  "model_total_pre_injury": 218.4,
+  "proj_home_pts": 112.7,
+  "proj_away_pts": 105.2,
+  "injuries": {
+   "home": [
+    {
+     "player": "Paul Reed",
+     "pid": 1630194,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 15.7,
+     "worth": 1.4,
+     "expected": 1.1
+    },
+    {
+     "player": "Javonte Green",
+     "pid": 1629750,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Adductor Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 14.9,
+     "worth": 0.6,
+     "expected": 0.5
+    },
+    {
+     "player": "Taurean Prince",
+     "pid": 1627752,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Arthroscopy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Ugonna Onyenso",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jalen Duren",
+     "pid": 1631105,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain,Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cade Cunningham",
+     "pid": 1630595,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Tendinopathy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Ernest Udeh Jr.",
+     "pid": 1643640,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.5,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Nae'Qwan Tomlin",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Low Back Stress Reaction",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Meleek Thomas",
+     "pid": 1643509,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 14.7,
+     "worth": 0.4,
+     "expected": 0.0
+    },
+    {
+     "player": "Khalifa Diop",
+     "pid": 1631215,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.3,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Craig Porter Jr.",
+     "pid": 1641854,
+     "status": "Available",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 1.7,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 6.7,
+   "adj_net_diff": 7.1,
+   "net_last10_diff": 14.1,
+   "elo_diff": 222.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1542.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 100.7,
+   "injury_swing": -1.6
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600390",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T00:00:00Z",
+  "arena": "Scotiabank Arena",
+  "label": "",
+  "home": "TOR",
+  "away": "GSW",
+  "neutral": false,
+  "pred_margin": 5.4,
+  "pred_total": 219.8,
+  "home_win_prob": 0.68,
+  "home_spread": -5.4,
+  "model_margin_pre_injury": 5.3,
+  "model_total_pre_injury": 219.6,
+  "proj_home_pts": 112.6,
+  "proj_away_pts": 107.2,
+  "injuries": {
+   "home": [
+    {
+     "player": "Collin Murray-Boyles",
+     "pid": 1642867,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Shin/Tibia Contusion",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 20.0,
+     "worth": 1.3,
+     "expected": 0.4
+    },
+    {
+     "player": "Jaden Bradley",
+     "pid": 1643558,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.9,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Trayce Jackson-Davis",
+     "pid": 1631218,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 4.4,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kawhi Leonard",
+     "pid": 202695,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kevin McCullar Jr.",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Malachi Smith",
+     "pid": 1641869,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.3,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Charles Bassey",
+     "pid": 1629646,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Quadriceps Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 22.1,
+     "worth": 1.4,
+     "expected": 0.4
+    },
+    {
+     "player": "Draymond Green",
+     "pid": 203110,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Shoulder Impingement",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 22.3,
+     "worth": 0.3,
+     "expected": 0.3
+    },
+    {
+     "player": "Kristaps Porzingis",
+     "pid": null,
+     "status": "Out",
+     "reason": "Not With Team",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Moses Moody",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Patellar Tendon Repair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "De'Anthony Melton",
+     "pid": 1629001,
+     "status": "Probable",
+     "reason": "Injury/Illness - Right Low Back Tightness",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 22.4,
+     "worth": 0.8,
+     "expected": 0.0
+    },
+    {
+     "player": "Jimmy Butler III",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 1.1,
+   "adj_net_diff": 1.2,
+   "net_last10_diff": 7.3,
+   "elo_diff": 96.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 709.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 100.4,
+   "injury_swing": 0.1
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600391",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T01:00:00Z",
+  "arena": "FedExForum",
+  "label": "",
+  "home": "MEM",
+  "away": "HOU",
+  "neutral": false,
+  "pred_margin": -3.9,
+  "pred_total": 217.4,
+  "home_win_prob": 0.368,
+  "home_spread": 3.9,
+  "model_margin_pre_injury": -2.2,
+  "model_total_pre_injury": 218.3,
+  "proj_home_pts": 106.7,
+  "proj_away_pts": 110.6,
+  "injuries": {
+   "home": [
+    {
+     "player": "Ty Jerome",
+     "pid": 1629660,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 20.1,
+     "worth": 2.1,
+     "expected": 1.7
+    },
+    {
+     "player": "Richie Saunders",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "GG Jackson",
+     "pid": 1641713,
+     "status": "Out",
+     "reason": "Injury/Illness - Left5th Metatarsal Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cameron Boozer",
+     "pid": 1643409,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Medial Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Karim L\u00f3pez",
+     "pid": 1643510,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.5,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": []
+  },
+  "factors": {
+   "net_diff": -2.9,
+   "adj_net_diff": -3.4,
+   "net_last10_diff": -4.4,
+   "elo_diff": -69.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 779.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 100.0,
+   "injury_swing": -1.7
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600392",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T01:00:00Z",
+  "arena": "Fiserv Forum",
+  "label": "",
+  "home": "MIL",
+  "away": "PHX",
+  "neutral": false,
+  "pred_margin": -5.5,
+  "pred_total": 227.0,
+  "home_win_prob": 0.315,
+  "home_spread": 5.5,
+  "model_margin_pre_injury": -5.5,
+  "model_total_pre_injury": 227.0,
+  "proj_home_pts": 110.7,
+  "proj_away_pts": 116.3,
+  "injuries": {
+   "home": [
+    {
+     "player": "Kyle Kuzma",
+     "pid": 1628398,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Adductorsoreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 19.9,
+     "worth": 0.8,
+     "expected": 0.6
+    },
+    {
+     "player": "Kasparas Jaku\u010dionis",
+     "pid": 1642857,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Myles Turner",
+     "pid": 1626167,
+     "status": "Out",
+     "reason": "Injury/Illness - Right MCLSprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 8.8,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Gary Trent Jr.",
+     "pid": 1629018,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Adductorsoreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.5,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Bogoljub Markovi\u0107",
+     "pid": 1642881,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kam Jones",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Luke Kennard",
+     "pid": 1628379,
+     "status": "Doubtful",
+     "reason": "Injury/Illness - Cervical Thoracic Soreness",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 15.0,
+     "worth": 0.7,
+     "expected": 0.4
+    },
+    {
+     "player": "Mark Williams",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -7.2,
+   "adj_net_diff": -5.9,
+   "net_last10_diff": -6.5,
+   "elo_diff": -71.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 405.0,
+   "away_tz_change": -1,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 101.2,
+   "injury_swing": -0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600393",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T01:00:00Z",
+  "arena": "Target Center",
+  "label": "",
+  "home": "MIN",
+  "away": "LAL",
+  "neutral": false,
+  "pred_margin": 1.3,
+  "pred_total": 221.2,
+  "home_win_prob": 0.545,
+  "home_spread": -1.3,
+  "model_margin_pre_injury": 3.2,
+  "model_total_pre_injury": 221.9,
+  "proj_home_pts": 111.3,
+  "proj_away_pts": 110.0,
+  "injuries": {
+   "home": [
+    {
+     "player": "Terrence Shannon Jr",
+     "pid": 1630545,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Wrist Contusion",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 28.4,
+     "worth": 1.8,
+     "expected": 1.4
+    },
+    {
+     "player": "Joan Beringer",
+     "pid": 1642866,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Knee Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 17.9,
+     "worth": 1.1,
+     "expected": 0.3
+    },
+    {
+     "player": "Rocco Zikarsky",
+     "pid": 1642911,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Anthony Edwards",
+     "pid": 1630162,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Arthroscopy",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Donte DiVincenzo",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Achilles Tendon Repair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jaylen Clark",
+     "pid": 1641740,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "LaMelo Ball",
+     "pid": 1630163,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 4.1,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": []
+  },
+  "factors": {
+   "net_diff": 2.6,
+   "adj_net_diff": 2.6,
+   "net_last10_diff": 4.1,
+   "elo_diff": 83.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 0.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 103.0,
+   "injury_swing": -1.9
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600394",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T01:00:00Z",
+  "arena": "Smoothie King Center",
+  "label": "",
+  "home": "NOP",
+  "away": "SAC",
+  "neutral": false,
+  "pred_margin": 7.0,
+  "pred_total": 224.9,
+  "home_win_prob": 0.729,
+  "home_spread": -7.0,
+  "model_margin_pre_injury": 7.0,
+  "model_total_pre_injury": 224.9,
+  "proj_home_pts": 116.0,
+  "proj_away_pts": 108.9,
+  "injuries": {
+   "home": [],
+   "away": []
+  },
+  "factors": {
+   "net_diff": 4.9,
+   "adj_net_diff": 3.5,
+   "net_last10_diff": 5.8,
+   "elo_diff": 129.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 927.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 103.5,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600395",
+  "date": "2026-12-18",
+  "tipoff_utc": "2026-12-19T01:00:00Z",
+  "arena": "Frost Bank Center",
+  "label": "",
+  "home": "SAS",
+  "away": "CHI",
+  "neutral": false,
+  "pred_margin": 10.9,
+  "pred_total": 227.1,
+  "home_win_prob": 0.828,
+  "home_spread": -10.9,
+  "model_margin_pre_injury": 14.8,
+  "model_total_pre_injury": 228.9,
+  "proj_home_pts": 119.0,
+  "proj_away_pts": 108.1,
+  "injuries": {
+   "home": [
+    {
+     "player": "De'Aaron Fox",
+     "pid": 1628368,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Soreness",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 27.0,
+     "worth": 1.9,
+     "expected": 1.5
+    },
+    {
+     "player": "Victor Wembanyama",
+     "pid": 1641705,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Hip Contusion",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 29.6,
+     "worth": 4.7,
+     "expected": 1.4
+    },
+    {
+     "player": "Keldon Johnson",
+     "pid": 1629640,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 21.3,
+     "worth": 1.1,
+     "expected": 0.9
+    },
+    {
+     "player": "Dylan Harper",
+     "pid": 1642844,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Right Ankle Soreness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 17.9,
+     "worth": 1.7,
+     "expected": 0.5
+    },
+    {
+     "player": "Tobias Harris",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Calf Strain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Jayden Quaintance",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Knee Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Leonard Miller",
+     "pid": 1631159,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 3.0,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Tobe Awaka",
+     "pid": 1643591,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Norman Powell",
+     "pid": 1626181,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Injury",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 3.7,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 13.7,
+   "adj_net_diff": 12.6,
+   "net_last10_diff": 8.9,
+   "elo_diff": 387.0,
+   "home_rest": 1,
+   "away_rest": 1,
+   "home_b2b": false,
+   "away_b2b": false,
+   "away_travel_km": 1689.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 103.9,
+   "injury_swing": -3.9
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600396",
+  "date": "2026-12-19",
+  "tipoff_utc": "2026-12-19T23:00:00Z",
+  "arena": "Spectrum Center",
+  "label": "",
+  "home": "CHA",
+  "away": "POR",
+  "neutral": false,
+  "pred_margin": -4.6,
+  "pred_total": 216.3,
+  "home_win_prob": 0.345,
+  "home_spread": 4.6,
+  "model_margin_pre_injury": -5.6,
+  "model_total_pre_injury": 216.8,
+  "proj_home_pts": 105.9,
+  "proj_away_pts": 110.5,
+  "injuries": {
+   "home": [
+    {
+     "player": "Kon Knueppel",
+     "pid": 1642851,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Hamstring Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "PJ Hall",
+     "pid": 1641790,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Kylan Boswell",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Michael Ajayi",
+     "pid": null,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Jrue Holiday",
+     "pid": 201950,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 22.4,
+     "worth": 1.1,
+     "expected": 0.9
+    },
+    {
+     "player": "Hansen Yang",
+     "pid": null,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Left Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Shaedon Sharpe",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Meniscus Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Damian Lillard",
+     "pid": 203081,
+     "status": "Doubtful",
+     "reason": "Injury/Illness - Right Calf Injury Management",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 4.9,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "V\u00edt Krej\u010d\u00ed",
+     "pid": 1630249,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankle Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": -7.3,
+   "adj_net_diff": -8.4,
+   "net_last10_diff": -5.5,
+   "elo_diff": -45.0,
+   "home_rest": 0,
+   "away_rest": 1,
+   "home_b2b": true,
+   "away_b2b": false,
+   "away_travel_km": 689.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 99.8,
+   "injury_swing": 1.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600397",
+  "date": "2026-12-19",
+  "tipoff_utc": "2026-12-20T00:00:00Z",
+  "arena": "State Farm Arena",
+  "label": "",
+  "home": "ATL",
+  "away": "ORL",
+  "neutral": false,
+  "pred_margin": 4.4,
+  "pred_total": 216.1,
+  "home_win_prob": 0.65,
+  "home_spread": -4.4,
+  "model_margin_pre_injury": 5.1,
+  "model_total_pre_injury": 216.1,
+  "proj_home_pts": 110.3,
+  "proj_away_pts": 105.9,
+  "injuries": {
+   "home": [
+    {
+     "player": "Luguentz Dort",
+     "pid": 1629652,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Shoulder ACjointsprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 21.1,
+     "worth": 0.8,
+     "expected": 0.7
+    },
+    {
+     "player": "Jalen Wilson",
+     "pid": null,
+     "status": "Available",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.0,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Henri Veesaar",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right ACLRepair/Surgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Asa Newell",
+     "pid": 1642854,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Greattoesurgery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "CJ McCollum",
+     "pid": 203468,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Calf Strain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Mouhamed Gueye",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Foot Fracture",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Rafael Castro",
+     "pid": null,
+     "status": "Doubtful",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.6,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": [
+    {
+     "player": "Noah Penda",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Partiallytornhamstring",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Izaiyah Nelson",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Ankleinjuryrecovery",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Alex Morales",
+     "pid": 1631457,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.8,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Jonathan Isaac",
+     "pid": null,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Knee Injury Management",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Colin Castleton",
+     "pid": 1630658,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Paolo Banchero",
+     "pid": 1631094,
+     "status": "Out",
+     "reason": "Injury/Illness - Right High Ankle Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 3.0,
+   "adj_net_diff": 3.4,
+   "net_last10_diff": 2.6,
+   "elo_diff": 117.0,
+   "home_rest": 1,
+   "away_rest": 0,
+   "home_b2b": false,
+   "away_b2b": true,
+   "away_travel_km": 1200.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.7,
+   "exp_pace": 102.2,
+   "injury_swing": -0.7
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600398",
+  "date": "2026-12-19",
+  "tipoff_utc": "2026-12-20T01:00:00Z",
+  "arena": "American Airlines Center",
+  "label": "",
+  "home": "DAL",
+  "away": "CHI",
+  "neutral": false,
+  "pred_margin": 9.2,
+  "pred_total": 228.2,
+  "home_win_prob": 0.789,
+  "home_spread": -9.2,
+  "model_margin_pre_injury": 9.2,
+  "model_total_pre_injury": 228.2,
+  "proj_home_pts": 118.7,
+  "proj_away_pts": 109.5,
+  "injuries": {
+   "home": [],
+   "away": [
+    {
+     "player": "Leonard Miller",
+     "pid": 1631159,
+     "status": "Questionable",
+     "reason": "Injury/Illness - Illness",
+     "source": "carried",
+     "p_out": 0.3,
+     "exp_min": 3.5,
+     "worth": -0.0,
+     "expected": -0.0
+    },
+    {
+     "player": "Tobe Awaka",
+     "pid": 1643591,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.0,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Norman Powell",
+     "pid": 1626181,
+     "status": "Out",
+     "reason": "Injury/Illness - Right Hamstring Injury",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 4.3,
+     "worth": -0.0,
+     "expected": -0.0
+    }
+   ]
+  },
+  "factors": {
+   "net_diff": 4.3,
+   "adj_net_diff": 4.6,
+   "net_last10_diff": 0.3,
+   "elo_diff": 162.0,
+   "home_rest": 1,
+   "away_rest": 0,
+   "home_b2b": false,
+   "away_b2b": true,
+   "away_travel_km": 405.0,
+   "away_tz_change": 0,
+   "altitude": false,
+   "hca": 1.6,
+   "exp_pace": 105.0,
+   "injury_swing": 0.0
+  },
+  "market": null
+ },
+ {
+  "game_id": "0022600399",
+  "date": "2026-12-19",
+  "tipoff_utc": "2026-12-20T02:00:00Z",
+  "arena": "Ball Arena",
+  "label": "",
+  "home": "DEN",
+  "away": "LAL",
+  "neutral": false,
+  "pred_margin": 0.6,
+  "pred_total": 230.4,
+  "home_win_prob": 0.521,
+  "home_spread": -0.6,
+  "model_margin_pre_injury": 0.6,
+  "model_total_pre_injury": 230.4,
+  "proj_home_pts": 115.5,
+  "proj_away_pts": 114.9,
+  "injuries": {
+   "home": [
+    {
+     "player": "DaRon Holmes II",
+     "pid": 1641747,
+     "status": "Out",
+     "reason": "G League - On Assignment",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 0.9,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Bryce Hopkins",
+     "pid": 1643624,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 2.4,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Cam Whitmore",
+     "pid": 1641715,
+     "status": "Out",
+     "reason": "G League - Two-Way",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 1.3,
+     "worth": 0.0,
+     "expected": 0.0
+    },
+    {
+     "player": "Spencer Jones",
+     "pid": 1642461,
+     "status": "Out",
+     "reason": "Injury/Illness - Left Thumb Sprain",
+     "source": "carried",
+     "p_out": 0.8,
+     "exp_min": 7.1,
+     "worth": 0.0,
+     "expected": 0.0
+    }
+   ],
+   "away": []
+  },
+  "factors": {
+   "net_diff": -4.1,
+   "adj_net_diff": -4.0,
+   "net_last10_diff": -5.9,
+   "elo_diff": -24.0,
+   "home_rest": 1,
+   "away_rest": 0,
+   "home_b2b": false,
+   "away_b2b": true,
+   "away_travel_km": 1124.0,
+   "away_tz_change": -1,
+   "altitude": true,
+   "hca": 1.6,
+   "exp_pace": 102.6,
+   "injury_swing": 0.0
+  },
+  "market": null
+ }
+]
