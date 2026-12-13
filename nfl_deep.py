@@ -52,34 +52,41 @@ def player_usage(p):
         l4 = set(gids[-4:])
         pa = x[x.pass_attempt == 1]
         ru = x[x.rush_attempt == 1]
-        qb = x[x.pass_attempt == 1].passer_player_name.value_counts()
-        rows = {}
-        for nm, a in pa.dropna(subset=["receiver_player_name"]).groupby("receiver_player_name"):
-            rows.setdefault(nm, {})["tg"] = a
-        for nm, a in ru.dropna(subset=["rusher_player_name"]).groupby("rusher_player_name"):
-            rows.setdefault(nm, {})["ru"] = a
+        rows, names = {}, {}
+        for pid, a in pa.dropna(subset=["receiver_player_id"]).groupby("receiver_player_id"):
+            rows.setdefault(pid, {})["tg"] = a; names[pid] = a.receiver_player_name.mode().iat[0]
+        for pid, a in ru.dropna(subset=["rusher_player_id"]).groupby("rusher_player_id"):
+            rows.setdefault(pid, {})["ru"] = a; names.setdefault(pid, a.rusher_player_name.mode().iat[0])
         td_team = int(x.touchdown.fillna(0).sum())
         pl_out = []
-        for nm, v in rows.items():
+        for pid, v in rows.items():
+            nm = names[pid]
             tg, rs = v.get("tg", pa.iloc[:0]), v.get("ru", ru.iloc[:0])
             if len(tg) + len(rs) < 12:
                 continue
+            first = min(pd.concat([tg.game_id, rs.game_id]))   # mid-season arrivals: count only games since they joined
+            pa_s, ru_s = pa[pa.game_id >= first], ru[ru.game_id >= first]
             tg4, rs4 = tg[tg.game_id.isin(l4)], rs[rs.game_id.isin(l4)]
             pa4, ru4 = pa[pa.game_id.isin(l4)], ru[ru.game_id.isin(l4)]
             tds = int(tg.pass_touchdown.fillna(0).sum() + rs.rush_touchdown.fillna(0).sum())
             pl_out.append({
-                "name": nm, "tg": len(tg), "ru": len(rs),
-                "tg_share": len(tg) / max(len(pa), 1), "tg_share4": len(tg4) / max(len(pa4), 1),
-                "ru_share": len(rs) / max(len(ru), 1), "ru_share4": len(rs4) / max(len(ru4), 1),
+                "id": pid, "name": nm, "tg": len(tg), "ru": len(rs),
+                "tg_share": len(tg) / max(len(pa_s), 1), "tg_share4": len(tg4) / max(len(pa4), 1),
+                "ru_share": len(rs) / max(len(ru_s), 1), "ru_share4": len(rs4) / max(len(ru4), 1),
                 "catch": tg.complete_pass.mean() if len(tg) else np.nan, "ypt": tg.yards_gained.mean() if len(tg) else np.nan,
                 "ypc": rs.yards_gained.mean() if len(rs) else np.nan, "epa": pd.concat([tg.epa, rs.epa]).mean(),
                 "td_share": tds / max(td_team, 1), "tds": tds, "games": int(pd.concat([tg.game_id, rs.game_id]).nunique()),
             })
-        qbn = qb.index[0] if len(qb) else None
-        q = pa[pa.passer_player_name == qbn] if qbn else pa.iloc[:0]
-        out[t] = {"players": pl_out, "qb": qbn, "qb_cmp": q.complete_pass.mean() if len(q) else np.nan,
-                  "qb_ypa": q.yards_gained.mean() if len(q) else np.nan, "qb_int": q.interception.mean() if len(q) else np.nan,
-                  "qb_epa": q.epa.mean() if len(q) else np.nan, "qb_scr": x[(x.passer_player_name == qbn) | (x.rusher_player_name == qbn)].qb_scramble.fillna(0).sum() / max(len(gids), 1) if qbn else 0}
+        qbs = pa[pa.game_id.isin(l4)].passer_player_id.value_counts().to_dict()
+        for k, n in pa.passer_player_id.value_counts().items():
+            qbs.setdefault(k, n / 100)
+        out[t] = {"players": pl_out, "qb_order": list(qbs.keys())}
+    qstat = {}
+    for pid, q in pl[pl.pass_attempt == 1].dropna(subset=["passer_player_id"]).groupby("passer_player_id"):
+        qstat[pid] = {"name": q.passer_player_name.mode().iat[0], "qb_cmp": q.complete_pass.mean(), "qb_ypa": q.yards_gained.mean(),
+                      "qb_int": q.interception.mean(), "qb_epa": q.epa.mean(), "n": len(q)}
+    for t in out:
+        out[t]["qstat"] = qstat
     lg = {"catch": pl[pl.pass_attempt == 1].complete_pass.mean(), "ypt": pl[pl.pass_attempt == 1].yards_gained.mean(),
           "ypc": pl[pl.rush_attempt == 1].yards_gained.mean(), "epa": pl.epa.mean()}
     return out, lg
@@ -104,6 +111,26 @@ def build(data, pbp_path, props_path=None):
         p[c] = pd.to_numeric(p[c], errors="coerce")
     off_dr, def_dr, lg_dr, drives_pg = team_drive_profile(p)
     usage, lg_u = player_usage(p)
+    raw = Path(pbp_path).parent
+    ros, inj, depth = {}, {}, {}
+    try:
+        rw = pd.read_csv(raw / f"roster_weekly_{p.season.max()}.csv", low_memory=False).sort_values("week")
+        for r_ in rw.drop_duplicates("gsis_id", keep="last").itertuples():
+            ros[r_.gsis_id] = (r_.team, r_.status, r_.full_name)
+        ij = pd.read_csv(raw / f"injuries_{p.season.max()}.csv", low_memory=False)
+        ij = ij[ij.week == ij.week.max()]
+        inj = {r_.gsis_id: r_.report_status for r_ in ij.itertuples() if isinstance(r_.report_status, str)}
+        dc = pd.read_csv(raw / f"depth_charts_{p.season.max()}.csv", low_memory=False)
+        dc = dc[(dc.pos_abb == "QB")]
+        dc = dc[dc.dt == dc.groupby("team").dt.transform("max")].sort_values("pos_rank")
+        depth = dc.drop_duplicates("team").set_index("team").gsis_id.to_dict()
+    except Exception as e:
+        print("deep: roster/injury files unavailable:", e)
+    def active(pid, t):
+        if not ros:
+            return True
+        x = ros.get(pid)
+        return bool(x) and x[0] == t and x[1] == "ACT" and inj.get(pid) != "Out"
     h1 = half_share(p)
     DT, PB = data.get("details") or {}, data.get("playbook") or {}
     props = {}
@@ -183,6 +210,11 @@ def build(data, pbp_path, props_path=None):
             att = T[t]["dropbacks"] * 0.91
             pass_td = T[t]["drives"]["td"] * ((v(t, "off", "pass_td") or 1) / max((v(t, "off", "pass_td") or 1) + (v(t, "off", "rush_td") or 1), 0.1))
             team_td = T[t]["drives"]["td"]
+            qid = next((q for q in U["qb_order"] if active(q, t)), None) or (depth.get(t) if depth.get(t) and active(depth.get(t), t) else None)
+            Q = dict(U["qstat"].get(qid) or {"qb_cmp": np.nan, "qb_ypa": np.nan, "qb_int": np.nan, "qb_epa": np.nan})
+            Q.setdefault("name", ros.get(qid, (None, None, None))[2] if qid else None)
+            U = {**U, **Q, "qb": Q.get("name") if qid else None}
+            U["players"] = [z for z in U["players"] if z["id"] != qid and active(z["id"], t)]
             if U["qb"]:
                 cmp = float(np.clip((U["qb_cmp"] if not np.isnan(U["qb_cmp"]) else .64) * opp_cmp, .45, .8))
                 ypa = (U["qb_ypa"] if not np.isnan(U["qb_ypa"]) else 7) * opp_ypa
@@ -223,6 +255,9 @@ def build(data, pbp_path, props_path=None):
                     tag, why = "Reduced role", f"last 4 games: {pl['tg_share4']:.0%} of targets (season {pl['tg_share']:.0%})" if d_t <= -0.05 else f"last 4 games: {pl['ru_share4']:.0%} of carries (season {pl['ru_share']:.0%})"
                 elif pl["epa"] < L["epa"] - 0.12 and pl["tg"] + pl["ru"] >= 30:
                     tag, why = "Inefficient", f"EPA per touch {pl['epa']:+.2f} vs league {L['epa']:+.2f}"
+                st_ = inj.get(pl["id"])
+                if st_ in ("Questionable", "Doubtful"):
+                    why = (why + "; " if why else "") + f"listed {st_} this week"
                 players.append({"name": pl["name"], "team": g["away"]["abbr"] if t == a else g["home"]["abbr"], "pos": "RB" if pl["ru"] > pl["tg"] else "WR/TE",
                                 "proj": proj, "eff": r(pl["epa"], 3), "tag": tag, "why": why})
         # leans vs posted lines (match "J.Cook" style names on last name + first initial)
