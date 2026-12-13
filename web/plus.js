@@ -51,13 +51,21 @@
     const groups = [...new Set(D.stats.map(s => s.group))];
     const sideTxt = {off: "Offense", def: "Defense (what they allow)", mu: "Matchup"};
     const n = D.n_teams;
-    const cell = (v, rk, best, col, neutral) => `<td class="${best ? "best" : ""}"><b>${v}</b><span class="rk" style="${!neutral && rk && rk <= 8 ? `color:${col}` : ""}">${rk ? rk + (rk === 1 ? "st" : rk === 2 ? "nd" : rk === 3 ? "rd" : "th") : ""}</span></td>`;
+    const tier = rk => rk <= 5 ? "r1" : rk <= 10 ? "r2" : rk <= 22 ? "r3" : rk <= 27 ? "r4" : "r5";
+    const cell = (v, rk, best, col, neutral) => `<td class="${best ? "best" : ""}"><b>${v}</b>${rk ? `<span class="rk ${neutral ? "rn" : tier(rk)}">${rk}${rk % 10 === 1 && rk !== 11 ? "st" : rk % 10 === 2 && rk !== 12 ? "nd" : rk % 10 === 3 && rk !== 13 ? "rd" : "th"}</span>` : ""}</td>`;
+    const edge = (o, d, oab, dab, neutral) => {
+      if (neutral || !o[1] || !d[1]) return `<td class="eg"></td>`;
+      const diff = d[1] - o[1], m = Math.abs(diff);
+      if (m < 6) return `<td class="eg"><span class="eg0">Even</span></td>`;
+      const who = diff > 0 ? `${oab} O` : `${dab} D`;
+      return `<td class="eg"><span class="${diff > 0 ? "ego" : "egd"} ${m >= 16 ? "egb" : ""}">${diff > 0 ? "▲" : "▼"} ${who} +${m}</span></td>`;
+    };
     let head, rows;
     if (DTL.side === "mu") {
-      head = `<tr><th>Stat</th><th>${H(g.away.abbr)} offense</th><th>${H(g.home.abbr)} defense</th><th>${H(g.home.abbr)} offense</th><th>${H(g.away.abbr)} defense</th></tr>`;
+      head = `<tr><th>Stat</th><th>${H(g.away.abbr)} offense</th><th>${H(g.home.abbr)} defense</th><th>Edge</th><th class="sep">${H(g.home.abbr)} offense</th><th>${H(g.away.abbr)} defense</th><th>Edge</th></tr>`;
       rows = D.stats.filter(s => s.group === DTL.grp).map(s => {
         const ao = A.off[s.k], hd = B.def[s.k], ho = B.off[s.k], ad = A.def[s.k];
-        return `<tr><td class="lb">${H(s.label.replace(/^Sacks per game/, "Sacks (taken by O / made by D)").replace(/^Turnovers per game/, "Turnovers (given by O / forced by D)"))}</td>${cell(fmtv(ao[0], s.fmt), ao[1], false, ca, s.dir == null)}${cell(fmtv(hd[0], s.fmt), hd[1], false, ch, s.dir == null)}${cell(fmtv(ho[0], s.fmt), ho[1], false, ch, s.dir == null)}${cell(fmtv(ad[0], s.fmt), ad[1], false, ca, s.dir == null)}</tr>`;
+        return `<tr><td class="lb">${H(s.label.replace(/^Sacks per game/, "Sacks (taken by O / made by D)").replace(/^Turnovers per game/, "Turnovers (given by O / forced by D)"))}</td>${cell(fmtv(ao[0], s.fmt), ao[1], false, ca, s.dir == null)}${cell(fmtv(hd[0], s.fmt), hd[1], false, ch, s.dir == null)}${edge(ao, hd, g.away.abbr, g.home.abbr, s.dir == null)}${cell(fmtv(ho[0], s.fmt), ho[1], false, ch, s.dir == null).replace('<td class="', '<td class="sep ')}${cell(fmtv(ad[0], s.fmt), ad[1], false, ca, s.dir == null)}${edge(ho, ad, g.home.abbr, g.away.abbr, s.dir == null)}</tr>`;
       }).join("");
     } else {
       head = `<tr><th>Stat</th><th><i style="background:${ca}"></i>${H(g.away.abbr)}</th><th><i style="background:${ch}"></i>${H(g.home.abbr)}</th></tr>`;
@@ -69,7 +77,7 @@
     return `<div class="dtl-bar"><div class="seg">${["off", "def", "mu"].map(k => `<button data-side="${k}" class="${DTL.side === k ? "on" : ""}">${sideTxt[k]}</button>`).join("")}</div>
       <div class="seg">${groups.map(k => `<button data-grp="${k}" class="${DTL.grp === k ? "on" : ""}">${k}</button>`).join("")}</div></div>
       <div class="dtl-tw"><table class="dtl-t"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
-      <div class="micro muted" style="margin-top:8px">${D.season} regular season through week ${D.games_through}, from nflverse play-by-play. Ranks are 1st (best) to ${n}th among ${n} teams; for neutral stats like plays per game or pass rate, 1st means the most. Defense columns are what a team allows its opponents. The better rank is shaded.${DTL.grp === "Tackles" ? " Offense tackles are the tackles a team's defense makes; defense tackles are its opponents'." : ""}</div>`;
+      <div class="micro muted" style="margin-top:8px">${D.season} regular season through week ${D.games_through}, from nflverse play-by-play. Ranks are 1st (best) to ${n}th among ${n} teams; for neutral stats like plays per game or pass rate, 1st means the most. Defense columns are what a team allows its opponents. Rank colors: <span class="rk r1">1–5</span> <span class="rk r2">6–10</span> <span class="rk r3">11–22</span> <span class="rk r4">23–27</span> <span class="rk r5">28–32</span>. ${DTL.side === "mu" ? "Edge compares an offense's rank with the defense it faces: ▲ offense advantage, ▼ defense advantage, by how many ranks (bold at 16+); within 5 ranks is Even." : "The better rank is shaded."}${DTL.grp === "Tackles" ? " Offense tackles are the tackles a team's defense makes; defense tackles are its opponents'." : ""}</div>`;
   }
   function openDetails() {
     let ov = document.getElementById("dtl-ov");
