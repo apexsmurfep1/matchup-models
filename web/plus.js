@@ -67,8 +67,21 @@
     let html = f(g, ...rest), i = 0;
     const logo = t => t.logo ? `<img class="tlogo" src="${H(t.logo)}" alt="${H(t.abbr)}">` : null;
     html = html.replace(/<svg class="(jersey|helmet)"[\s\S]*?<\/svg>/g, m => { const t = i++ === 0 ? g.away : g.home; return logo(t) || m; });
-    return html + focus(g);
+    return html + focus(g) + conditions(g);
   });
+  // ---------- weather + home/away ----------
+  function conditions(g) {
+    const w = g.weather, ha = g.ha;
+    if (!w && !ha) return "";
+    const rec = r => `${r.w}-${r.l}${r.t ? "-" + r.t : ""}`;
+    const line = (t, r, where, col) => r ? `<div class="har"><span class="hat" style="border-color:${col}">${H(t.abbr)} ${where}</span><span><b>${rec(r)}</b></span><span>${r.pf.toFixed(1)} – ${r.pa.toFixed(1)}</span><span>${r.pf - r.pa >= 0 ? "+" : ""}${(r.pf - r.pa).toFixed(1)}</span><span>${r.ats_w}-${r.ats_l}</span></div>` : "";
+    const ca = (g.away.colors || [])[0] || "#888", ch = (g.home.colors || [])[0] || "#888";
+    const wx = w ? (w.indoor ? `<div class="wxv">Indoors</div><div class="wxs">${H(w.venue || "")} · weather won't be a factor</div>`
+      : `<div class="wxv">${w.temp != null ? w.temp + "°F" : "–"}<span>${H(w.text || "")}</span></div><div class="wxs">${H(w.venue || "")} · forecast at kickoff</div>${w.note ? `<div class="wxn">${H(w.note)}</div>` : ""}`) : `<div class="wxs">No forecast posted yet.</div>`;
+    const sp = ha ? `<div class="hah"><span></span><span>Record</span><span>PF – PA</span><span>Margin</span><span>ATS</span></div>${line(g.away, ha.away.away, "on the road", ca)}${line(g.home, ha.home.home, "at home", ch)}
+      <div class="ham">Other side: ${H(g.away.abbr)} at home ${ha.away.home ? rec(ha.away.home) : "–"} · ${H(g.home.abbr)} on the road ${ha.home.away ? rec(ha.home.away) : "–"}</div>` : "";
+    return `<div class="card cond2"><div class="cwx"><div class="f2k">Weather</div>${wx}</div><div class="cha"><div class="f2k">Home / away this season</div>${sp}</div></div>`;
+  }
 
   // ---------- public meters ----------
   function meter(label, sides, row) {

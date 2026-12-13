@@ -140,6 +140,59 @@ def add_logos(sport, data):
                 t["logo"] = ESPN_LOGO.format(lg="ncaa", key=t["id"])
 
 
+def add_nfl_extras(data):
+    """Weather (ESPN forecast) and home/away splits (nflverse results) for each NFL game."""
+    import pandas as pd
+    path = Path(__file__).resolve().parent / "nfl-matchup" / "data_real" / "raw" / "games.csv"
+    games = data.get("games") or []
+    if not games:
+        return 0
+    season, week = games[0].get("season"), games[0].get("week")
+    esp = {"WSH": "WAS", "LAR": "LA"}
+    cn = lambda x: esp.get(x, x)
+    wx = {}
+    try:
+        sb = get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}")
+        for e in sb.get("events", []):
+            c = e["competitions"][0]
+            tm = {x["homeAway"]: esp.get(x["team"]["abbreviation"], x["team"]["abbreviation"]) for x in c["competitors"]}
+            w, v = e.get("weather") or {}, c.get("venue") or {}
+            wx[(tm.get("away"), tm.get("home"))] = {"text": w.get("displayValue"), "temp": w.get("temperature"),
+                                                     "indoor": bool(v.get("indoor")), "venue": v.get("fullName")}
+    except Exception as ex:
+        print("nfl weather unavailable:", ex)
+    ha, cold = {}, None
+    if path.exists():
+        g = pd.read_csv(path, low_memory=False)
+        g = g[(g.game_type == "REG") & g.home_score.notna()]
+        hist = g[(g.season >= 2021) & (g.roof.isin(["outdoors", "open"])) & g.temp.notna()]
+        tot = hist.home_score + hist.away_score
+        cold = {"cold_avg": round(float(tot[hist.temp <= 40].mean()), 1), "cold_n": int((hist.temp <= 40).sum()),
+                "warm_avg": round(float(tot[hist.temp > 40].mean()), 1)}
+        cur = g[g.season == season]
+        for side, opp in (("home", "away"), ("away", "home")):
+            for t, d in cur.groupby(f"{side}_team"):
+                pf, pa = d[f"{side}_score"], d[f"{opp}_score"]
+                mov = pf - pa
+                cover = (d.result - d.spread_line) * (1 if side == "home" else -1)
+                ha.setdefault(t, {})[side] = {"w": int((mov > 0).sum()), "l": int((mov < 0).sum()), "t": int((mov == 0).sum()),
+                                              "pf": round(float(pf.mean()), 1), "pa": round(float(pa.mean()), 1),
+                                              "ats_w": int((cover > 0).sum()), "ats_l": int((cover < 0).sum())}
+    n = 0
+    for gm in games:
+        a, h = cn(gm["away"]["abbr"]), cn(gm["home"]["abbr"])
+        w = wx.get((a, h))
+        if w:
+            w = dict(w)
+            if cold and not w["indoor"] and w.get("temp") is not None and w["temp"] <= 40:
+                w["note"] = f"Outdoor games at 40°F or colder since 2021 averaged {cold['cold_avg']} total points ({cold['cold_n']} games) vs {cold['warm_avg']} in warmer games."
+            gm["weather"] = w
+            n += 1
+        if a in ha and h in ha:
+            gm["ha"] = {"away": ha[a], "home": ha[h]}
+    return n
+
+
 def main():
     css, js = (WEB / "plus.css").read_text(), (WEB / "plus.js").read_text()
     block = f'<!--plus--><style id="plus-css">\n{css}</style><script id="plus-js">\n{js}</script><!--/plus-->'
@@ -154,6 +207,11 @@ def main():
         data = json.loads(s[i:j])
         add_logos(sport, data)
         n = add_splits(sport, data)
+        if sport == "nfl":
+            try:
+                print(f"nfl weather on {add_nfl_extras(data)} games")
+            except Exception as ex:
+                print("nfl extras failed:", ex)
         data.setdefault("meta", {})["public_fetched"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         s = s[:i] + json.dumps(data).replace("</", "<\\/") + s[j:]
         k = s.lower().rfind("</body>")
