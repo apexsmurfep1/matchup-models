@@ -140,6 +140,37 @@ def add_logos(sport, data):
                 t["logo"] = ESPN_LOGO.format(lg="ncaa", key=t["id"])
 
 
+def accu_hours(w):
+    """Hourly AccuWeather forecast from kickoff through the 4th quarter (needs ACCUWEATHER_KEY)."""
+    import os
+    key = os.environ.get("ACCUWEATHER_KEY")
+    if not key or not w.get("loc") or not w.get("kick"):
+        return None
+    url = f"https://dataservice.accuweather.com/forecasts/v1/hourly/72hour/{w['loc']}?details=true"
+    try:
+        if url not in _cache:
+            req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}", **UA})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                _cache[url] = json.load(r)
+        data = _cache[url]
+    except Exception as ex:
+        print("  accuweather failed:", w.get("venue"), ex)
+        return None
+    k = dt.datetime.fromisoformat(w["kick"].replace("Z", "+00:00"))
+    start = k.replace(minute=0, second=0, microsecond=0)
+    out, tags = [], ["Kickoff", "2nd qtr", "Halftime / 3rd", "4th qtr"]
+    for h in data:
+        t = dt.datetime.fromtimestamp(h["EpochDateTime"], dt.timezone.utc)
+        i = int((t - start).total_seconds() // 3600)
+        if 0 <= i < 4:
+            et = t.astimezone(dt.timezone(dt.timedelta(hours=-5)))
+            out.append({"t": et.strftime("%-I %p ET"), "tag": tags[i], "temp": round(h["Temperature"]["Value"]),
+                        "feel": round(h["RealFeelTemperature"]["Value"]), "wind": round(h["Wind"]["Speed"]["Value"]),
+                        "dir": h["Wind"]["Direction"].get("Localized", ""), "gust": round(h["WindGust"]["Speed"]["Value"]),
+                        "precip": h.get("PrecipitationProbability", 0), "phrase": h.get("IconPhrase", "")})
+    return out or None
+
+
 def add_nfl_extras(data):
     """Weather (ESPN forecast) and home/away splits (nflverse results) for each NFL game."""
     import pandas as pd
@@ -157,8 +188,11 @@ def add_nfl_extras(data):
             c = e["competitions"][0]
             tm = {x["homeAway"]: esp.get(x["team"]["abbreviation"], x["team"]["abbreviation"]) for x in c["competitors"]}
             w, v = e.get("weather") or {}, c.get("venue") or {}
+            href = ((w.get("link") or {}).get("href") or "")
+            m = re.search(r"/(\d+(?:_poi)?)\?", href) or re.search(r"/(\d+_poi)", href)
             wx[(tm.get("away"), tm.get("home"))] = {"text": w.get("displayValue"), "temp": w.get("temperature"),
-                                                     "indoor": bool(v.get("indoor")), "venue": v.get("fullName")}
+                                                     "indoor": bool(v.get("indoor")), "venue": v.get("fullName"),
+                                                     "loc": m.group(1) if m else None, "kick": e.get("date")}
     except Exception as ex:
         print("nfl weather unavailable:", ex)
     ha, cold = {}, None
@@ -169,6 +203,9 @@ def add_nfl_extras(data):
         tot = hist.home_score + hist.away_score
         cold = {"cold_avg": round(float(tot[hist.temp <= 40].mean()), 1), "cold_n": int((hist.temp <= 40).sum()),
                 "warm_avg": round(float(tot[hist.temp > 40].mean()), 1)}
+        wh = hist[hist.wind.notna()]
+        wt = wh.home_score + wh.away_score
+        cold["wind_avg"], cold["wind_n"], cold["calm_avg"] = round(float(wt[wh.wind >= 15].mean()), 1), int((wh.wind >= 15).sum()), round(float(wt[wh.wind < 15].mean()), 1)
         cur = g[g.season == season]
         for side, opp in (("home", "away"), ("away", "home")):
             for t, d in cur.groupby(f"{side}_team"):
@@ -184,6 +221,14 @@ def add_nfl_extras(data):
         w = wx.get((a, h))
         if w:
             w = dict(w)
+            hrs = accu_hours(w) if not w["indoor"] else None
+            w.pop("loc", None)
+            if hrs:
+                w["hours"], w["source"] = hrs, "AccuWeather hourly"
+                w["max_wind"], w["max_gust"] = max(h["wind"] for h in hrs), max(h["gust"] for h in hrs)
+                w["temp"] = hrs[0]["temp"]; w["text"] = hrs[0]["phrase"]
+                if cold and (w["max_gust"] >= 25 or w["max_wind"] >= 15):
+                    w["wind_note"] = f"Games with 15+ mph wind since 2021 averaged {cold['wind_avg']} total points ({cold['wind_n']} games) vs {cold['calm_avg']} in calmer games."
             if cold and not w["indoor"] and w.get("temp") is not None and w["temp"] <= 40:
                 w["note"] = f"Outdoor games at 40°F or colder since 2021 averaged {cold['cold_avg']} total points ({cold['cold_n']} games) vs {cold['warm_avg']} in warmer games."
             gm["weather"] = w

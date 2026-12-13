@@ -35,6 +35,7 @@ jobs:
       - name: Build models and site
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ACCUWEATHER_KEY: ${{ secrets.ACCUWEATHER_KEY }}
           VALIDATE: ${{ inputs.validate && '1' || '0' }}
         run: ./scripts/build_site.sh
       - name: Save data cache
