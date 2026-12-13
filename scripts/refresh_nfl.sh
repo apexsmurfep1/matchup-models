@@ -11,6 +11,8 @@ for f in injuries/injuries depth_charts/depth_charts rosters/roster weekly_roste
   curl -sfL -o $RAW/$(basename $f)_$SEASON.csv $B/${f}_$SEASON.csv
 done
 curl -sfL -o $RAW/play_by_play_$SEASON.csv.gz $B/pbp/play_by_play_$SEASON.csv.gz
+# three prior seasons for referee history (Play Book officiating); fetched once
+for y in $((SEASON-3)) $((SEASON-2)) $((SEASON-1)); do [ -s $RAW/play_by_play_$y.csv.gz ] || curl -sfL -o $RAW/play_by_play_$y.csv.gz $B/pbp/play_by_play_$y.csv.gz || true; done
 WEEK=$(python - <<PY
 import pandas as pd
 g = pd.read_csv("$RAW/games.csv"); g = g[(g.season == $SEASON) & (g.game_type == "REG")]

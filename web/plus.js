@@ -244,3 +244,114 @@
   };
   render();
 })();
+/* ---------- Play Book (NFL) ---------- */
+(function () {
+  if (typeof DATA === "undefined" || !DATA || !DATA.playbook || typeof window.unitsCard !== "function") return;
+  const PB = DATA.playbook, H = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const AL = {LAR: "LA", WSH: "WAS", JAC: "JAX"}, T = ab => PB.teams[ab] || PB.teams[AL[ab]];
+  const ST = {tab: "ref", dir: 0};
+  const pc = (v, d = 1) => v == null ? "–" : (v * 100).toFixed(d) + "%";
+  const sg = v => (v > 0 ? "+" : "") + v;
+  const col = t => (t.colors || [])[0] || "#64748b";
+  const TABS = [["ref", "Officiating"], ["how", "How they play"], ["who", "Who gets the ball"], ["map", "Attack map"], ["vol", "Volume mismatch"],
+    ["bend", "Where the defense bends"], ["sit", "Situational"], ["opp", "By opponent type"], ["trench", "Trenches"], ["kick", "Kicking"]];
+  const pair = g => { const A = T(g.away.abbr), B = T(g.home.abbr); return ST.dir ? {o: g.home, d: g.away, O: B, D: A} : {o: g.away, d: g.home, O: A, D: B}; };
+  const dirBar = g => `<div class="pb-dir">${[0, 1].map(i => { const o = i ? g.home : g.away, d = i ? g.away : g.home; return `<button data-pbdir="${i}" class="${ST.dir === i ? "on" : ""}">${H(o.abbr)} offense vs ${H(d.abbr)} defense</button>`; }).join("")}</div>`;
+  const projPlays = (O, D) => ((O.sit.plays_g || 0) + (D.sit.plays_g_d || 0)) / 2;
+  function sec(g) {
+    const A = T(g.away.abbr), B = T(g.home.abbr);
+    if (!A || !B) return `<div class="micro muted">No play-by-play for one of these teams yet.</div>`;
+    const {o, d, O, D} = pair(g);
+    switch (ST.tab) {
+      case "ref": {
+        const name = PB.assigned[g.game_id], R = name && PB.refs[name], L = PB.ref_league;
+        if (!R) return `<div class="pb-note">${name ? `${H(name)} is assigned, but there's no history for him in the data yet.` : "No crew-chief assignment published for this game yet. Assignments usually come out midweek."}</div>`;
+        const tile = (lab, v, lg) => `<div class="pb-tile"><div class="k">${lab}</div><div class="v">${v}</div><div class="s">${sg(Math.round((v / lg - 1) * 100))}% vs league · lg ${lg}</div></div>`;
+        return `<div class="pb-ref"><div><div class="pb-k">Crew chief · assigned, can change</div><div class="pb-big">${H(name)}</div><div class="pb-s">${R.games} regular-season games, ${R.first}–${R.last}</div></div>
+          <div class="pb-tiles">${tile("Flags / game", R.flags, L.flags)}${tile("Penalty yards / game", R.yards, L.yards)}${tile("Auto first downs / game", R.auto1, L.auto1)}</div></div>
+          <div class="pb-h">Calls he makes most and least, vs the league</div>
+          <div class="pb-rows">${R.calls.map(c => `<div class="pb-row"><b>${H(c.type)}</b><span>${c.rate}/g · league ${c.league}</span><span>${c.rank}${["th","st","nd","rd"][(c.rank % 100 - 20) % 10] || ["th","st","nd","rd"][c.rank % 100] || "th"} of ${c.of}</span><span class="${c.idx >= 100 ? "up" : "dn"}">${sg(Math.round(c.idx - 100))}% vs league</span></div>`).join("")}</div>
+          <div class="pb-s" style="margin-top:6px">Home teams drew ${pc(R.home_share, 0)} of his flags · his games averaged ${R.total_pts} total points.</div>
+          <div class="pb-note">Crew tendencies describe which flags get thrown, not whether they were right, and they are noisy from season to season. They say nothing about which team gets flagged.</div>`;
+      }
+      case "how": return `<div class="pb-2">${[[g.away, A], [g.home, B]].map(([t, X]) => `<div><div class="pb-th" style="border-color:${col(t)}">${H(t.abbr)} offense · ${H(X.style)}</div>
+          ${X.how.map(h => { const v = h.fmt === "%" ? pc(h.v) : h.fmt === "pp" ? sg(h.v?.toFixed(1)) + "pp" : h.v?.toFixed(3); const lgv = h.fmt === "%" ? pc(h.lg) : h.fmt === "pp" ? "" : h.lg?.toFixed(3);
+            const w = Math.min(Math.abs(h.z || 0) / 2.5, 1) * 50; return `<div class="pb-hw"><span>${h.label}</span><b>${v}</b><span class="zb"><i style="${h.z >= 0 ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`};background:${col(t)}"></i></span><span class="pb-s">${sg(h.z)}σ${lgv ? ` · lg ${lgv}` : ""}</span></div>`; }).join("")}</div>`).join("")}</div>
+          <div class="pb-note">σ is how far from the league average each team sits, in standard deviations across the 32 teams.</div>`;
+      case "who": return `<div class="pb-2">${[[g.away, A], [g.home, B]].map(([t, X]) => `<div><div class="pb-th" style="border-color:${col(t)}">${H(t.abbr)} offense · touches this season</div>
+          ${X.who.map(p => `<div class="pb-who"><b>${H(p.name)}</b><span>${p.ru} rush · ${p.tg} tgt</span><span class="pb-pill" style="background:${col(t)}">${pc(p.share, 0)} of ${p.of}</span><span class="pb-s">most often ${H((p.spot || "").toLowerCase())} (${pc(p.spot_pct, 0)})</span></div>`).join("")}</div>`).join("")}</div>`;
+      case "map": {
+        const lgS = PB.lg_share, n = projPlays(O, D), cell = z => { const a = O.zones_off[z] || 0, b = D.zones_def[z] || 0, dlt = a - b, s = Math.min(Math.abs(dlt) / 0.03, 1);
+          return `<div class="pb-z" style="background:${dlt >= 0 ? `color-mix(in srgb, ${col(o)} ${Math.round(s * 55)}%, #fff)` : `color-mix(in srgb, ${col(d)} ${Math.round(s * 55)}%, #fff)`}"><div class="zl">${H(PB.zlab[z])}</div><div class="zv">${pc(a, 0)} <span>vs ${pc(b, 0)}</span></div><div class="zs">~${(n * (a + b) / 2).toFixed(1)} snaps</div></div>`; };
+        return `${dirBar(g)}<div class="pb-map"><div class="pb-mh">Pass game · by depth and side</div>${["deep", "intermediate", "short", "screen"].map(dp => `<div class="pb-mr">${["left", "middle", "right"].map(l => cell(dp + " " + l)).join("")}</div>`).join("")}
+          <div class="pb-mh">Run game · by gap, left to right</div><div class="pb-mr pb-run">${PB.run_z.map(cell).join("")}</div></div>
+          <div class="pb-note">Each cell: share of ${H(o.abbr)}'s plays that go there vs share of plays ${H(d.abbr)}'s defense has faced there. Tinted ${H(o.abbr)} where the offense goes more, ${H(d.abbr)} where the defense sees more. About ${n.toFixed(0)} plays projected.</div>`;
+      }
+      case "vol": {
+        const lgS = PB.lg_share, n = projPlays(O, D), zs = Object.keys(lgS);
+        const raw = zs.map(z => [z, (O.zones_off[z] || 0) * ((D.zones_def[z] || 0) / (lgS[z] || 1))]), tot = raw.reduce((s, x) => s + x[1], 0) || 1;
+        const rows = raw.map(([z, v]) => { const exp = v / tot; return {z, offR: (O.zones_off[z] || 0) / lgS[z], defR: (D.zones_def[z] || 0) / lgS[z], pp: (exp - lgS[z]) * 100, snaps: n * exp}; })
+          .sort((a, b) => Math.abs(b.pp) - Math.abs(a.pp)).slice(0, 8);
+        return `${dirBar(g)}<div class="pb-rows">${rows.map(x => `<div class="pb-row"><b>${H(PB.zlab[x.z])}</b><span>Offense ${x.offR.toFixed(2)}× · defense sees ${x.defR.toFixed(2)}×</span><span class="${x.pp >= 0 ? "up" : "dn"}">${sg(x.pp.toFixed(2))}pp</span><span>~${x.snaps.toFixed(1)} snaps</span></div>`).join("")}</div>
+          <div class="pb-note">Where this offense goes (vs league) combined with how often this defense sees it (vs league), as the expected share of plays above or below league average.</div>`;
+      }
+      case "bend": {
+        const soft = D.bends.filter(b => b.zscore >= 1).sort((a, b) => b.zscore - a.zscore), stiff = D.bends.filter(b => b.zscore <= -1).sort((a, b) => a.zscore - b.zscore);
+        const li = (b, cls) => `<div class="pb-row"><b>${H(b.label)}</b><span>Success allowed ${pc(b.sr)} · lg ${pc(b.lg)}</span><span class="${cls}">${sg((b.diff * 100).toFixed(1))}pp · ${sg(b.zscore)}σ</span><span>${b.n} plays · ${H(o.abbr)} goes there ${pc(O.zones_off[b.z], 0)}</span></div>`;
+        return `${dirBar(g)}<div class="pb-h">Where ${H(d.abbr)}'s defense gives (1σ+ worse than league)</div>${soft.length ? `<div class="pb-rows">${soft.map(b => li(b, "up")).join("")}</div>` : `<div class="pb-s">No spot qualifies.</div>`}
+          <div class="pb-h">Where it holds (1σ+ better)</div>${stiff.length ? `<div class="pb-rows">${stiff.map(b => li(b, "dn")).join("")}</div>` : `<div class="pb-s">No spot qualifies.</div>`}
+          <div class="pb-note">Defensive success allowed by zone is a noisy signal; only spots a full standard deviation from average are listed.</div>`;
+      }
+      case "sit": {
+        const L = PB.league, row = (lab, a, b, fmt, lgv) => `<div class="pb-sit"><span>${lab}</span><b style="color:${col(o)}">${fmt(a)}</b><span class="pb-s">${H(o.abbr)} off</span><span class="pb-s">${b == null ? "lg " + fmt(lgv) : "vs"}</span>${b == null ? "" : `<b style="color:${col(d)}">${fmt(b)}</b><span class="pb-s">${H(d.abbr)} def allows</span>`}</div>`;
+        return `${dirBar(g)}${row("3rd-down conversion", O.sit.third, D.sit.third_d, v => pc(v))}${row("Sack rate", O.sit.sack, D.sit.sack_d, v => pc(v))}${row("Red-zone snaps / game", O.sit.rz_g, D.sit.rz_g_d, v => v?.toFixed(1))}
+          ${row("Plays / game", O.sit.plays_g, D.sit.plays_g_d, v => v?.toFixed(1))}${row("Penalties / game", O.sit.pen_g, null, v => v?.toFixed(1), L.pen_g)}${row("Penalty yards / game", O.sit.pen_y, null, v => v?.toFixed(1), L.pen_y)}`;
+      }
+      case "opp": return `${dirBar(g)}<div class="pb-h">${H(d.abbr)} defense · success rate allowed by offense style, vs its own average. ${H(o.abbr)} profiles as ${H(O.style.toLowerCase())}.</div>
+          <div class="pb-rows">${(D.vs_type.some(x => x.type === O.style) ? D.vs_type : [...D.vs_type, {type: O.style, none: true}]).map(x => x.none ? `<div class="pb-row this"><b>${H(x.type)} · this week</b><span class="pb-s">No games against this style yet</span><span></span><span></span></div>` : `<div class="pb-row ${x.type === O.style ? "this" : ""}"><b>${H(x.type)}${x.type === O.style ? " · this week" : ""}</b><span>${pc(x.sr)}</span><span class="${x.diff > 0 ? "up" : "dn"}">${sg((x.diff * 100).toFixed(1))}pp</span><span>${x.games} games · ${x.opps} opponents · ${x.snaps} snaps</span></div>`).join("")}</div>
+          <div class="pb-note">Styles: deep-shot = share of throws 20+ air yards a standard deviation above the league; pass-heavy or run-heavy = dropback rate 0.75 standard deviations above or below; everything else balanced.</div>`;
+      case "trench": return `${dirBar(g)}<div class="pb-h">${H(o.abbr)} OL vs ${H(d.abbr)} DL · line yards per gap, 100 = league average, higher is better for that unit</div>
+          <div class="pb-rows">${PB.run_z.map(z => { const a = O.ol[z], b = D.dl[z]; if (!a || !b) return ""; const e = a.idx - b.idx;
+            return `<div class="pb-tr"><b>${H(PB.zlab[z])}</b><span class="tb"><i style="width:${Math.min(a.idx, 180) / 1.8}%;background:${col(o)}"></i></span><span>${a.idx} · ${b.idx}</span><span class="tb"><i style="width:${Math.min(b.idx || 0, 180) / 1.8}%;background:${col(d)}"></i></span><span class="${e >= 0 ? "up" : "dn"}">${sg(e)}</span><span class="pb-s">${a.ypc} ypc on ${a.n} · ${b.ypc} allowed</span></div>`; }).join("")}</div>
+          <div class="pb-note">Line yards credit the blockers for the first yards of a run (losses count 120%, 5–10 yards 50%, beyond 10 nothing).</div>`;
+      case "kick": return `<div class="pb-2">${[[g.away, A], [g.home, B]].map(([t, X]) => { const k = X.kick; return `<div><div class="pb-th" style="border-color:${col(t)}">${H(t.abbr)}${k ? " · " + H(k.name) : ""}</div>${k ? `<div class="pb-big">${k.made}/${k.att} <span class="pb-s">long ${k.long ?? "–"} · XP ${k.xp}</span></div>
+          <div class="pb-kb">${k.bands.map(b => `<div><span>${b.b}</span><b>${b.m}/${b.a}</b></div>`).join("")}</div>` : `<div class="pb-s">No field-goal tries yet.</div>`}</div>`; }).join("")}</div><div class="pb-note">What each kicker has done this season, not a forecast; field-goal rates barely repeat year to year.</div>`;
+    }
+    return "";
+  }
+  function card(g) {
+    return `<div class="card pb" id="pbcard"><div class="pb-top"><div class="h2">Play Book</div><button class="pb-teams" type="button">Teams ↗</button></div>
+      <div class="pb-tabs">${TABS.map(([k, n]) => `<button data-pbtab="${k}" class="${ST.tab === k ? "on" : ""}">${n}</button>`).join("")}</div><div id="pbbody">${sec(g)}</div>
+      <div class="micro muted" style="margin-top:8px">${PB.season} regular season through week ${PB.through}, from nflverse play-by-play. Referee history covers ${PB.season - 3}–${PB.season}.</div></div>`;
+  }
+  const prevU = window.unitsCard;
+  window.unitsCard = (g, ...a) => prevU(g, ...a) + card(g);
+  // teams popover
+  const COLS = [["team", "Team"], ["rec", "Record"], ["pf", "PF/G"], ["pa", "PA/G"], ["off_epa", "Off EPA"], ["def_epa", "Def EPA"], ["off_sr", "Off SR"], ["def_sr", "Def SR"],
+    ["dropback", "Dropback"], ["proe", "PROE"], ["explosive", "Explosive"], ["plays_g", "Plays/G"], ["sack", "Sack% allowed"], ["sack_d", "Sack% made"], ["third", "3rd%"], ["third_d", "3rd% allowed"], ["style", "Style"]];
+  const TS = {k: "off_epa", dir: -1};
+  function teamsHTML() {
+    const rows = Object.entries(PB.teams).map(([t, X]) => ({team: t, rec: X.row.w - X.row.l + X.row.w / 100, ...X.row}));
+    rows.sort((a, b) => { const x = a[TS.k], y = b[TS.k]; return (typeof x === "string" ? String(x).localeCompare(y) : (x ?? -9) - (y ?? -9)) * TS.dir; });
+    const f = (k, v, r) => k === "team" ? `<b>${H(v)}</b>` : k === "rec" ? `${r.w}-${r.l}` : k === "style" ? H(v) : ["off_epa", "def_epa"].includes(k) ? v?.toFixed(3) : ["pf", "pa", "plays_g"].includes(k) ? v?.toFixed(1) : k === "proe" ? sg(v?.toFixed(1)) : pc(v);
+    return `<div class="dtl-tw"><table class="dtl-t pb-tt"><thead><tr>${COLS.map(([k, n]) => `<th data-tk="${k}" style="cursor:pointer">${n}${TS.k === k ? (TS.dir < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${COLS.map(([k]) => `<td class="${k === "team" ? "lb" : ""}">${f(k, r[k], r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <div class="micro muted" style="margin-top:8px">EPA = expected points added per play (defense: allowed, lower is better). SR = success rate. PROE = pass rate over expected. Click a column to sort.</div>`;
+  }
+  function openTeams() {
+    let ov = document.getElementById("dtl-ov");
+    if (!ov) { ov = document.createElement("div"); ov.id = "dtl-ov"; document.body.appendChild(ov); }
+    ov.innerHTML = `<div class="dtl-pop" style="max-width:1200px"><div class="dtl-h"><div><div class="dtl-k">Teams</div><div class="dtl-tt">All 32 teams · ${PB.season} through week ${PB.through}</div></div><button class="dtl-x" aria-label="Close">×</button></div><div id="pbt">${teamsHTML()}</div></div>`;
+    ov.hidden = false; document.body.style.overflow = "hidden";
+    ov.onclick = e => { if (e.target === ov || e.target.closest(".dtl-x")) { ov.hidden = true; document.body.style.overflow = ""; return; }
+      const th = e.target.closest("th[data-tk]"); if (th) { const k = th.dataset.tk; TS.dir = TS.k === k ? -TS.dir : (["team", "style"].includes(k) ? 1 : -1); TS.k = k; document.getElementById("pbt").innerHTML = teamsHTML(); } };
+  }
+  document.addEventListener("click", e => {
+    const G = () => (typeof game === "function" ? game() : DATA.games[state.gi]);
+    const t = e.target.closest("[data-pbtab]"), d = e.target.closest("[data-pbdir]");
+    if (t) { ST.tab = t.dataset.pbtab; document.querySelectorAll("[data-pbtab]").forEach(b => b.classList.toggle("on", b === t)); document.getElementById("pbbody").innerHTML = sec(G()); }
+    else if (d) { ST.dir = +d.dataset.pbdir; document.getElementById("pbbody").innerHTML = sec(G()); }
+    else if (e.target.closest(".pb-teams")) openTeams();
+  });
+  if (typeof render === "function") render();
+})();

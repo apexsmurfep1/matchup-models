@@ -262,6 +262,14 @@ def main():
             except Exception as ex:
                 print("nfl details failed:", ex)
             try:
+                import nfl_playbook
+                raw = Path(__file__).resolve().parent / "nfl-matchup" / "data_real" / "raw"
+                gids = [g["game_id"] for g in data["games"]]
+                data["playbook"] = nfl_playbook.build(raw, raw / "games.csv", data["games"][0]["season"], gids)
+                print(f"nfl playbook: {len(data['playbook']['teams'])} teams, referees assigned on {len(data['playbook']['assigned'])} games")
+            except Exception as ex:
+                print("nfl playbook failed:", ex)
+            try:
                 print(f"nfl weather on {add_nfl_extras(data)} games, AccuWeather hourly on {sum(1 for g in data['games'] if (g.get('weather') or {}).get('hours'))}")
             except Exception as ex:
                 print("nfl extras failed:", ex)
