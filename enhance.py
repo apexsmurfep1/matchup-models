@@ -254,7 +254,7 @@ def main():
         n = add_splits(sport, data)
         if sport == "nfl":
             try:
-                print(f"nfl weather on {add_nfl_extras(data)} games")
+                print(f"nfl weather on {add_nfl_extras(data)} games, AccuWeather hourly on {sum(1 for g in data['games'] if (g.get('weather') or {}).get('hours'))}")
             except Exception as ex:
                 print("nfl extras failed:", ex)
         data.setdefault("meta", {})["public_fetched"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
