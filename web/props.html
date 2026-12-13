@@ -100,7 +100,7 @@ function board(R) {
   const vis = st.all ? sorted : sorted.slice(0, 40);
   return `<div class="sech"><h2>Every prop</h2><span>${R.length} props at this bar · tap a row for the detail</span></div>
     ${R.length ? `<div class="tbl"><table><thead><tr>${cols.map(([k, n]) => `<th data-s="${k}" class="${st.sort === k ? "on" : ""}">${n}${st.sort === k ? (st.dir < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}</tr></thead><tbody>
-      ${vis.map(r => { const k = S().rows.indexOf(r); return `<tr class="r ${st.open === k ? "open" : ""}" data-k="${k}"><td>${esc(r.player)}<span class="sub">${esc(r.team)} · ${esc(r.game)}</span></td><td>${esc(r.prop)}</td><td><b>${r.side} ${r.line}</b></td>
+      ${vis.map(r => { const k = S().rows.indexOf(r); return `<tr class="r ${st.open === k ? "open" : ""}" data-k="${k}"><td>${esc(r.player)}<span class="sub">${esc(r.team)} · ${esc(r.game)}</span></td><td>${esc(r.prop)}</td><td><b>${r.side} ${r.line}</b><span class="sub">${esc(r.book || "")}</span></td>
         <td>${r.proj ?? "–"}</td><td>${P(r.p)}</td><td>${P(r.book_p)}</td><td>${ML(r.price)}</td><td class="e ${r.edge < 0.06 ? "lo" : ""}">+${(r.edge * 100).toFixed(1)}</td><td>${r.gp ?? "–"} <span class="q ${r.q}">${r.q}</span></td></tr>
         ${st.open === k ? `<tr class="dr"><td colspan="9">${drawer(r)}</td></tr>` : ""}`; }).join("")}</tbody></table></div>
       ${R.length > 40 ? `<button class="more" id="all">${st.all ? "Show top 40" : `Show all ${R.length}`}</button>` : ""}` : ""}`;
@@ -113,7 +113,8 @@ function drawer(r) {
     <span>Projection</span><span>${r.proj ?? "–"}</span><span>Season / last 10 avg</span><span>${r.season ?? "–"} / ${r.l10 ?? "–"}</span>
     <span>Model P(${r.side.toLowerCase()})</span><span>${P(r.p)} <span style="color:var(--muted);font-weight:500">(raw ${P(r.p_raw)})</span></span>
     <span>Book ${r.two_sided ? "no-vig" : "implied (one-sided, incl. vig)"}</span><span>${P(r.book_p)} · ${ML(r.price)} ${esc(r.book || "")}</span>
-    <span>Expected role</span><span>${r.min != null ? Math.round(r.min) + (st.sport === "cfb" ? " snaps" : " min") : "–"} · ${Math.round((r.role || 1) * 100)}% of season</span>
+    ${r.alt ? `<span>${esc(r.alt.book)} line</span><span>${r.alt.line}${r.alt.over != null ? ` · ${ML(r.alt.over)} / ${ML(r.alt.under)}` : " (price not posted)"}${r.alt.line !== r.line ? ` <span style="color:var(--cobalt)">${r.alt.line < r.line ? "lower" : "higher"} than ${esc(r.book)}</span>` : ""}</span>` : ""}
+    <span>Expected role</span><span>${r.min != null ? Math.round(r.min) + (st.sport === "cfb" ? " snaps" : " min") + " · " + Math.round((r.role || 1) * 100) + "% of season" : "Every game, by position"}</span>
     <span>Games played</span><span>${r.gp ?? "–"}</span>${why(r) ? `<span>Why</span><span style="font-weight:500;text-align:left">${esc(why(r))}</span>` : ""}</div></div>`;
 }
 function calSvg(c) {

@@ -7,7 +7,7 @@ from pathlib import Path
 
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else "site")
 HERE = Path(__file__).parent
-SPORTS = [("nba", "NBA", "nba/model/data"), ("cbb", "CBB", "cbb/holic/data"), ("nhl", "NHL", "nhl/holic/data"),
+SPORTS = [("nfl", "NFL", "nfl/props/data"), ("nba", "NBA", "nba/model/data"), ("cbb", "CBB", "cbb/holic/data"), ("nhl", "NHL", "nhl/holic/data"),
           ("soccer", "Soccer", "soccer/holic/data"), ("cfb", "CFB", "cfb/holic/data")]
 
 
@@ -156,15 +156,17 @@ def build():
                     if not ln or ln.get("p_over") is None:
                         continue
                     why = []
+                    if m.get("flag"):
+                        why.append("the book's line is far from this player's per-game history, which usually means a role change the model can't see yet")
                     if role >= 1.12:
                         why.append("role up vs season average")
                     if m.get("dvp") and abs(m["dvp"] - 1) >= 0.08 and m["dvp"] < 3:
                         why.append(f"{ab(p['opp'])} allows {abs(m['dvp'] - 1) * 100:.0f}% {'more' if m['dvp'] > 1 else 'less'} to {p.get('pos')}s")
                     base = {"date": p["date"], "game": f"{ab(p['opp'])} at {ab(p['team'])}" if p.get("home") else f"{ab(p['team'])} at {ab(p['opp'])}",
                             "player": p["name"], "team": ab(p["team"]), "opp": ab(p["opp"]), "pos": p.get("pos"), "proj": m.get("proj"), "gp": gp,
-                            "role": round(role, 2), "q": quality(gp, role), "min": p.get("exp_min")}
+                            "role": round(role, 2), "q": "Thin" if m.get("flag") else quality(gp, role), "min": p.get("exp_min"), "alt": m.get("alt")}
                     r = row(key, label, ln["p_over"], ln["line"], ln.get("over"), ln.get("under"), ln.get("book") or "DraftKings", base,
-                            cals.get(st, (None, 0))[0], stats.get(st, st), m.get("last10"), m.get("season"), m.get("l10"), why)
+                            cals.get(st.split("@")[0], (None, 0))[0], stats.get(st, st), m.get("last10"), m.get("season"), m.get("l10"), why)
                     if r:
                         rows.append(r)
         dates = sorted({r["date"] for r in rows if r["date"] >= today}) or sorted({r["date"] for r in rows})[-1:]
