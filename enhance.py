@@ -254,6 +254,14 @@ def main():
         n = add_splits(sport, data)
         if sport == "nfl":
             try:
+                import nfl_details
+                pbp = Path(__file__).resolve().parent / "nfl-matchup" / "data_real" / "raw" / f"play_by_play_{data['games'][0]['season']}.csv.gz"
+                if pbp.exists():
+                    data["details"] = nfl_details.build(pbp, data["games"][0]["season"])
+                    print(f"nfl details: {len(data['details']['stats'])} stats for {data['details']['n_teams']} teams")
+            except Exception as ex:
+                print("nfl details failed:", ex)
+            try:
                 print(f"nfl weather on {add_nfl_extras(data)} games, AccuWeather hourly on {sum(1 for g in data['games'] if (g.get('weather') or {}).get('hours'))}")
             except Exception as ex:
                 print("nfl extras failed:", ex)

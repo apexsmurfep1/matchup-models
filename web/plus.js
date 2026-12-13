@@ -28,7 +28,64 @@
   wrap("lineupCard", (f, ...a) => { const h = f(...a); return h ? dropdown(h, "lineups", "Lineups") : h; });
 
   // ---------- renames ----------
-  wrap("tapeCard", (f, ...a) => f(...a).replace(/Tale of the tape/i, "Down to the Numbers"));
+  wrap("tapeCard", (f, ...a) => {
+    const h = f(...a).replace(/Tale of the tape/i, "Down to the Numbers");
+    if (!DATA.details) return h;
+    return h.replace(/<\/div>\s*$/, `<button class="dtl-open" type="button">The Details <span>· every offensive and defensive stat, ranked</span></button></div>`);
+  });
+  // ---------- The Details popover (NFL) ----------
+  const DTL = {side: "off", grp: "Passing"};
+  const ALIAS = {LAR: "LA", WSH: "WAS", JAC: "JAX"};
+  const tdet = ab => DATA.details.teams[ab] || DATA.details.teams[ALIAS[ab]];
+  function fmtv(v, f) {
+    if (v == null) return "–";
+    if (f === "%") return (v * 100).toFixed(1) + "%";
+    if (f === "top") { const m = Math.floor(v / 60), s = Math.round(v % 60); return `${m}:${String(s).padStart(2, "0")}`; }
+    return v.toFixed(+f);
+  }
+  const lab = (s, side) => side === "off" ? s.label.replace(/^Sacks per game/, "Sacks taken per game").replace(/^Sack %/, "Sack % allowed").replace(/^Tackles per game/, "Tackles made by its defense") : s.label.replace(/^Turnovers per game/, "Takeaways per game").replace(/^Penalty yards per game/, "Opponent penalty yards per game");
+  function detailsHTML() {
+    const g = G(), D = DATA.details, A = tdet(g.away.abbr), B = tdet(g.home.abbr);
+    if (!A || !B) return `<div class="micro muted">No season stats for one of these teams yet.</div>`;
+    const ca = (g.away.colors || [])[0] || "#888", ch = (g.home.colors || [])[0] || "#888";
+    const groups = [...new Set(D.stats.map(s => s.group))];
+    const sideTxt = {off: "Offense", def: "Defense (what they allow)", mu: "Matchup"};
+    const n = D.n_teams;
+    const cell = (v, rk, best, col, neutral) => `<td class="${best ? "best" : ""}"><b>${v}</b><span class="rk" style="${!neutral && rk && rk <= 8 ? `color:${col}` : ""}">${rk ? rk + (rk === 1 ? "st" : rk === 2 ? "nd" : rk === 3 ? "rd" : "th") : ""}</span></td>`;
+    let head, rows;
+    if (DTL.side === "mu") {
+      head = `<tr><th>Stat</th><th>${H(g.away.abbr)} offense</th><th>${H(g.home.abbr)} defense</th><th>${H(g.home.abbr)} offense</th><th>${H(g.away.abbr)} defense</th></tr>`;
+      rows = D.stats.filter(s => s.group === DTL.grp).map(s => {
+        const ao = A.off[s.k], hd = B.def[s.k], ho = B.off[s.k], ad = A.def[s.k];
+        return `<tr><td class="lb">${H(s.label.replace(/^Sacks per game/, "Sacks (taken by O / made by D)").replace(/^Turnovers per game/, "Turnovers (given by O / forced by D)"))}</td>${cell(fmtv(ao[0], s.fmt), ao[1], false, ca, s.dir == null)}${cell(fmtv(hd[0], s.fmt), hd[1], false, ch, s.dir == null)}${cell(fmtv(ho[0], s.fmt), ho[1], false, ch, s.dir == null)}${cell(fmtv(ad[0], s.fmt), ad[1], false, ca, s.dir == null)}</tr>`;
+      }).join("");
+    } else {
+      head = `<tr><th>Stat</th><th><i style="background:${ca}"></i>${H(g.away.abbr)}</th><th><i style="background:${ch}"></i>${H(g.home.abbr)}</th></tr>`;
+      rows = D.stats.filter(s => s.group === DTL.grp).map(s => {
+        const a = A[DTL.side][s.k], b = B[DTL.side][s.k], ranked = s.dir != null && a[1] && b[1];
+        return `<tr><td class="lb">${H(lab(s, DTL.side))}</td>${cell(fmtv(a[0], s.fmt), a[1], ranked && a[1] < b[1], ca, s.dir == null)}${cell(fmtv(b[0], s.fmt), b[1], ranked && b[1] < a[1], ch, s.dir == null)}</tr>`;
+      }).join("");
+    }
+    return `<div class="dtl-bar"><div class="seg">${["off", "def", "mu"].map(k => `<button data-side="${k}" class="${DTL.side === k ? "on" : ""}">${sideTxt[k]}</button>`).join("")}</div>
+      <div class="seg">${groups.map(k => `<button data-grp="${k}" class="${DTL.grp === k ? "on" : ""}">${k}</button>`).join("")}</div></div>
+      <div class="dtl-tw"><table class="dtl-t"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+      <div class="micro muted" style="margin-top:8px">${D.season} regular season through week ${D.games_through}, from nflverse play-by-play. Ranks are 1st (best) to ${n}th among ${n} teams; for neutral stats like plays per game or pass rate, 1st means the most. Defense columns are what a team allows its opponents. The better rank is shaded.${DTL.grp === "Tackles" ? " Offense tackles are the tackles a team's defense makes; defense tackles are its opponents'." : ""}</div>`;
+  }
+  function openDetails() {
+    let ov = document.getElementById("dtl-ov");
+    if (!ov) { ov = document.createElement("div"); ov.id = "dtl-ov"; document.body.appendChild(ov); }
+    const g = G();
+    ov.innerHTML = `<div class="dtl-pop" role="dialog" aria-modal="true" aria-label="The Details"><div class="dtl-h"><div><div class="dtl-k">The Details</div><div class="dtl-tt">${H(g.away.name || g.away.abbr)} at ${H(g.home.name || g.home.abbr)}</div></div><button class="dtl-x" aria-label="Close">×</button></div><div id="dtl-b">${detailsHTML()}</div></div>`;
+    ov.hidden = false; document.body.style.overflow = "hidden";
+    const close = () => { ov.hidden = true; document.body.style.overflow = ""; };
+    ov.onclick = e => {
+      if (e.target === ov || e.target.closest(".dtl-x")) return close();
+      const b = e.target.closest("button[data-side],button[data-grp]");
+      if (b) { if (b.dataset.side) DTL.side = b.dataset.side; if (b.dataset.grp) DTL.grp = b.dataset.grp; document.getElementById("dtl-b").innerHTML = detailsHTML(); }
+    };
+    document.onkeydown = e => { if (e.key === "Escape" && !ov.hidden) close(); };
+  }
+  document.addEventListener("click", e => { if (e.target.closest(".dtl-open")) openDetails(); });
   wrap("hurtsCard", (f, ...a) => f(...a).replace(/<div class="kicker"[^>]*>\s*Where it hurts\s*<\/div>/i, '<div class="h2">Depth chart</div>').replace(/Where it hurts/i, "Depth chart"));
 
   // ---------- logos + focus strip ----------
