@@ -273,6 +273,15 @@ def main():
                 print(f"nfl weather on {add_nfl_extras(data)} games, AccuWeather hourly on {sum(1 for g in data['games'] if (g.get('weather') or {}).get('hours'))}")
             except Exception as ex:
                 print("nfl extras failed:", ex)
+            try:
+                import nfl_deep
+                raw = Path(__file__).resolve().parent / "nfl-matchup" / "data_real" / "raw"
+                pp = SITE / "nfl" / "props" / "data" / "props.json"
+                data["deep"] = nfl_deep.build(data, raw / f"play_by_play_{data['games'][0]['season']}.csv.gz", pp)
+                print(f"nfl deep analysis on {len(data['deep'])} games")
+            except Exception as ex:
+                import traceback; traceback.print_exc()
+                print("nfl deep analysis failed:", ex)
         data.setdefault("meta", {})["public_fetched"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         s = s[:i] + json.dumps(data).replace("</", "<\\/") + s[j:]
         k = s.lower().rfind("</body>")

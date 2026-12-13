@@ -355,3 +355,76 @@
   });
   if (typeof render === "function") render();
 })();
+/* ---------- Deep analysis (separate engine; never feeds the model) + chat ---------- */
+(function () {
+  if (typeof DATA === "undefined" || !DATA || !DATA.deep || typeof window.commonCard !== "function") return;
+  const H = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const G = () => (typeof game === "function" ? game() : DATA.games[state.gi]);
+  const col = t => (t.colors || [])[0] || "#64748b";
+  const LAB = {pass_att: "Att", pass_cmp: "Cmp", pass_yds: "Pass yds", pass_td: "Pass TD", int: "INT", targets: "Tgt", rec: "Rec", rec_yds: "Rec yds",
+    carries: "Car", rush_yds: "Rush yds", rush_rec: "Rush+rec", anytime_td: "TD prob"};
+  const TAG = {"Elevated role": "tg-up", "Efficient": "tg-up", "Neutral": "tg-n", "Reduced role": "tg-dn", "Inefficient": "tg-dn", "Role unclear": "tg-q"};
+  function card(g) {
+    const D = DATA.deep[g.game_id];
+    if (!D) return "";
+    const A = g.away, B = g.home, TA = D.teams[A.abbr], TB = D.teams[B.abbr];
+    const team = (t, X) => { const dr = X.drives, tot = Object.values(dr).reduce((s, v) => s + (v || 0), 0) || 1;
+      const seg = (k, c, lab) => `<i style="width:${(dr[k] || 0) / tot * 100}%;background:${c}" title="${lab} ${dr[k]}"></i>`;
+      return `<div class="dp-t"><div class="dp-th" style="border-color:${col(t)}">${H(t.abbr)}</div>
+        <div class="dp-kv"><span>Plays</span><b>${X.plays}</b><span>Call mix</span><b>${Math.round(X.pass_rate * 100)}% pass · ${Math.round((1 - X.pass_rate) * 100)}% run</b>
+        <span>Dropbacks / runs</span><b>${X.dropbacks} / ${X.rushes}</b><span>Explosive plays</span><b>${X.explosive}</b><span>Turnovers</span><b>${X.turnovers}</b></div>
+        <div class="dp-dr">${seg("td", "#1c7c4a", "TD")}${seg("fg", "#7fb89a", "FG")}${seg("punt", "#c8d0e0", "Punt")}${seg("to", "#c2362b", "Turnover")}${seg("downs", "#f2b544", "Downs")}</div>
+        <div class="dp-s">~${X.n_drives} drives: ${dr.td} TD · ${dr.fg} FG · ${dr.punt} punt · ${dr.to} TO · ${dr.downs} downs</div></div>`; };
+    const pl = D.players.map(p => `<tr><td><b>${H(p.name)}</b> <span class="dp-s">${H(p.team)} ${H(p.pos)}</span><div><span class="dp-tag ${TAG[p.tag] || "tg-n"}">${H(p.tag)}</span>${p.why ? ` <span class="dp-s">${H(p.why)}</span>` : ""}</div></td>
+      <td>${Object.entries(p.proj).map(([k, v]) => `<span class="dp-st"><i>${LAB[k] || k}</i>${k === "anytime_td" ? Math.round(v * 100) + "%" : v}</span>`).join("")}</td>
+      <td>${(p.leans || []).map(l => `<span class="dp-ln ${l.lean === "Over" || l.lean === "Yes" ? "ln-o" : l.lean === "Under" || l.lean === "No" ? "ln-u" : "ln-n"}">${LAB[l.stat] || l.stat} ${l.stat === "anytime_td" ? "" : l.line + " "}${H(l.lean)}</span>`).join("") || `<span class="dp-s">No posted lines</span>`}</td></tr>`).join("");
+    return `<details class="card dd dp" data-dd="deep" ${window.__plusOpen && !window.__plusOpen.has("deep") && window.__deepSeen ? "" : "open"}><summary><span class="ddt">Deep analysis</span><span class="ddh">Projected game script</span></summary><div class="ddb">
+      <div class="dp-score"><div><span style="color:${col(A)}">${H(A.abbr)}</span> <b>${D.score[A.abbr]}</b></div><div class="dp-vs">–</div><div><b>${D.score[B.abbr]}</b> <span style="color:${col(B)}">${H(B.abbr)}</span></div>
+        <div class="dp-sm">Total ${D.total} · ${H(D.fav)} by ${Math.abs(D.margin)} · 1st half ${D.h1.total} (${H(A.abbr)} ${D.h1[A.abbr]}, ${H(B.abbr)} ${D.h1[B.abbr]})</div></div>
+      <div class="dp-2">${team(A, TA)}${team(B, TB)}</div>
+      <ul class="dp-notes">${D.notes.map(n => `<li>${H(n)}</li>`).join("")}</ul>
+      <div class="dp-h">Players · projected box score and leans vs posted lines</div>
+      <div class="dtl-tw"><table class="dp-pt"><thead><tr><th>Player · role</th><th>Projection</th><th>Vs lines</th></tr></thead><tbody>${pl}</tbody></table></div>
+      <div class="micro muted" style="margin-top:8px">A separate engine that only reads what is on this page (The Details, Play Book, weather and posted props) plus this season's usage. It never feeds the matchup model above, and its numbers can disagree with it. Leans: 8%+ from the line; TD leans compare the TD chance with the book's implied price.</div></div></details>`;
+  }
+  setTimeout(() => { window.__deepSeen = true; if (window.__plusOpen) window.__plusOpen.add("deep"); }, 0);
+  const prevC = window.commonCard;
+  window.commonCard = (g, ...a) => { const h = prevC(g, ...a); return h + card(g); };
+
+  // ---------- chat bar ----------
+  const getClaude = () => window.claude || (window.parent && window.parent !== window && window.parent.claude) || null;
+  let sample = null, busy = false, ctrl = null;
+  function context(g) {
+    const ab = t => ({LAR: "LA", WSH: "WAS"}[t] || t);
+    const pick = (o, keys) => Object.fromEntries(keys.filter(k => o && k in o).map(k => [k, o[k]]));
+    const det = DATA.details && DATA.details.teams ? Object.fromEntries([g.away.abbr, g.home.abbr].map(t => [t, DATA.details.teams[ab(t)]])) : null;
+    const pb = DATA.playbook && DATA.playbook.teams ? Object.fromEntries([g.away.abbr, g.home.abbr].map(t => { const X = DATA.playbook.teams[ab(t)] || {}; return [t, pick(X, ["style", "how", "who", "sit", "vs_type", "ol", "dl", "kick", "row"])]; })) : null;
+    return JSON.stringify({game: {away: g.away, home: g.home, kickoff: g.kickoff, odds: g.odds, weather: g.weather, home_away: g.ha, public_betting: g.public},
+      deep_analysis: DATA.deep[g.game_id], team_stats_value_rank: det, playbook: pb, detail_stat_labels: DATA.details && DATA.details.stats.map(s => [s.k, s.label])});
+  }
+  function bar() {
+    if (document.getElementById("dpchat")) return;
+    const el = document.createElement("div"); el.id = "dpchat";
+    el.innerHTML = `<div id="dpans" hidden></div><form id="dpform"><input id="dpq" autocomplete="off" placeholder="Ask about this game: a player's completions, 1st-half total, who gets the carries…"><button type="submit">Ask</button></form>
+      <div class="dp-chips">${["1st-half total over/under?", "QB completions projection?", "Who's the best receiving prop?", "Will this game go over?"].map(c => `<button type="button" data-q="${H(c)}">${H(c)}</button>`).join("")}</div>`;
+    document.body.appendChild(el); document.body.classList.add("has-dpchat");
+    const ans = el.querySelector("#dpans");
+    async function ask(q) {
+      if (!sample || busy || !q.trim()) return;
+      busy = true; ans.hidden = false; ans.textContent = "Thinking…"; ctrl = new AbortController();
+      const g = G();
+      const prompt = `You answer betting-analysis questions about ONE NFL game using ONLY the JSON below, which is everything shown on the page (team stats with league ranks, play-book tendencies, weather, odds, public betting, and a separate "deep_analysis" game-script projection with player projections and leans vs posted prop lines). Rules: answer the question directly first with a number or lean, then 2-4 short bullet reasons citing figures from the data. If the data doesn't cover something, say so and give your best estimate from related numbers, labelled as an estimate. For 1st-half or quarter questions use deep_analysis.h1 and h1_share. Keep it under 140 words, plain text with simple dashes for bullets. Never claim certainty; this is model output, not betting advice.\n\nQUESTION: ${q}\n\nDATA: ${context(g)}`;
+      try {
+        const res = await sample(prompt, {cache: false, signal: ctrl.signal, onText: ({text}) => { ans.textContent = text; }});
+        ans.textContent = res.text;
+      } catch (e) {
+        ans.textContent = e && e.code === "rate_limited" ? "Too many questions at once. Try again in a minute." : e && e.code === "not_granted" ? "The chat needs permission to ask Claude." : "Couldn't get an answer right now.";
+      } finally { busy = false; }
+    }
+    el.querySelector("#dpform").onsubmit = e => { e.preventDefault(); const q = el.querySelector("#dpq").value; ask(q); };
+    el.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { el.querySelector("#dpq").value = b.dataset.q; ask(b.dataset.q); });
+  }
+  const c = getClaude();
+  if (c && typeof c.use === "function") c.use("sample").then(s => { if (s) { sample = s; bar(); } }).catch(() => {});
+  if (typeof render === "function") render();
+})();
