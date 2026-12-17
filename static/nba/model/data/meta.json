@@ -1,11 +1,11 @@
 {
- "updated_utc": "2026-12-16T10:02:57+00:00",
+ "updated_utc": "2026-12-17T22:03:08+00:00",
  "season": "2026-27",
- "data_through": "2026-12-15",
- "training_games": 13183,
+ "data_through": "2026-12-16",
+ "training_games": 13196,
  "sigma_margin": 11.5,
  "sigma_total": 18.88,
- "league_hca": 1.61,
+ "league_hca": 1.74,
  "ensemble_weights": {
   "ridge": 0.7,
   "gbm": 0.3
@@ -20,7 +20,7 @@
   "total_mae": 14.928211924974597,
   "total_rmse": 18.891624182418802
  },
- "upcoming_games": 70,
- "injury_report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-16_04_45AM.pdf",
- "injuries_updated_utc": "2026-12-16T10:02:57+00:00"
+ "upcoming_games": 57,
+ "injury_report_url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_05_00PM.pdf",
+ "injuries_updated_utc": "2026-12-17T22:03:08+00:00"
 }
