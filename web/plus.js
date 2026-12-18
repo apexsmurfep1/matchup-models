@@ -25,6 +25,7 @@
   }
   wrap("stakesCard", (f, ...a) => dropdown(f(...a), "stakes", "What's at stake"));
   wrap("historyCard", (f, ...a) => dropdown(f(...a), "history", "History"));
+  wrap("standingsCard", (f, m, ...a) => { const h = f(m, ...a); return h ? dropdown(h, "standings", H((m && m.standings_title) || "Standings")) : h; });
   wrap("lineupCard", (f, ...a) => { const h = f(...a); return h ? dropdown(h, "lineups", "Lineups") : h; });
 
   // ---------- renames ----------
