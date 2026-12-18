@@ -127,7 +127,7 @@ details.dd>summary:hover .ddh{color:var(--cobalt,#1240e0)}
 .dtl-t .ego{background:#e3f4ea;color:#14603a}.dtl-t .egd{background:#e8eefc;color:#1240e0}.dtl-t .ego.egb{background:#1c7c4a;color:#fff}.dtl-t .egd.egb{background:#1240e0;color:#fff}.dtl-t .eg0{color:#8a93a8;font-weight:500!important}
 .dtl-t .sep{border-left:2px solid #dde2ee}.dtl-t td.best{background:#eef2ff}
 .dtl-t td.lb{min-width:190px}
-.pb{padding:14px 16px!important}.pb-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pbk{padding:14px 16px!important}.pb-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pb-teams{border:1px solid #dde2ee;background:#f5f7fb;color:#1240e0;font:700 13px inherit;font-family:inherit;border-radius:999px;padding:6px 12px;cursor:pointer}
 .pb-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 12px}.pb-tabs button,.pb-dir button{border:1px solid #dde2ee;background:#fff;color:#36405a;font:600 12.5px inherit;font-family:inherit;border-radius:999px;padding:5px 11px;cursor:pointer}
 .pb-tabs button.on,.pb-dir button.on{background:#1240e0;border-color:#1240e0;color:#fff}.pb-dir{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}

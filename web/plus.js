@@ -320,7 +320,7 @@
     return "";
   }
   function card(g) {
-    return `<div class="card pb" id="pbcard"><div class="pb-top"><div class="h2">Play Book</div><button class="pb-teams" type="button">Teams ↗</button></div>
+    return `<div class="card pbk" id="pbcard"><div class="pb-top"><div class="h2">Play Book</div><button class="pb-teams" type="button">Teams ↗</button></div>
       <div class="pb-tabs">${TABS.map(([k, n]) => `<button data-pbtab="${k}" class="${ST.tab === k ? "on" : ""}">${n}</button>`).join("")}</div><div id="pbbody">${sec(g)}</div>
       <div class="micro muted" style="margin-top:8px">${PB.season} regular season through week ${PB.through}, from nflverse play-by-play. Referee history covers ${PB.season - 3}–${PB.season}.</div></div>`;
   }
