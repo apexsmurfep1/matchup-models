@@ -428,3 +428,62 @@
   if (c && typeof c.use === "function") c.use("sample").then(s => { if (s) { sample = s; bar(); } }).catch(() => {});
   if (typeof render === "function") render();
 })();
+/* ---------- Unit vs Unit player popups (CFB) ---------- */
+(function () {
+  if (typeof DATA === "undefined" || !DATA || !DATA.unit_players) return;
+  const H = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const G = () => (typeof game === "function" ? game() : DATA.games[state.gi]);
+  const LG = ((typeof S !== "undefined" && S && S.key) || (DATA.meta && DATA.meta.key)) === "cfb" || location.pathname.includes("/cfb") ? "FBS" : "league";
+  // which players stand behind each unit: [offense slots, defense slots, offense metric, defense metric]
+  const MAP = {
+    ypp: [["QB", "RB1", "WR1", "WR2", "TE1"], ["DL1", "LB1", "LB2", "CB1", "S1"], "Yards per play", "Yards allowed per play"],
+    pass: [["QB", "WR1", "WR2", "WR3", "TE1"], ["CB1", "CB2", "S1", "RUSH1"], "Passing efficiency", "Pass defense"],
+    rush: [["RB1", "RB2", "QB"], ["DL1", "DL2", "LB1", "LB2"], "Rushing efficiency", "Run defense"],
+    third: [["QB", "WR1", "TE1", "RB1"], ["RUSH1", "RUSH2", "LB1", "CB1"], "Third-down conversions", "Third-down stops"],
+    turnovers: [["QB", "RB1", "WR1"], ["BALL1", "BALL2", "BALL3"], "Giveaways", "Takeaways"],
+  };
+  const LBL = s => s === "TE1" ? "TE" : s === "QB" ? "QB" : s.startsWith("RUSH") ? "EDGE" + s.slice(4) : s.startsWith("BALL") ? "DB/LB" : s;
+  const ov = () => {
+    let o = document.getElementById("uv-ov");
+    if (!o) { o = document.createElement("div"); o.id = "uv-ov"; o.hidden = true; document.body.appendChild(o);
+      o.addEventListener("click", e => { if (e.target === o || e.target.closest(".uv-x")) o.hidden = true; });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") o.hidden = true; }); }
+    return o;
+  };
+  function open(k, i) {
+    const g = G(), other = k === "away" ? "home" : "away", u = (g.units[k + "_ball"] || [])[i];
+    if (!u) return;
+    const m = MAP[u.unit] || [["QB", "RB1", "WR1"], ["LB1", "CB1", "S1"], "Offense", "Defense"];
+    const tc = typeof teamColors === "function" ? teamColors(g) : null;
+    const co = (tc && tc[k]) || (g[k].colors || [])[0] || "#0b1020", cd = (tc && tc[other]) || (g[other].colors || [])[0] || "#9b1c2c";
+    const oP = DATA.unit_players[g[k].abbr] || {}, dP = DATA.unit_players[g[other].abbr] || {};
+    const rows = (P, list) => { const seen = new Set(); return list.map(s => P[s] && !seen.has(P[s].name) && seen.add(P[s].name) ? `<div class="uv-r"><div class="uv-s">${H(LBL(s))}</div><div><div class="uv-n"><span class="uv-no">${P[s].no ? "#" + H(P[s].no) : ""}</span>${H(P[s].name)}</div><div class="uv-l">${H(P[s].line)}</div></div></div>` : "").join("") || `<div class="uv-l" style="padding:10px 0">No player stats posted yet.</div>`; };
+    const OFFP = /\((QB|RB|FB|WR|TE|ATH)\)$/;
+    const gone = (P, off) => { const l = (P._gone || []).filter(x => OFFP.test(x) === off); return l.length ? `<div class="uv-g">Not on the current roster (opt-out, transfer portal or injury): ${H(l.join(", "))}</div>` : ""; };
+    const lo = Math.min(u.off_pct, u.def_pct), hi = Math.max(u.off_pct, u.def_pct);
+    const dot = (v, c, lab, hold, up) => `<div class="uv-dot${hold ? " hold" : ""}" style="left:${v}%;background:${c}"><span class="${up ? "up" : "dn"}">${H(lab)}</span></div>`;
+    const oh = u.holder === u.off, dh = u.holder === u.def;
+    const o = ov();
+    o.innerHTML = `<div class="uv-pop" role="dialog" aria-modal="true"><button class="uv-x" aria-label="Close">×</button>
+      <div class="uv-k">When ${H(g[k].abbr)} has the ball</div><div class="uv-t">${H(u.title)}</div>
+      <div class="uv-e">${H(u.text)}</div>
+      <div class="uv-tr"><div class="uv-fill" style="left:${lo}%;width:${hi - lo}%"></div>${dot(u.off_pct, co, g[k].abbr, oh, u.off_pct >= u.def_pct)}${dot(u.def_pct, cd, g[other].abbr, dh, u.def_pct > u.off_pct)}</div>
+      <div class="uv-note">Percentile among ${LG} teams, adjusted for who they've played. 50 is average; higher is better for that side.</div>
+      <div class="uv-h">${H(g[k].abbr)} offense</div><div class="uv-m"><span>${H(m[2])} <i>${H(u.off_val || "")}</i></span><b>${u.off_pct}<small>pctl</small></b></div>${rows(oP, m[0])}${gone(oP, true)}
+      <div class="uv-h">${H(g[other].abbr)} defense</div><div class="uv-m"><span>${H(m[3])} <i>${H(u.def_val || "")}</i></span><b>${u.def_pct}<small>pctl</small></b></div>${rows(dP, m[1])}${gone(dP, false)}
+      ${u.injury_note ? `<div class="uv-g">${H(u.injury_note)}</div>` : ""}
+      <div class="uv-note" style="margin-top:12px">Season stats from ESPN. ESPN doesn't publish college depth charts, so offensive linemen aren't listed and slots go by production.</div></div>`;
+    o.hidden = false;
+    const p = o.querySelector(".uv-pop"); p.scrollTop = 0; o.querySelector(".uv-x").focus();
+  }
+  const prevWire = window.wire;
+  window.wire = (...a) => {
+    if (prevWire) prevWire(...a);
+    document.querySelectorAll(".trow[data-t]").forEach(r => {
+      r.classList.add("uv-click"); r.title = "Tap for the players behind this matchup";
+      r.onclick = () => { const m = /^(away|home)(\d+)$/.exec(r.dataset.t); if (m) open(m[1], +m[2]); };
+    });
+    document.querySelectorAll(".tors + .note, .card .note").forEach(n => { if (/Tap a row for the detail/.test(n.textContent)) n.textContent = n.textContent.replace("Tap a row for the detail.", "Tap a matchup for the players behind it."); });
+  };
+  if (typeof render === "function") render();
+})();

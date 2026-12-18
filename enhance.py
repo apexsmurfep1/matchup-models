@@ -252,6 +252,13 @@ def main():
         data = json.loads(s[i:j])
         add_logos(sport, data)
         n = add_splits(sport, data)
+        if sport == "cfb":
+            try:
+                import cfb_players
+                data["unit_players"] = cfb_players.build(data, int(str(data["games"][0].get("date", "2026"))[:4]) if data["games"] else 2026)
+                print(f"cfb unit players for {len(data['unit_players'])} teams")
+            except Exception as ex:
+                print("cfb unit players failed:", ex)
         if sport == "nfl":
             try:
                 import nfl_details
