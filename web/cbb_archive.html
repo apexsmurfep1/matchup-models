@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBB Archive · every game graded</title>
+<style>
+:root{--ink:#0b1020;--ink2:#36405a;--mut:#646e88;--line:#dde2ee;--soft:#f5f7fb;--blue:#1240e0;--win:#14603a;--winbg:#e3f4ea;--loss:#a2291f;--lossbg:#fbe0dc}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:26px;margin:0 0 2px;letter-spacing:-.01em}.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.tile .k{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.tile .v{font-size:24px;font-weight:850;margin:2px 0}.tile .s{font-size:12px;color:var(--mut)}
+.buckets{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.buckets table{border-collapse:collapse;width:100%}.buckets th,.buckets td{padding:5px 8px;text-align:right;border-bottom:1px solid #eef1f7}.buckets th:first-child,.buckets td:first-child{text-align:left}
+.buckets th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.ctl input,.ctl select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;background:#fff}
+.ctl input{flex:1;min-width:180px}.cnt{color:var(--mut);font-size:12.5px;margin-left:auto}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.g{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
+table.g th{position:sticky;top:0;background:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.g td{padding:8px 10px;border-bottom:1px solid #eef1f7;vertical-align:middle;white-space:nowrap}
+table.g tr.day td{background:#fafbfd;font-weight:750;font-size:12px;color:var(--ink2);letter-spacing:.03em}
+.tm b{font-weight:750}.tm .w{font-weight:850}.mut{color:var(--mut)}
+.pill{display:inline-block;min-width:22px;text-align:center;font-weight:800;font-size:11.5px;border-radius:5px;padding:2px 6px}
+.W{background:var(--winbg);color:var(--win)}.L{background:var(--lossbg);color:var(--loss)}.P{background:#eef1f7;color:var(--mut)}
+.edge{font-size:11.5px;color:var(--mut);margin-left:4px}.cl-model{color:var(--blue);font-weight:700}.cl-market{color:var(--mut)}
+.more{display:block;margin:12px auto 0;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 16px;font:inherit;cursor:pointer}
+.note{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Archive · every game graded</h1>
+  <div class="sub" id="sub"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="buckets" id="buckets"></div>
+  <div class="ctl">
+    <input id="q" placeholder="Search a team…" autocomplete="off">
+    <select id="res"><option value="">All results</option><option value="atsW">ATS wins</option><option value="atsL">ATS losses</option><option value="ouW">O/U wins</option><option value="ouL">O/U losses</option><option value="suL">Straight-up misses</option></select>
+    <select id="edge"><option value="0">Any edge</option><option value="2">Edge 2+ pts</option><option value="4">Edge 4+ pts</option><option value="7">Edge 7+ pts</option></select>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="tw"><table class="g"><thead><tr><th>Matchup</th><th>Final</th><th>DK spread</th><th>Model spread</th><th>Model pick (ATS)</th><th>ATS</th><th>DK total</th><th>Model total</th><th>O/U</th><th>Straight up</th><th>Closer line</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <button class="more" id="more" hidden>Show more days</button>
+  <div class="note">Walk-forward: each game day the model is refit on results through the day before, so every number is what the model would have said that morning. DK lines are the DraftKings spread and total ESPN posted for the game. Picks need at least a 0.5-point spread edge or a 1-point total edge. Injury adjustments are not replayed. At standard −110 pricing, 52.4% is break-even. A model's output, not betting advice.</div>
+</div>
+<script>
+const A = /*ARCHIVE*/null;
+const H = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const G = A.games;
+const rec = (k) => { let w = 0, l = 0, p = 0; G.forEach(g => { if (g[k] === "W") w++; else if (g[k] === "L") l++; else if (g[k] === "P") p++; }); return {w, l, p, pct: w / Math.max(w + l, 1)}; };
+const pct = x => (x * 100).toFixed(1) + "%";
+const ats = rec("ats"), ou = rec("ou"), su = rec("su");
+const cm = G.filter(g => g.closer === "model").length, ck = G.filter(g => g.closer === "market").length;
+document.getElementById("sub").textContent = `${A.season}-${String(A.season + 1).slice(2)} season · ${G.length.toLocaleString()} finished D-I games · updated ${A.built.replace("T", " ")} UTC`;
+document.getElementById("tiles").innerHTML = [
+  ["Against the spread", `${ats.w}-${ats.l}${ats.p ? "-" + ats.p : ""}`, `${pct(ats.pct)} · model's side vs DraftKings`],
+  ["Over / under", `${ou.w}-${ou.l}${ou.p ? "-" + ou.p : ""}`, `${pct(ou.pct)} · model total vs DraftKings`],
+  ["Straight up", `${su.w}-${su.l}`, `${pct(su.pct)} · model's favorite won`],
+  ["Closer to the final margin", `Model ${cm} · DK ${ck}`, `${pct(cm / Math.max(cm + ck, 1))} of games the model line was closer`],
+].map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
+const bk = [[0.5, 2], [2, 4], [4, 7], [7, 99]];
+const bRow = (lab, key, edgeKey) => `<tr><td>${lab}</td>${bk.map(([lo, hi]) => { const s = G.filter(g => g[key] && g[key] !== "P" && Math.abs(g[edgeKey]) >= lo && Math.abs(g[edgeKey]) < hi); const w = s.filter(g => g[key] === "W").length; return `<td>${w}-${s.length - w} <span class="mut">${s.length ? pct(w / s.length) : "–"}</span></td>`; }).join("")}</tr>`;
+document.getElementById("buckets").innerHTML = `<table><tr><th>By size of edge</th><th>0.5–2 pts</th><th>2–4 pts</th><th>4–7 pts</th><th>7+ pts</th></tr>${bRow("ATS", "ats", "edge")}${bRow("O/U", "ou", "tot_edge")}</table>`;
+const sp = (v, g) => v == null ? `<span class="mut">–</span>` : v === 0 ? "PK" : v < 0 ? `${H(g.home)} ${v}` : `${H(g.away)} -${v}`;
+let days = 7;
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase(), res = document.getElementById("res").value, me = +document.getElementById("edge").value;
+  const f = G.filter(g => (!q || (g.away + " " + g.home + " " + g.an + " " + g.hn).toLowerCase().includes(q))
+    && (!res || (res === "suL" ? g.su === "L" : g[res.slice(0, -1)] === res.slice(-1)))
+    && (!me || (res.startsWith("ou") ? Math.abs(g.tot_edge || 0) >= me : Math.abs(g.edge || 0) >= me)));
+  const dates = [...new Set(f.map(g => g.date))], show = new Set(q || res || me ? dates.slice(0, Math.max(days, 60)) : dates.slice(0, days));
+  let html = "", last = "";
+  f.filter(g => show.has(g.date)).forEach(g => {
+    if (g.date !== last) { last = g.date; html += `<tr class="day"><td colspan="11">${new Date(g.date + "T12:00").toLocaleDateString([], {weekday: "short", month: "short", day: "numeric", year: "numeric"})}</td></tr>`; }
+    const aw = g.as > g.hs;
+    const pick = g.ats_pick ? `${H(g[g.ats_pick])}<span class="edge">+${Math.abs(g.edge).toFixed(1)} pts</span>` : `<span class="mut">no edge</span>`;
+    const ouPick = g.ou_pick ? `${g.ou_pick === "O" ? "Over" : "Under"} <span class="pill ${g.ou}">${g.ou}</span>` : `<span class="mut">–</span>`;
+    html += `<tr><td class="tm"><b class="${aw ? "w" : ""}">${H(g.away)}</b> <span class="mut">${g.neutral ? "vs" : "at"}</span> <b class="${aw ? "" : "w"}">${H(g.home)}</b></td>
+      <td>${g.as}-${g.hs}</td><td>${sp(g.spread, g)}</td><td>${sp(g.fair, g)}</td><td>${pick}</td>
+      <td>${g.ats ? `<span class="pill ${g.ats}">${g.ats}</span>` : `<span class="mut">–</span>`}</td>
+      <td>${g.total ?? `<span class="mut">–</span>`}</td><td>${g.fair_total ?? "–"}</td><td>${ouPick}</td>
+      <td>${H(g[g.su_pick])} <span class="pill ${g.su}">${g.su}</span></td>
+      <td class="cl-${g.closer || ""}">${g.closer === "model" ? "Model" : g.closer === "market" ? "DK" : g.closer === "tie" ? "Tie" : "–"}</td></tr>`;
+  });
+  document.getElementById("tb").innerHTML = html || `<tr><td colspan="11" class="mut">No games match.</td></tr>`;
+  document.getElementById("cnt").textContent = `${f.length.toLocaleString()} games`;
+  document.getElementById("more").hidden = show.size >= dates.length;
+}
+["q", "res", "edge"].forEach(id => document.getElementById(id).addEventListener(id === "q" ? "input" : "change", render));
+document.getElementById("more").onclick = () => { days += 7; render(); };
+render();
+</script>
+</body>
+</html>

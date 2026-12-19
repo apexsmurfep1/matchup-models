@@ -13,4 +13,5 @@ if [ -n "${ODDS_API_KEY:-}" ]; then python -m cbb.build build --odds live 2>&1 |
 # Odds API out of credits or no key: fall back to the DraftKings lines ESPN publishes
 if [ -z "${ODDS_API_KEY:-}" ] || grep -q "live odds unavailable" /tmp/cbb_build.log; then python -m cbb.build build --odds cached; fi
 cp output/cbb.html ../static/cbb/index.html
+python -W ignore -m cbb.archive ../static/cbb/archive/index.html || echo "CBB archive step failed"
 echo "CBB page built"
