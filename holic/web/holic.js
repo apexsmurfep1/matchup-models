@@ -248,7 +248,6 @@ function setupVs(rows, d, mx) {
     rank[k] = { m, n: vs.length };
   }));
   const byName = [...rows].sort((a, b) => (a.name || a.abbr).localeCompare(b.name || b.abbr));
-  const opts = (sel) => byName.map((r) => `<option value="${esc(r.team)}"${r.team === sel ? " selected" : ""}>${esc(r.name || r.abbr)} (${esc(r.abbr)})</option>`).join("");
   let A = (rows[0] || {}).team, B = (rows[1] || {}).team;
   try { const sv = JSON.parse(localStorage.getItem("vs-" + META.sport) || "null"); if (sv && rows.some((r) => r.team === sv[0]) && rows.some((r) => r.team === sv[1])) [A, B] = sv; } catch (e) {}
   const panel = $("#vs-panel");
@@ -329,14 +328,25 @@ function setupVs(rows, d, mx) {
         <div class="vs-b ${wb ? "vs-win" : ""}"><span class="vs-bar"><i style="width:${w(vb)}%"></i></span>${rb ? `<span class="vs-rk ${tier(rb, R.n)}">#${rb}</span>` : ""}<span class="vs-v">${show(vb, dp, sg)}</span></div></div>`; }).join("")}</div>`).join("");
     const head = (r) => `<div class="vs-h">${logo(r.team, 40)}<div><div class="vs-n">${esc(r.name || r.abbr)}</div><div class="muted small">${esc(r.record || "")}${r.vs && r.vs.home ? ` · home ${r.vs.home} · away ${r.vs.away} · within 5: ${r.vs.close}` : ""}</div></div></div>`;
     const recent = (r) => `<div class="vs-form">${formSpark(r.form, mx)}<div class="vs-games">${(r.form || []).slice().reverse().map((x) => `<span class="${x.pm > 0 ? "good" : x.pm < 0 ? "bad" : ""}">${esc(x.d)} ${x.h ? "vs" : "@"} ${esc(x.opp)} ${x.pm > 0 ? "W" : x.pm < 0 ? "L" : "T"} ${x.pm > 0 ? "+" : ""}${fmt(x.pm, 0)}</span>`).join("")}</div></div>`;
-    panel.innerHTML = `<div class="vs-top"><select id="vs-a">${opts(A)}</select><button type="button" id="vs-sw" title="Swap">⇄</button><select id="vs-b">${opts(B)}</select><button type="button" class="vs-x" id="vs-x">Close</button></div>
+    const lab = (r) => `${r.name || r.abbr} (${r.abbr})`;
+    panel.innerHTML = `<datalist id="vs-list">${byName.map((r) => `<option value="${esc(lab(r))}"></option>`).join("")}</datalist>
+      <div class="vs-top"><input id="vs-a" list="vs-list" type="search" autocomplete="off" placeholder="Search a team…" value="${esc(lab(a))}"><button type="button" id="vs-sw" title="Swap">⇄</button><input id="vs-b" list="vs-list" type="search" autocomplete="off" placeholder="Search a team…" value="${esc(lab(b))}"><button type="button" class="vs-x" id="vs-x">Close</button></div>
       <div class="vs-heads">${head(a)}<div class="vs-tally"><b>${edgeA}</b><span>stat edges</span><b>${edgeB}</b></div>${head(b)}</div>
       ${analysis(a, b)}
       ${body}
       <div class="vs-g"><h4>Last 10 games</h4><div class="vs-recent">${recent(a)}${recent(b)}</div></div>
       <p class="note">Season to date. The bold side is better on that stat; #rank is among all ${rows.length} teams (green = top 10%, red = bottom 10%). Pace and 3PA rate are style, not better or worse, so they don't count toward the edge tally.</p>`;
-    $("#vs-a").onchange = (e) => { A = e.target.value; draw(); };
-    $("#vs-b").onchange = (e) => { B = e.target.value; draw(); };
+    const pick = (inp, set) => {
+      const find = (q) => { q = q.trim().toLowerCase(); if (!q) return null;
+        return rows.find((r) => lab(r).toLowerCase() === q) || rows.find((r) => (r.abbr || "").toLowerCase() === q)
+          || (rows.filter((r) => lab(r).toLowerCase().includes(q)).length === 1 ? rows.find((r) => lab(r).toLowerCase().includes(q)) : null); };
+      inp.addEventListener("focus", () => inp.select());
+      inp.addEventListener("input", () => { const r = find(inp.value); if (r && lab(r) === inp.value) { set(r.team); draw(); } });
+      inp.addEventListener("change", () => { const r = find(inp.value); if (r) { set(r.team); draw(); } });
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { const r = find(inp.value); if (r) { set(r.team); draw(); } } });
+    };
+    pick($("#vs-a"), (t) => (A = t));
+    pick($("#vs-b"), (t) => (B = t));
     $("#vs-sw").onclick = () => { [A, B] = [B, A]; draw(); };
     $("#vs-x").onclick = () => { panel.hidden = true; };
     panel.querySelectorAll("[data-site]").forEach((bt) => (bt.onclick = () => { SITE = bt.dataset.site; draw(); }));
