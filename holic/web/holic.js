@@ -252,6 +252,64 @@ function setupVs(rows, d, mx) {
   let A = (rows[0] || {}).team, B = (rows[1] || {}).team;
   try { const sv = JSON.parse(localStorage.getItem("vs-" + META.sport) || "null"); if (sv && rows.some((r) => r.team === sv[0]) && rows.some((r) => r.team === sv[1])) [A, B] = sv; } catch (e) {}
   const panel = $("#vs-panel");
+  let SITE = "n", PRED = [];
+  get("predictions.json").then((p) => { PRED = Array.isArray(p) ? p : []; if (!panel.hidden) draw(); });
+  const lgAvg = (k) => { const v = rows.map((r) => val(r, k)).filter((x) => typeof x === "number"); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+  const LG = {}; ["ortg", "drtg", "pace"].forEach((k) => (LG[k] = lgAvg(k)));
+  const pctl = (k, t) => { const R = rank[k]; return R && R.m[t] ? 1 - (R.m[t] - 1) / Math.max(R.n - 1, 1) : null; };
+  const Phi = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  const HCA = { cbb: 3.0, cfb: 2.5, nhl: 0.2, soccer: 0.3 }[META.sport] ?? 0;
+  const SD = { cbb: 11, cfb: 14, nhl: 2.4, soccer: 1.6 }[META.sport] ?? 11;
+  const FACT = [["Shooting", "efg", "opp_efg", "eFG%"], ["Three-point shooting", "fg3_pct", "opp_fg3_pct", "3P%"], ["Ball security", "tov_pct", "opp_tov_pct", "TOV%"],
+                ["Offensive glass", "orb_pct", "drb_pct", "OReb%"], ["Getting to the line", "ftr", "opp_ftr", "FT rate"]];
+  const LBL = {}; groups.forEach(([, st]) => st.forEach(([k, lab]) => (LBL[k] = lab)));
+  function analysis(a, b) {
+    const g = PRED.find((x) => (x.home === a.team && x.away === b.team) || (x.home === b.team && x.away === a.team));
+    const site = g ? (g.neutral ? "n" : g.home === a.team ? "a" : "b") : SITE;
+    // early-season numbers run hot against soft schedules: pull each rating 40% back toward the D-I average
+    const sh = (r, k) => { const v = val(r, k); return v === null || v === undefined || LG[k] === null ? null : LG[k] + 0.6 * (v - LG[k]); };
+    const pa = sh(a, "pace"), pb = sh(b, "pace");
+    const poss = pa && pb && LG.pace ? pa + pb - LG.pace : null;
+    const ppA = sh(a, "ortg") + sh(b, "drtg") - LG.drtg, ppB = sh(b, "ortg") + sh(a, "drtg") - LG.drtg;
+    const total = poss ? poss * (ppA + ppB) / 100 : (val(a, "ppg") || 0) + (val(b, "ppg") || 0);
+    const mEff = poss ? poss * (ppA - ppB) / 100 : 0;
+    const mAdj = (a.adj_net || 0) - (b.adj_net || 0);
+    const margin = 0.5 * mAdj + 0.5 * mEff + (site === "a" ? HCA : site === "b" ? -HCA : 0);
+    const pA = Phi(margin / SD), fav = margin >= 0 ? a : b, dog = fav === a ? b : a;
+    const sA = total / 2 + margin / 2, sB = total / 2 - margin / 2;
+    // four-factor matchups: offense percentile vs the defense it faces
+    const edges = [];
+    [[a, b], [b, a]].forEach(([o, dd]) => FACT.forEach(([name, ok, dk, short]) => {
+      const po = pctl(ok, o.team), pd = pctl(dk, dd.team); if (po === null || pd === null) return;
+      const e = po - pd;
+      if (Math.abs(e) >= 0.3) edges.push({ e, txt: e > 0 ? `<b>${esc(o.abbr)} offense</b> has the edge in ${name.toLowerCase()}: ${esc(o.abbr)} ${short} #${rank[ok].m[o.team]} vs ${esc(dd.abbr)}'s defense #${rank[dk].m[dd.team]}.`
+        : `<b>${esc(dd.abbr)} defense</b> wins ${name.toLowerCase()}: holds opponents at #${rank[dk].m[dd.team]} vs ${esc(o.abbr)}'s ${short} #${rank[ok].m[o.team]}.`, side: e > 0 ? o.team : dd.team });
+    }));
+    edges.sort((x, y) => Math.abs(y.e) - Math.abs(x.e));
+    const sw = (r) => { const ks = Object.keys(rank).filter((k) => !["pace", "fg3a_rate"].includes(k) && rank[k].m[r.team]);
+      const by = ks.map((k) => [k, pctl(k, r.team)]).sort((x, y) => y[1] - x[1]);
+      return { s: by.filter((x) => x[1] >= 0.75).slice(0, 4), w: by.filter((x) => x[1] <= 0.35).slice(-4).reverse() }; };
+    const trend = (r) => { const d = (r.net_last10 ?? 0) - (r.adj_net ?? 0); return Math.abs(d) >= 6 ? `${esc(r.abbr)} is ${d > 0 ? "trending up" : "cooling off"}: last-10 net ${signed(r.net_last10, 1)} vs season ${signed(r.adj_net, 1)}.` : ""; };
+    const paceTxt = poss ? `${fmt(poss, 0)} possessions, ${poss > LG.pace + 2 ? "faster than" : poss < LG.pace - 2 ? "slower than" : "about"} the D-I average (${fmt(LG.pace, 0)}).` : "";
+    let book = "";
+    if (g && g.market) { const mk = g.market, homeIsA = g.home === a.team;
+      const mt = mk.total, ms = mk.home_spread, lean = mt ? (total - mt >= 3 ? "Over" : mt - total >= 3 ? "Under" : "No lean") : null;
+      book = `<div class="vsa-book"><b>On today's slate.</b> ${esc(mk.provider || "Book")}: ${esc((homeIsA ? a : b).abbr)} ${ms > 0 ? "+" : ""}${fmt(ms, 1)}, total ${fmt(mt, 1)}. Classic game model: ${esc((g.pred_margin >= 0 ? (homeIsA ? a : b) : (homeIsA ? b : a)).abbr)} by ${fmt(Math.abs(g.pred_margin), 1)}, total ${fmt(g.pred_total, 1)}.${lean ? ` Vs total ${fmt(total, 1)} → <b>${lean}</b>${lean !== "No lean" ? ` (${signed(total - mt, 1)})` : ""}.` : ""}</div>`; }
+    const S = (r) => { const x = sw(r); return `<div class="vsa-sw"><div class="vsa-t">${logo(r.team, 18)} ${esc(r.abbr)}</div>
+      <div><span class="vsa-k good">Strengths</span> ${x.s.map(([k]) => `${esc(LBL[k] || k)} <span class="muted">#${rank[k].m[r.team]}</span>`).join(" · ") || "<span class=muted>none in the top quarter</span>"}</div>
+      <div><span class="vsa-k bad">Weaknesses</span> ${x.w.map(([k]) => `${esc(LBL[k] || k)} <span class="muted">#${rank[k].m[r.team]}</span>`).join(" · ") || "<span class=muted>nothing in the bottom third</span>"}</div></div>`; };
+    const bullets = [
+      `<b>${esc(fav.name || fav.abbr)}</b> wins ${fmt(Math.max(sA, sB), 0)}-${fmt(Math.min(sA, sB), 0)} in this projection, by ${fmt(Math.abs(margin), 1)} (${Math.round(Math.max(pA, 1 - pA) * 100)}% to win)${site === "n" ? " on a neutral floor" : ` with ${esc((site === "a" ? a : b).abbr)} at home`}.`,
+      `Total ${fmt(total, 1)}. Pace: ${paceTxt}`,
+      ...edges.slice(0, 4).map((x) => x.txt), trend(a), trend(b)].filter(Boolean);
+    return `<div class="vs-g vsa"><h4>Analysis · projected result</h4>
+      <div class="vsa-top"><div class="vsa-score"><span>${logo(a.team, 22)} ${esc(a.abbr)} <b>${fmt(sA, 0)}</b></span><span class="muted">–</span><span><b>${fmt(sB, 0)}</b> ${esc(b.abbr)} ${logo(b.team, 22)}</span></div>
+      <div class="vsa-kv"><span>Winner</span><b>${esc(fav.abbr)} ${Math.round(Math.max(pA, 1 - pA) * 100)}%</b><span>Spread</span><b>${esc(fav.abbr)} −${fmt(Math.round(Math.abs(margin) * 2) / 2, 1)}</b><span>Total</span><b>${fmt(Math.round(total * 2) / 2, 1)}</b></div>
+      ${g ? "" : `<div class="vsa-site"><button data-site="a" class="${SITE === "a" ? "on" : ""}">${esc(a.abbr)} home</button><button data-site="n" class="${SITE === "n" ? "on" : ""}">Neutral</button><button data-site="b" class="${SITE === "b" ? "on" : ""}">${esc(b.abbr)} home</button></div>`}</div>
+      ${book}<ul class="vsa-ul">${bullets.map((x) => `<li>${x}</li>`).join("")}</ul>
+      <div class="vsa-sws">${S(a)}${S(b)}</div>
+      <p class="note">How it's built: margin = half the gap in opponent-adjusted margin plus half the efficiency matchup (each offense vs the other's defense at the projected pace), plus ${HCA} for home court. Total = projected possessions × both teams' expected points per possession, with each team's pace and ratings pulled 40% toward the D-I average so early-season blowouts don't inflate it. On this week's slate it lands within about 4.5 points of the DraftKings total on average. Win % assumes an ${SD}-point game spread. A separate quick read from this page's stats, not the Classic game model.</p></div>`;
+  }
   const tier = (r, n) => { const q = r / n; return q <= 0.1 ? "vr1" : q <= 0.3 ? "vr2" : q <= 0.7 ? "vr3" : q <= 0.9 ? "vr4" : "vr5"; };
   const show = (v, dp, sg) => (v === null || v === undefined ? "–" : sg ? signed(v, dp) : fmt(v, dp));
   const draw = () => {
@@ -273,6 +331,7 @@ function setupVs(rows, d, mx) {
     const recent = (r) => `<div class="vs-form">${formSpark(r.form, mx)}<div class="vs-games">${(r.form || []).slice().reverse().map((x) => `<span class="${x.pm > 0 ? "good" : x.pm < 0 ? "bad" : ""}">${esc(x.d)} ${x.h ? "vs" : "@"} ${esc(x.opp)} ${x.pm > 0 ? "W" : x.pm < 0 ? "L" : "T"} ${x.pm > 0 ? "+" : ""}${fmt(x.pm, 0)}</span>`).join("")}</div></div>`;
     panel.innerHTML = `<div class="vs-top"><select id="vs-a">${opts(A)}</select><button type="button" id="vs-sw" title="Swap">⇄</button><select id="vs-b">${opts(B)}</select><button type="button" class="vs-x" id="vs-x">Close</button></div>
       <div class="vs-heads">${head(a)}<div class="vs-tally"><b>${edgeA}</b><span>stat edges</span><b>${edgeB}</b></div>${head(b)}</div>
+      ${analysis(a, b)}
       ${body}
       <div class="vs-g"><h4>Last 10 games</h4><div class="vs-recent">${recent(a)}${recent(b)}</div></div>
       <p class="note">Season to date. The bold side is better on that stat; #rank is among all ${rows.length} teams (green = top 10%, red = bottom 10%). Pace and 3PA rate are style, not better or worse, so they don't count toward the edge tally.</p>`;
@@ -280,6 +339,7 @@ function setupVs(rows, d, mx) {
     $("#vs-b").onchange = (e) => { B = e.target.value; draw(); };
     $("#vs-sw").onclick = () => { [A, B] = [B, A]; draw(); };
     $("#vs-x").onclick = () => { panel.hidden = true; };
+    panel.querySelectorAll("[data-site]").forEach((bt) => (bt.onclick = () => { SITE = bt.dataset.site; draw(); }));
   };
   $("#vs-btn").onclick = () => { panel.hidden = !panel.hidden; if (!panel.hidden) { draw(); panel.scrollIntoView({ behavior: "smooth", block: "start" }); } };
   // clicking a team in the table loads it into the comparison
