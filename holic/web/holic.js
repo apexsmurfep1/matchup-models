@@ -190,7 +190,8 @@ async function loadTeams() {
   el.innerHTML = isTennis() ? `<p class="note">Last 12 months, players with 15+ matches. <b>Adj</b> is the average game margin per match; Elo updates after every match with the game margin. Click a column to sort.</p>
     <div class="prop-controls"><label>Tour <select id="t-lg"><option value="atp">ATP</option><option value="wta">WTA</option></select></label><label>Player <input id="t-q" type="search" placeholder="Search"></label></div>
     <div class="rank-strip" id="rank-strip"></div><div class="table-wrap"><table id="teams-table" class="data"></table></div>` : `<p class="note">Season to date. <b>Adj</b> is the average per-game margin (${esc(unit)}) after correcting for opponent strength and home edge, the same opponent adjustment NBAholic applies to net rating. Click a column to sort.</p>
-    <div class="prop-controls">${leagues ? `<label>League <select id="t-lg">${leagues.map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>` : ""}<label>Team <input id="t-q" type="search" placeholder="Search"></label></div>
+    <div class="prop-controls">${leagues ? `<label>League <select id="t-lg">${leagues.map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>` : ""}<label>Team <input id="t-q" type="search" placeholder="Search"></label><button type="button" class="vs-btn" id="vs-btn">Vs ⇄</button></div>
+    <div id="vs-panel" hidden></div>
     <div class="rank-strip" id="rank-strip"></div><div class="table-wrap"><table id="teams-table" class="data"></table></div>`;
   if (isTennis()) META.leagues = null;
   rows.forEach((r) => { r.record = META.draws ? `${r.w}-${r.d}-${r.l}` : `${r.w}-${r.l}`; r.form_sum = r.form && r.form.length ? r.form.reduce((a, g) => a + (g.adj || 0), 0) / r.form.length : null; });
@@ -219,6 +220,74 @@ async function loadTeams() {
   };
   ["t-lg", "t-q"].forEach((id) => $("#" + id) && $("#" + id).addEventListener("input", draw));
   draw();
+  if ($("#vs-btn")) setupVs(rows, d, mx);
+}
+
+/* ---------- Vs: two teams side by side ---------- */
+function vsStats(d) {
+  const tc = META.team_cols || [];
+  if (META.sport === "cbb") return [
+    ["Ratings", [["adj_net", "Adjusted margin", 1, d, true], ["net_last10", "Last 10 net", 1, d, true], ["sos", "Strength of schedule", 1, d, true], ["elo", "Elo", 1, 0]]],
+    ["Scoring", [["ppg", "Points per game", 1, 1], ["opp_ppg", "Points allowed", -1, 1], ["margin", "Avg margin", 1, 1, true]]],
+    ["Efficiency", [["ortg", "Offensive rating", 1, 1], ["drtg", "Defensive rating", -1, 1], ["net", "Net rating", 1, 1, true], ["pace", "Pace (poss/40)", 0, 1]]],
+    ["Shooting", [["efg", "eFG%", 1, 1], ["fg_pct", "FG%", 1, 1], ["fg3_pct", "3P%", 1, 1], ["ft_pct", "FT%", 1, 1], ["fg3a_rate", "3PA rate", 0, 1], ["fg3m", "3PM per game", 1, 1], ["ftr", "FT rate", 1, 1]]],
+    ["Ball & glass", [["tov_pct", "Turnover %", -1, 1], ["tov", "Turnovers per game", -1, 1], ["orb_pct", "Off. rebound %", 1, 1], ["drb_pct", "Def. rebound %", 1, 1], ["reb", "Rebounds per game", 1, 1], ["ast", "Assists per game", 1, 1], ["ast_rate", "Assisted FG %", 1, 1]]],
+    ["Defense", [["opp_efg", "Opp eFG%", -1, 1], ["opp_fg_pct", "Opp FG%", -1, 1], ["opp_fg3_pct", "Opp 3P%", -1, 1], ["opp_tov_pct", "Forced turnover %", 1, 1], ["opp_ftr", "Opp FT rate", -1, 1], ["stl", "Steals per game", 1, 1], ["blk", "Blocks per game", 1, 1], ["opp_reb", "Opp rebounds per game", -1, 1]]],
+  ];
+  return [["Ratings", [["adj_net", "Adjusted margin", 1, d, true], ["net_last10", "Last 10 net", 1, d, true], ["sos", "Strength of schedule", 1, d, true], ["elo", "Elo", 1, 0]]],
+          ["Team stats", tc.map((c) => [c.key, c.label, 0, d === 2 ? 2 : 1])]];
+}
+function setupVs(rows, d, mx) {
+  const val = (r, k) => (r[k] !== undefined && r[k] !== null ? r[k] : r.vs ? r.vs[k] : null);
+  const groups = vsStats(d);
+  const rank = {};
+  groups.forEach(([, st]) => st.forEach(([k, , dir]) => {
+    const vs = rows.map((r) => [r.team, val(r, k)]).filter((x) => x[1] !== null && x[1] !== undefined);
+    vs.sort((a, b) => (dir < 0 ? a[1] - b[1] : b[1] - a[1]));
+    const m = {}; let prev = null, rk = 0; vs.forEach(([t, v], i) => { if (v !== prev) rk = i + 1; prev = v; m[t] = rk; });
+    rank[k] = { m, n: vs.length };
+  }));
+  const byName = [...rows].sort((a, b) => (a.name || a.abbr).localeCompare(b.name || b.abbr));
+  const opts = (sel) => byName.map((r) => `<option value="${esc(r.team)}"${r.team === sel ? " selected" : ""}>${esc(r.name || r.abbr)} (${esc(r.abbr)})</option>`).join("");
+  let A = (rows[0] || {}).team, B = (rows[1] || {}).team;
+  try { const sv = JSON.parse(localStorage.getItem("vs-" + META.sport) || "null"); if (sv && rows.some((r) => r.team === sv[0]) && rows.some((r) => r.team === sv[1])) [A, B] = sv; } catch (e) {}
+  const panel = $("#vs-panel");
+  const tier = (r, n) => { const q = r / n; return q <= 0.1 ? "vr1" : q <= 0.3 ? "vr2" : q <= 0.7 ? "vr3" : q <= 0.9 ? "vr4" : "vr5"; };
+  const show = (v, dp, sg) => (v === null || v === undefined ? "–" : sg ? signed(v, dp) : fmt(v, dp));
+  const draw = () => {
+    const a = rows.find((r) => r.team === A), b = rows.find((r) => r.team === B);
+    if (!a || !b) return;
+    localStorage.setItem("vs-" + META.sport, JSON.stringify([A, B]));
+    let edgeA = 0, edgeB = 0;
+    const body = groups.map(([g, st]) => `<div class="vs-g"><h4>${esc(g)}</h4>${st.map(([k, lab, dir, dp, sg]) => {
+      const va = val(a, k), vb = val(b, k); if ((va === null || va === undefined) && (vb === null || vb === undefined)) return "";
+      const R = rank[k] || { m: {}, n: 0 }, ra = R.m[a.team], rb = R.m[b.team];
+      let wa = false, wb = false;
+      if (dir && va !== null && vb !== null && va !== vb) { wa = dir > 0 ? va > vb : va < vb; wb = !wa; wa ? edgeA++ : edgeB++; }
+      const lo = Math.min(va ?? 0, vb ?? 0), hi = Math.max(va ?? 0, vb ?? 0), span = Math.max(Math.abs(lo), Math.abs(hi), 1e-9);
+      const w = (v) => Math.max(4, Math.abs(v ?? 0) / span * 100);
+      return `<div class="vs-r"><div class="vs-a ${wa ? "vs-win" : ""}"><span class="vs-v">${show(va, dp, sg)}</span>${ra ? `<span class="vs-rk ${tier(ra, R.n)}">#${ra}</span>` : ""}<span class="vs-bar"><i style="width:${w(va)}%"></i></span></div>
+        <div class="vs-l">${esc(lab)}</div>
+        <div class="vs-b ${wb ? "vs-win" : ""}"><span class="vs-bar"><i style="width:${w(vb)}%"></i></span>${rb ? `<span class="vs-rk ${tier(rb, R.n)}">#${rb}</span>` : ""}<span class="vs-v">${show(vb, dp, sg)}</span></div></div>`; }).join("")}</div>`).join("");
+    const head = (r) => `<div class="vs-h">${logo(r.team, 40)}<div><div class="vs-n">${esc(r.name || r.abbr)}</div><div class="muted small">${esc(r.record || "")}${r.vs && r.vs.home ? ` · home ${r.vs.home} · away ${r.vs.away} · within 5: ${r.vs.close}` : ""}</div></div></div>`;
+    const recent = (r) => `<div class="vs-form">${formSpark(r.form, mx)}<div class="vs-games">${(r.form || []).slice().reverse().map((x) => `<span class="${x.pm > 0 ? "good" : x.pm < 0 ? "bad" : ""}">${esc(x.d)} ${x.h ? "vs" : "@"} ${esc(x.opp)} ${x.pm > 0 ? "W" : x.pm < 0 ? "L" : "T"} ${x.pm > 0 ? "+" : ""}${fmt(x.pm, 0)}</span>`).join("")}</div></div>`;
+    panel.innerHTML = `<div class="vs-top"><select id="vs-a">${opts(A)}</select><button type="button" id="vs-sw" title="Swap">⇄</button><select id="vs-b">${opts(B)}</select><button type="button" class="vs-x" id="vs-x">Close</button></div>
+      <div class="vs-heads">${head(a)}<div class="vs-tally"><b>${edgeA}</b><span>stat edges</span><b>${edgeB}</b></div>${head(b)}</div>
+      ${body}
+      <div class="vs-g"><h4>Last 10 games</h4><div class="vs-recent">${recent(a)}${recent(b)}</div></div>
+      <p class="note">Season to date. The bold side is better on that stat; #rank is among all ${rows.length} teams (green = top 10%, red = bottom 10%). Pace and 3PA rate are style, not better or worse, so they don't count toward the edge tally.</p>`;
+    $("#vs-a").onchange = (e) => { A = e.target.value; draw(); };
+    $("#vs-b").onchange = (e) => { B = e.target.value; draw(); };
+    $("#vs-sw").onclick = () => { [A, B] = [B, A]; draw(); };
+    $("#vs-x").onclick = () => { panel.hidden = true; };
+  };
+  $("#vs-btn").onclick = () => { panel.hidden = !panel.hidden; if (!panel.hidden) { draw(); panel.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+  // clicking a team in the table loads it into the comparison
+  $("#teams-table").addEventListener("click", (e) => {
+    const tr = e.target.closest("tr"); if (!tr || panel.hidden) return;
+    const i = [...tr.parentNode.children].indexOf(tr); const abbr = (tr.querySelector(".team-cell b") || {}).textContent;
+    const r = rows.find((x) => x.abbr === abbr); if (r && r.team !== A) { B = A; A = r.team; draw(); }
+  });
 }
 
 /* ---------- props ---------- */

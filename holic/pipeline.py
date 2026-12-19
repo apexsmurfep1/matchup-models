@@ -64,6 +64,25 @@ def implied(*mls):
 
 
 # ----------------------------------------------------------------------------- teams
+def _vs_cbb(g):
+    """Season stat line for the Team ratings "Vs" comparison (totals-based ratios)."""
+    S = lambda c: float(g[c].sum()) if c in g else float("nan")
+    n = max(len(g), 1)
+    div = lambda a, b: a / b if b else float("nan")
+    poss = float(g["pace"].sum()) if "pace" in g else float("nan")
+    out = {"ppg": S("pts") / n, "opp_ppg": S("opp_pts") / n, "margin": S("margin") / n,
+           "fg_pct": 100 * div(S("FGM"), S("FGA")), "fg3_pct": 100 * div(S("FG3M"), S("FG3A")), "ft_pct": 100 * div(S("FTM"), S("FTA")),
+           "fg3m": S("FG3M") / n, "fta": S("FTA") / n, "reb": (S("OREB") + S("DREB")) / n, "ast": S("AST") / n,
+           "ast_rate": 100 * div(S("AST"), S("FGM")), "tov": S("TOV") / n, "stl": S("STL") / n, "blk": S("BLK") / n,
+           "drb_pct": 100 * div(S("DREB"), S("DREB") + S("OPP_OREB")), "opp_fg_pct": 100 * div(S("OPP_FGM"), S("OPP_FGA")),
+           "opp_fg3_pct": 100 * div(S("OPP_FG3M"), S("OPP_FG3A")), "opp_tov_pct": 100 * div(S("OPP_TOV"), poss),
+           "opp_ftr": 100 * div(S("OPP_FTM"), S("OPP_FGA")), "opp_reb": (S("OPP_OREB") + S("OPP_DREB")) / n,
+           "home": f"{int(((g['HOME'] == 1) & (g['margin'] > 0)).sum())}-{int(((g['HOME'] == 1) & (g['margin'] < 0)).sum())}" if "HOME" in g else None,
+           "away": f"{int(((g['HOME'] == 0) & (g['margin'] > 0)).sum())}-{int(((g['HOME'] == 0) & (g['margin'] < 0)).sum())}" if "HOME" in g else None,
+           "close": f"{int(((g['margin'].abs() <= 5) & (g['margin'] > 0)).sum())}-{int(((g['margin'].abs() <= 5) & (g['margin'] < 0)).sum())}"}
+    return {k: (round(v, 1) if isinstance(v, float) and v == v else (None if isinstance(v, float) else v)) for k, v in out.items()}
+
+
 def team_table(tg, elo_now, teams, sport):
     cur = tg[(tg["SEASON"] == tg.loc[tg["COMPLETED"] == 1, "SEASON"].max()) & (tg["COMPLETED"] == 1)].sort_values("GAME_DATE")
     elo = dict(zip(elo_now["TEAM"], elo_now["elo_now"]))
@@ -88,6 +107,8 @@ def team_table(tg, elo_now, teams, sport):
             row["pts"] = 3 * w + row["d"]
         for k, _, sc, dp in TEAM_COLS[sport]:
             row[k] = _r(g[k].mean() * sc, dp)
+        if sport == "cbb":
+            row["vs"] = _vs_cbb(g)
         rows.append(row)
     return sorted(rows, key=lambda r: -(r["adj_net"] or 0))
 
