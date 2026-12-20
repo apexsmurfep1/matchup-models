@@ -3508,63 +3508,63 @@
    ]
   },
   "live": {
-   "games": 137,
-   "pending": 14,
+   "games": 153,
+   "pending": 12,
    "spread": [
     {
      "min_edge": 0,
-     "games": 135,
-     "toward_pct": 0.3407,
-     "away_pct": 0.3926,
-     "flat_pct": 0.2667,
-     "avg_clv": 0.0,
+     "games": 151,
+     "toward_pct": 0.3642,
+     "away_pct": 0.3775,
+     "flat_pct": 0.2583,
+     "avg_clv": 0.026,
      "ats_pct_at_bet_line": 0.0
     },
     {
      "min_edge": 2,
-     "games": 62,
-     "toward_pct": 0.3548,
-     "away_pct": 0.371,
-     "flat_pct": 0.2742,
-     "avg_clv": -0.097,
+     "games": 68,
+     "toward_pct": 0.3676,
+     "away_pct": 0.3824,
+     "flat_pct": 0.25,
+     "avg_clv": -0.132,
      "ats_pct_at_bet_line": 0.0
     },
     {
      "min_edge": 3,
-     "games": 31,
-     "toward_pct": 0.3871,
-     "away_pct": 0.4194,
-     "flat_pct": 0.1935,
-     "avg_clv": -0.323,
+     "games": 34,
+     "toward_pct": 0.3824,
+     "away_pct": 0.4412,
+     "flat_pct": 0.1765,
+     "avg_clv": -0.412,
      "ats_pct_at_bet_line": 0.0
     }
    ],
    "total": [
     {
      "min_edge": 0,
-     "games": 137,
-     "toward_pct": 0.4161,
-     "away_pct": 0.4307,
-     "flat_pct": 0.1533,
-     "avg_clv": -0.131,
+     "games": 153,
+     "toward_pct": 0.4314,
+     "away_pct": 0.4118,
+     "flat_pct": 0.1569,
+     "avg_clv": -0.085,
      "ats_pct_at_bet_line": 0.0
     },
     {
      "min_edge": 3,
-     "games": 48,
-     "toward_pct": 0.5,
-     "away_pct": 0.3333,
-     "flat_pct": 0.1667,
-     "avg_clv": 0.458,
+     "games": 53,
+     "toward_pct": 0.5094,
+     "away_pct": 0.3208,
+     "flat_pct": 0.1698,
+     "avg_clv": 0.491,
      "ats_pct_at_bet_line": 0.0
     },
     {
      "min_edge": 5,
-     "games": 19,
-     "toward_pct": 0.4737,
-     "away_pct": 0.3684,
-     "flat_pct": 0.1579,
-     "avg_clv": 0.368,
+     "games": 20,
+     "toward_pct": 0.45,
+     "away_pct": 0.35,
+     "flat_pct": 0.2,
+     "avg_clv": 0.35,
      "ats_pct_at_bet_line": 0.0
     }
    ]
