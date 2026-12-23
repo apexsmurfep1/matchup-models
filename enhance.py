@@ -259,6 +259,20 @@ def main():
                 print(f"cfb unit players for {len(data['unit_players'])} teams")
             except Exception as ex:
                 print("cfb unit players failed:", ex)
+        if sport in ("nba", "cbb", "cfb"):
+            try:
+                import deep_more
+                root = Path(__file__).resolve().parent
+                if sport == "cfb":
+                    data["deep"] = deep_more.build_cfb(data, root)
+                else:
+                    rel = "nba/model/data/props.json" if sport == "nba" else "cbb/holic/data/props.json"
+                    pp = next((c for c in (SITE / rel, root / "static" / rel) if c.exists()), None)
+                    data["deep"] = deep_more.build_bb(data, sport, pp)
+                print(f"{sport} deep analysis on {len(data['deep'])} games")
+            except Exception as ex:
+                import traceback; traceback.print_exc()
+                print(f"{sport} deep analysis failed:", ex)
         if sport == "nfl":
             try:
                 import nfl_details

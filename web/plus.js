@@ -363,13 +363,26 @@
   const G = () => (typeof game === "function" ? game() : DATA.games[state.gi]);
   const col = t => (t.colors || [])[0] || "#64748b";
   const LAB = {pass_att: "Att", pass_cmp: "Cmp", pass_yds: "Pass yds", pass_td: "Pass TD", int: "INT", targets: "Tgt", rec: "Rec", rec_yds: "Rec yds",
-    carries: "Car", rush_yds: "Rush yds", rush_rec: "Rush+rec", anytime_td: "TD prob"};
-  const TAG = {"Elevated role": "tg-up", "Efficient": "tg-up", "Neutral": "tg-n", "Reduced role": "tg-dn", "Inefficient": "tg-dn", "Role unclear": "tg-q"};
+    carries: "Car", rush_yds: "Rush yds", rush_rec: "Rush+rec", anytime_td: "TD prob", min: "Min", pts: "Pts", reb: "Reb", ast: "Ast", fg3m: "3PM", pra: "P+R+A"};
+  const SPORT = (Object.values(DATA.deep)[0] || {}).sport || "nfl";
+  const SNAME = {nfl: "NFL", nba: "NBA", cbb: "college basketball", cfb: "college football"}[SPORT] || "";
+  const TAG = {"Elevated role": "tg-up", "Efficient": "tg-up", "Neutral": "tg-n", "Reduced role": "tg-dn", "Inefficient": "tg-dn", "Role unclear": "tg-q", "Hot stretch": "tg-up", "Cold stretch": "tg-dn"};
+  const FOOT = {
+    nfl: "A separate engine that only reads what is on this page (The Details, Play Book, weather and posted props) plus this season's usage. It never feeds the matchup model above, and its numbers can disagree with it. Leans: 8%+ from the line; TD leans compare the TD chance with the book's implied price.",
+    nba: "A separate engine that only reads what is on this page (ratings, pace, Unit vs Unit, rotation and injuries) plus posted props and recent minutes. It never feeds the matchup model above, and its numbers can disagree with it. Player points add up to the team's projected score. Leans: 8%+ from the line.",
+    cbb: "A separate engine that only reads what is on this page (ratings, pace, Unit vs Unit, rotation and injuries) plus recent minutes. It never feeds the matchup model above, and its numbers can disagree with it. Player points add up to the team's projected score. Leans show only when a book posts player lines (8%+ from the line).",
+    cfb: "A separate engine that reads this page's teams plus this season's team and player game logs. It never feeds the matchup model above, and its numbers can disagree with it. Players' shares weight the last 4 games 60% and the season 40%. Sportsbooks rarely post college player props, so most players show no lines."};
   function card(g) {
     const D = DATA.deep[g.game_id];
     if (!D) return "";
     const A = g.away, B = g.home, TA = D.teams[A.abbr], TB = D.teams[B.abbr];
-    const team = (t, X) => { const dr = X.drives, tot = Object.values(dr).reduce((s, v) => s + (v || 0), 0) || 1;
+    const gteam = (t, X) => { const tot = X.mix.reduce((s, m) => s + (m.v || 0), 0) || 1;
+      return `<div class="dp-t"><div class="dp-th" style="border-color:${col(t)}">${H(t.abbr)}</div>
+        <div class="dp-kv">${X.kv.map(([k, v]) => `<span>${H(k)}</span><b>${H(v)}</b>`).join("")}</div>
+        <div class="dp-dr">${X.mix.map(m => `<i style="width:${(m.v || 0) / tot * 100}%;background:${m.c}" title="${H(m.label)} ${m.v}"></i>`).join("")}</div>
+        <div class="dp-s">${H(X.mix_note)}</div></div>`; };
+    const team = (t, X) => X.kv ? gteam(t, X) : nteam(t, X);
+    const nteam = (t, X) => { const dr = X.drives, tot = Object.values(dr).reduce((s, v) => s + (v || 0), 0) || 1;
       const seg = (k, c, lab) => `<i style="width:${(dr[k] || 0) / tot * 100}%;background:${c}" title="${lab} ${dr[k]}"></i>`;
       return `<div class="dp-t"><div class="dp-th" style="border-color:${col(t)}">${H(t.abbr)}</div>
         <div class="dp-kv"><span>Plays</span><b>${X.plays}</b><span>Call mix</span><b>${Math.round(X.pass_rate * 100)}% pass · ${Math.round((1 - X.pass_rate) * 100)}% run</b>
@@ -378,15 +391,15 @@
         <div class="dp-s">~${X.n_drives} drives: ${dr.td} TD · ${dr.fg} FG · ${dr.punt} punt · ${dr.to} TO · ${dr.downs} downs</div></div>`; };
     const pl = D.players.map(p => `<tr><td><b>${H(p.name)}</b> <span class="dp-s">${H(p.team)} ${H(p.pos)}</span><div><span class="dp-tag ${TAG[p.tag] || "tg-n"}">${H(p.tag)}</span>${p.why ? ` <span class="dp-s">${H(p.why)}</span>` : ""}</div></td>
       <td>${Object.entries(p.proj).map(([k, v]) => `<span class="dp-st"><i>${LAB[k] || k}</i>${k === "anytime_td" ? Math.round(v * 100) + "%" : v}</span>`).join("")}</td>
-      <td>${(p.leans || []).map(l => `<span class="dp-ln ${l.lean === "Over" || l.lean === "Yes" ? "ln-o" : l.lean === "Under" || l.lean === "No" ? "ln-u" : "ln-n"}">${LAB[l.stat] || l.stat} ${l.stat === "anytime_td" ? "" : l.line + " "}${H(l.lean)}</span>`).join("") || `<span class="dp-s">No posted lines</span>`}</td></tr>`).join("");
+      <td>${(p.leans || []).map(l => `<span class="dp-ln ${l.lean === "Over" || l.lean === "Yes" ? "ln-o" : l.lean === "Under" || l.lean === "No" ? "ln-u" : "ln-n"}">${LAB[l.stat] || l.stat} ${l.stat === "anytime_td" ? "" : l.line + " "}${H(l.lean)}</span>`).join("") || `<span class="dp-s">${SPORT === "cfb" || SPORT === "cbb" ? "No lines posted" : "No posted lines"}</span>`}</td></tr>`).join("");
     return `<details class="card dd dp" data-dd="deep" ${window.__plusOpen && !window.__plusOpen.has("deep") && window.__deepSeen ? "" : "open"}><summary><span class="ddt">Deep analysis</span><span class="ddh">Projected game script</span></summary><div class="ddb">
       <div class="dp-score"><div><span style="color:${col(A)}">${H(A.abbr)}</span> <b>${D.score[A.abbr]}</b></div><div class="dp-vs">–</div><div><b>${D.score[B.abbr]}</b> <span style="color:${col(B)}">${H(B.abbr)}</span></div>
         <div class="dp-sm">Total ${D.total} · ${H(D.fav)} by ${Math.abs(D.margin)} · 1st half ${D.h1.total} (${H(A.abbr)} ${D.h1[A.abbr]}, ${H(B.abbr)} ${D.h1[B.abbr]})</div></div>
       <div class="dp-2">${team(A, TA)}${team(B, TB)}</div>
       <ul class="dp-notes">${D.notes.map(n => `<li>${H(n)}</li>`).join("")}</ul>
-      <div class="dp-h">Players · projected box score and leans vs posted lines</div>
+      <div class="dp-h">${D.players.length ? "Players · projected box score and leans vs posted lines" : ""}</div>
       <div class="dtl-tw"><table class="dp-pt"><thead><tr><th>Player · role</th><th>Projection</th><th>Vs lines</th></tr></thead><tbody>${pl}</tbody></table></div>
-      <div class="micro muted" style="margin-top:8px">A separate engine that only reads what is on this page (The Details, Play Book, weather and posted props) plus this season's usage. It never feeds the matchup model above, and its numbers can disagree with it. Leans: 8%+ from the line; TD leans compare the TD chance with the book's implied price.</div></div></details>`;
+      <div class="micro muted" style="margin-top:8px">${H(FOOT[SPORT] || FOOT.nfl)}</div></div></details>`;
   }
   setTimeout(() => { window.__deepSeen = true; if (window.__plusOpen) window.__plusOpen.add("deep"); }, 0);
   const prevC = window.commonCard;
@@ -400,21 +413,28 @@
     const pick = (o, keys) => Object.fromEntries(keys.filter(k => o && k in o).map(k => [k, o[k]]));
     const det = DATA.details && DATA.details.teams ? Object.fromEntries([g.away.abbr, g.home.abbr].map(t => [t, DATA.details.teams[ab(t)]])) : null;
     const pb = DATA.playbook && DATA.playbook.teams ? Object.fromEntries([g.away.abbr, g.home.abbr].map(t => { const X = DATA.playbook.teams[ab(t)] || {}; return [t, pick(X, ["style", "how", "who", "sit", "vs_type", "ol", "dl", "kick", "row"])]; })) : null;
+    const strip = t => t && Object.fromEntries(Object.entries(t).filter(([k]) => k !== "logo"));
+    if (SPORT !== "nfl") return JSON.stringify({game: {away: strip(g.away), home: strip(g.home), when: g.when || g.date, neutral: g.neutral, odds: g.odds, public_betting: g.public,
+      pace: g.pace, tale_of_the_tape: g.tape, unit_vs_unit: g.units, rotation: g.rotation}, deep_analysis: DATA.deep[g.game_id]});
     return JSON.stringify({game: {away: g.away, home: g.home, kickoff: g.kickoff, odds: g.odds, weather: g.weather, home_away: g.ha, public_betting: g.public},
       deep_analysis: DATA.deep[g.game_id], team_stats_value_rank: det, playbook: pb, detail_stat_labels: DATA.details && DATA.details.stats.map(s => [s.k, s.label])});
   }
+  const CHIPS = {nfl: ["1st-half total over/under?", "QB completions projection?", "Who's the best receiving prop?", "Will this game go over?"],
+    nba: ["1st-half total over/under?", "Best points prop?", "Who benefits from the injuries?", "Will this game go over?"],
+    cbb: ["1st-half total over/under?", "Who leads in scoring?", "Where's the biggest edge?", "Will this game go over?"],
+    cfb: ["1st-half total over/under?", "QB passing yards projection?", "Who gets the carries?", "Will this game go over?"]};
   function bar() {
     if (document.getElementById("dpchat")) return;
     const el = document.createElement("div"); el.id = "dpchat";
-    el.innerHTML = `<div id="dpans" hidden></div><form id="dpform"><input id="dpq" autocomplete="off" placeholder="Ask about this game: a player's completions, 1st-half total, who gets the carries…"><button type="submit">Ask</button></form>
-      <div class="dp-chips">${["1st-half total over/under?", "QB completions projection?", "Who's the best receiving prop?", "Will this game go over?"].map(c => `<button type="button" data-q="${H(c)}">${H(c)}</button>`).join("")}</div>`;
+    el.innerHTML = `<div id="dpans" hidden></div><form id="dpform"><input id="dpq" autocomplete="off" placeholder="${SPORT === "nba" || SPORT === "cbb" ? "Ask about this game: a player's points, 1st-half total, who wins the glass…" : "Ask about this game: a player's completions, 1st-half total, who gets the carries…"}"><button type="submit">Ask</button></form>
+      <div class="dp-chips">${(CHIPS[SPORT] || CHIPS.nfl).map(c => `<button type="button" data-q="${H(c)}">${H(c)}</button>`).join("")}</div>`;
     document.body.appendChild(el); document.body.classList.add("has-dpchat");
     const ans = el.querySelector("#dpans");
     async function ask(q) {
       if (!sample || busy || !q.trim()) return;
       busy = true; ans.hidden = false; ans.textContent = "Thinking…"; ctrl = new AbortController();
       const g = G();
-      const prompt = `You answer betting-analysis questions about ONE NFL game using ONLY the JSON below, which is everything shown on the page (team stats with league ranks, play-book tendencies, weather, odds, public betting, and a separate "deep_analysis" game-script projection with player projections and leans vs posted prop lines). Rules: answer the question directly first with a number or lean, then 2-4 short bullet reasons citing figures from the data. If the data doesn't cover something, say so and give your best estimate from related numbers, labelled as an estimate. For 1st-half or quarter questions use deep_analysis.h1 and h1_share. Keep it under 140 words, plain text with simple dashes for bullets. Never claim certainty; this is model output, not betting advice.\n\nQUESTION: ${q}\n\nDATA: ${context(g)}`;
+      const prompt = `You answer betting-analysis questions about ONE ${SNAME} game using ONLY the JSON below, which is everything shown on the page (${SPORT === "nfl" ? "team stats with league ranks, play-book tendencies, weather" : "ratings, pace, tale of the tape, unit-vs-unit edges, rotations with per-game stats and injury status"}, odds, public betting, and a separate "deep_analysis" game-script projection with player projections and leans vs posted prop lines). Rules: answer the question directly first with a number or lean, then 2-4 short bullet reasons citing figures from the data. If the data doesn't cover something, say so and give your best estimate from related numbers, labelled as an estimate. For 1st-half or quarter questions use deep_analysis.h1 and h1_share. Keep it under 140 words, plain text with simple dashes for bullets. Never claim certainty; this is model output, not betting advice.\n\nQUESTION: ${q}\n\nDATA: ${context(g)}`;
       try {
         const res = await sample(prompt, {cache: false, signal: ctrl.signal, onText: ({text}) => { ans.textContent = text; }});
         ans.textContent = res.text;
