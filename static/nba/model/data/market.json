@@ -3508,63 +3508,63 @@
    ]
   },
   "live": {
-   "games": 176,
-   "pending": 6,
+   "games": 197,
+   "pending": 10,
    "spread": [
     {
      "min_edge": 0,
-     "games": 174,
-     "toward_pct": 0.3621,
-     "away_pct": 0.3793,
-     "flat_pct": 0.2586,
-     "avg_clv": 0.04,
+     "games": 194,
+     "toward_pct": 0.3608,
+     "away_pct": 0.3763,
+     "flat_pct": 0.2629,
+     "avg_clv": 0.021,
      "ats_pct_at_bet_line": 0.0
     },
     {
      "min_edge": 2,
-     "games": 77,
-     "toward_pct": 0.3896,
-     "away_pct": 0.3506,
-     "flat_pct": 0.2597,
-     "avg_clv": 0.0,
+     "games": 87,
+     "toward_pct": 0.3908,
+     "away_pct": 0.3563,
+     "flat_pct": 0.2529,
+     "avg_clv": 0.011,
      "ats_pct_at_bet_line": 0.0
     },
     {
      "min_edge": 3,
-     "games": 39,
-     "toward_pct": 0.4103,
-     "away_pct": 0.4103,
-     "flat_pct": 0.1795,
-     "avg_clv": -0.179,
+     "games": 47,
+     "toward_pct": 0.4255,
+     "away_pct": 0.4043,
+     "flat_pct": 0.1702,
+     "avg_clv": -0.064,
      "ats_pct_at_bet_line": 0.0
     }
    ],
    "total": [
     {
      "min_edge": 0,
-     "games": 176,
-     "toward_pct": 0.4148,
-     "away_pct": 0.4034,
-     "flat_pct": 0.1818,
-     "avg_clv": -0.091,
+     "games": 196,
+     "toward_pct": 0.4235,
+     "away_pct": 0.3878,
+     "flat_pct": 0.1888,
+     "avg_clv": -0.02,
      "ats_pct_at_bet_line": 0.0
     },
     {
      "min_edge": 3,
-     "games": 59,
-     "toward_pct": 0.5254,
-     "away_pct": 0.3051,
-     "flat_pct": 0.1695,
-     "avg_clv": 0.559,
+     "games": 70,
+     "toward_pct": 0.5143,
+     "away_pct": 0.3,
+     "flat_pct": 0.1857,
+     "avg_clv": 0.586,
      "ats_pct_at_bet_line": 0.0
     },
     {
      "min_edge": 5,
-     "games": 23,
-     "toward_pct": 0.4783,
-     "away_pct": 0.3478,
-     "flat_pct": 0.1739,
-     "avg_clv": 0.435,
+     "games": 30,
+     "toward_pct": 0.5,
+     "away_pct": 0.3,
+     "flat_pct": 0.2,
+     "avg_clv": 0.7,
      "ats_pct_at_bet_line": 0.0
     }
    ]
